@@ -1,0 +1,397 @@
+# Canonical public-safe project registry (JSON syntax is valid YAML 1.2).
+{
+  "schema_version": 1,
+  "as_of": "2026-11-29",
+  "scope": "Public-safe professional portfolio and legacy repositories; private creative incubator projects excluded.",
+  "authority": "Canonical project facts for future corpus and portfolio reconciliation; not injected at runtime. Historical artifacts remain immutable.",
+  "maintenance": {
+    "rule": "Verify claims at their source, distinguish repository review from live testing, update the date and scope when rechecked. Do not publish confidential or private project locators without approval.",
+    "sync": "Manual initially; derive public corpus and website changes only after review and relevant evaluations."
+  },
+  "projects": [
+    {
+      "id": "ask-christopher",
+      "title": "Ask Christopher",
+      "category": "professional",
+      "implementation_status": "Python WSGI assistant, curated corpus, cached Anthropic requests, evaluation harness and static frontend implemented.",
+      "lifecycle_status": "active",
+      "public_evidence": "Public source and committed case study; historical deployment verification recorded.",
+      "case_study": {
+        "url": "https://christophermathews.com/portfolio/ask-christopher/",
+        "source_path": "web/portfolio/ask-christopher/index.html",
+        "status": "committed_live_unverified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/ask-christopher",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Source, history and case-study inspection; no current runtime test."
+      },
+      "future_direction": "Reconcile knowledge, verify deployment, then evaluate retrieval.",
+      "claim_boundaries": "No current test pass claim, current deployment parity, or implemented retrieval claim.",
+      "sources": [
+        "https://github.com/AskChristopher/ask-christopher/blob/main/docs/roadmap.md",
+        "https://github.com/AskChristopher/ask-christopher/blob/main/src/ask_christopher/web.py",
+        "https://github.com/AskChristopher/ask-christopher/blob/main/web/portfolio/ask-christopher/index.html"
+      ]
+    },
+    {
+      "id": "vacation-rescue",
+      "title": "Vacation Rescue",
+      "category": "professional",
+      "implementation_status": "Interactive Storyline multiplayer experience and case study completed; historical deployment and play documented.",
+      "lifecycle_status": "completed",
+      "public_evidence": "Public case-study source; live game and page not retested.",
+      "case_study": {
+        "url": "https://christophermathews.com/portfolio/vacation-rescue/",
+        "source_path": "web/portfolio/vacation-rescue/index.html",
+        "status": "committed_live_unverified"
+      },
+      "repositories": [],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Committed case study and historical project record reviewed."
+      },
+      "future_direction": "Verify navigation and playable demo; close outstanding portfolio integration task.",
+      "claim_boundaries": "No employer attribution, confidential detail or measured learning impact.",
+      "sources": [
+        "https://github.com/AskChristopher/ask-christopher/blob/main/web/portfolio/vacation-rescue/index.html"
+      ]
+    },
+    {
+      "id": "beauty-in-the-details",
+      "title": "Beauty in the Details",
+      "category": "professional",
+      "implementation_status": "Short coloboma awareness explainer designed, animated and produced; publication documented.",
+      "lifecycle_status": "completed",
+      "public_evidence": "Public case-study source; embedded video and YouTube playback not independently retested.",
+      "case_study": {
+        "url": "https://christophermathews.com/portfolio/beauty-in-the-details/",
+        "source_path": "web/portfolio/beauty-in-the-details/index.html",
+        "status": "committed_live_unverified"
+      },
+      "repositories": [],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Committed case-study inspection."
+      },
+      "future_direction": "Verify video and case-study links.",
+      "claim_boundaries": "No personal health information or measured awareness outcomes.",
+      "sources": [
+        "https://github.com/AskChristopher/ask-christopher/blob/main/web/portfolio/beauty-in-the-details/index.html"
+      ]
+    },
+    {
+      "id": "training-needs-analyzer",
+      "title": "Training Needs Analyzer",
+      "category": "professional",
+      "implementation_status": "V1 deterministic assessment and reporting engine documented as complete; later commits describe web UI, SQLite persistence and ROOTWISE evidence boundary.",
+      "lifecycle_status": "paused",
+      "public_evidence": "No public implementation or case study verified.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": null,
+          "visibility": "private",
+          "note": "Repository locator omitted from public registry."
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Private README and recent commit history inspected; code not executed."
+      },
+      "future_direction": "Reconcile README with later implementation; package a public-safe combined diagnostic case study.",
+      "claim_boundaries": "Do not imply deployed product, verified end-to-end integration or public access.",
+      "sources": [
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md",
+        "Private project documentation and commit history reviewed."
+      ]
+    },
+    {
+      "id": "rootwise",
+      "title": "ROOTWISE",
+      "category": "professional",
+      "implementation_status": "V1 reasoning baseline and EvidenceEnvelope consumer boundary committed; later live free-text validation documented with unresolved regression issues.",
+      "lifecycle_status": "paused",
+      "public_evidence": "No public implementation or case study verified.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": null,
+          "visibility": "private",
+          "note": "Repository locator omitted from public registry."
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Private README, two main commits and historical validation record inspected; tests not rerun."
+      },
+      "future_direction": "Package evidence-backed diagnostic case study; preserve frozen baseline; distinguish integration gaps.",
+      "claim_boundaries": "No production-ready or full integration validation claim.",
+      "sources": [
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md",
+        "Private project documentation and commit history reviewed."
+      ]
+    },
+    {
+      "id": "biohub-cell-tracking",
+      "title": "BioHub Cell Tracking",
+      "category": "research",
+      "implementation_status": "Detection and motion-aware tracking research through Chapter 47; Chapter 48 experiment specified.",
+      "lifecycle_status": "paused",
+      "public_evidence": "Public README and research repository.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "public_repository_writeup_only"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/biohub-cell-tracking",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "README and recent commits inspected."
+      },
+      "future_direction": "Retain public research; create concise case study if desired.",
+      "claim_boundaries": "No competition placement, completed Chapter 48 or solved lineage inference claim.",
+      "sources": [
+        "https://github.com/AskChristopher/biohub-cell-tracking/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "ai-systems-builder",
+      "title": "AI Systems Builder",
+      "category": "professional",
+      "implementation_status": "Project-based learning and competency hub; originally a 90-day sprint; README reconciled November 29.",
+      "lifecycle_status": "active",
+      "public_evidence": "Public repository and learning records.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/ai-systems-builder-sprint",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "README, commit history and branch comparison inspected; updated README commit confirmed."
+      },
+      "future_direction": "Maintain project records and evidence of learning.",
+      "claim_boundaries": "Not a completed certification or deployed application.",
+      "sources": [
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/commit/64c4fbc5d2564177793af1ae594ac49e78091895"
+      ]
+    },
+    {
+      "id": "aesol-presentation-design",
+      "title": "AESOL Managed Presentation Design",
+      "category": "commercial",
+      "implementation_status": "Introductory managed PowerPoint and one-time redesign offer documented; fictional demonstration prepared.",
+      "lifecycle_status": "active",
+      "public_evidence": "Service page recorded in corpus; current live availability not verified.",
+      "case_study": {
+        "url": "https://christophermathews.com/AESOL/",
+        "source_path": null,
+        "status": "documented_live_unverified"
+      },
+      "repositories": [],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "November service corpus reviewed."
+      },
+      "future_direction": "Verify inquiry route and current scope; maintain separate commercial offering.",
+      "claim_boundaries": "No client results, testimonials, pricing duplication or unconfirmed availability.",
+      "sources": [
+        "https://github.com/AskChristopher/ask-christopher/blob/main/knowledge/services.md",
+        "https://github.com/AskChristopher/ask-christopher/blob/main/knowledge/boundaries.md"
+      ]
+    },
+    {
+      "id": "prism",
+      "title": "PRISM",
+      "category": "professional",
+      "implementation_status": "Proposed adaptive workplace learning simulation; conversation simulator is a proposed component, not an implemented product.",
+      "lifecycle_status": "planned",
+      "public_evidence": "No public working demo or case study verified.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Project planning record reviewed; public learning hub lists the proposal."
+      },
+      "future_direction": "Define one competency, scenario and rubric; develop prototype.",
+      "claim_boundaries": "No validated learning impact, conference acceptance or completed simulator claim.",
+      "sources": [
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "design-system",
+      "title": "Christopher Mathews Design System",
+      "category": "infrastructure",
+      "implementation_status": "Design tokens and frontend handoff referenced by Ask Christopher; separate repository inventory confirmed.",
+      "lifecycle_status": "retained",
+      "public_evidence": "Public repository and copied token files in Ask Christopher.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/christopher-mathews-design-system",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Repository inventory and Ask Christopher references reviewed; separate source audit pending."
+      },
+      "future_direction": "Inspect token provenance and synchronization.",
+      "claim_boundaries": "Do not assert complete coverage or synchronization.",
+      "sources": [
+        "https://github.com/AskChristopher/ask-christopher/blob/main/docs/roadmap.md",
+        "https://github.com/AskChristopher/christopher-mathews-design-system"
+      ]
+    },
+    {
+      "id": "document-chatbot",
+      "title": "Document Chatbot",
+      "category": "legacy",
+      "implementation_status": "README-only main; historical design intention.",
+      "lifecycle_status": "retirement_approved_archive_pending",
+      "public_evidence": "Public introductory README and commit history only.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/document-chatbot",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Main-only branch inventory, README and history inspected in preceding audit; archive setting not changed."
+      },
+      "future_direction": "Archive after dependency review; retain historical references.",
+      "claim_boundaries": "No implemented repository capability or completed archival claim.",
+      "sources": [
+        "https://github.com/AskChristopher/document-chatbot/commits/main/",
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "mcp-server",
+      "title": "MCP Server",
+      "category": "legacy",
+      "implementation_status": "README-only main; historical design intention.",
+      "lifecycle_status": "retirement_approved_archive_pending",
+      "public_evidence": "Public introductory README and commit history only.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/mcp-server",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Main-only branch inventory, README and history inspected in preceding audit; archive setting not changed."
+      },
+      "future_direction": "Archive after dependency review; retain historical references.",
+      "claim_boundaries": "No implemented repository capability or completed archival claim.",
+      "sources": [
+        "https://github.com/AskChristopher/mcp-server/commits/main/",
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "tool-calling-examples",
+      "title": "Tool Calling Examples",
+      "category": "legacy",
+      "implementation_status": "README-only main; historical design intention.",
+      "lifecycle_status": "retirement_approved_archive_pending",
+      "public_evidence": "Public introductory README and commit history only.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/tool-calling-examples",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Main-only branch inventory, README and history inspected in preceding audit; archive setting not changed."
+      },
+      "future_direction": "Archive after dependency review; retain historical references.",
+      "claim_boundaries": "No implemented repository capability or completed archival claim.",
+      "sources": [
+        "https://github.com/AskChristopher/tool-calling-examples/commits/main/",
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "voice-assistant",
+      "title": "Voice Assistant",
+      "category": "legacy",
+      "implementation_status": "README-only main; older corpus describes a separate ElevenLabs prototype, not independently verified.",
+      "lifecycle_status": "retirement_approved_archive_pending",
+      "public_evidence": "Public introductory README and commit history only.",
+      "case_study": {
+        "url": null,
+        "source_path": null,
+        "status": "not_verified"
+      },
+      "repositories": [
+        {
+          "url": "https://github.com/AskChristopher/voice-assistant",
+          "visibility": "public"
+        }
+      ],
+      "last_verified": {
+        "date": "2026-11-29",
+        "scope": "Main-only branch inventory, README and history inspected in preceding audit; archive setting not changed."
+      },
+      "future_direction": "Archive after dependency review; retain historical references.",
+      "claim_boundaries": "No implemented repository capability or completed archival claim.",
+      "sources": [
+        "https://github.com/AskChristopher/voice-assistant/commits/main/",
+        "https://github.com/AskChristopher/ai-systems-builder-sprint/blob/main/README.md"
+      ]
+    }
+  ]
+}
