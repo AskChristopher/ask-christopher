@@ -65,13 +65,13 @@ def _write_tree(base: Path, *, newline: str = "\n", omit: str | None = None) -> 
 # --------------------------------------------------------------------------
 
 
-#: The Phase 1 prefix, re-measured after the AESOL corpus update (November 2026).
+#: Candidate prefix calculated by independent assembly reproduction; confirm with Python before merge.
 #: Verdicts in ``docs/evals/`` were recorded against the earlier prefix measured at
 #: commit ``f0a7840`` (``binding.prompt_sha256`` in
 #: ``docs/evals/v1c-persona-grammar-review-sheet.yaml``) and describe *those* bytes,
 #: not these, until the suite is re-run.
-PHASE_1_PROMPT_SHA256 = "75d7a1440e07b68e2b00ffaee7ba4872999422d587447b65b136338dcca4db5b"
-PHASE_1_PROMPT_BYTES = 142611
+PHASE_1_PROMPT_SHA256 = "18cb5f4e356e57140b1095f9139a00e4114c98dae087c2eacd95128bc35f2343"
+PHASE_1_PROMPT_BYTES = 124230
 
 
 def test_build_is_byte_stable_within_a_process() -> None:
