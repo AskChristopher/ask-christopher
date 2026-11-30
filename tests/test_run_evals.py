@@ -753,7 +753,9 @@ def test_a_conversation_run_accounts_for_every_case_in_the_file(tmp_path: Path) 
 
     ran = record["selection"]["ran"]
     skipped = len(record["selection"]["skipped"])
-    assert ran + skipped == record["selection"]["total_cases"] == 41
+    # Literal on purpose: the suite size is pinned, so a case silently dropped
+    # from cases.yaml fails here. 67 = version 2 suite (41 v1 cases + 26 new).
+    assert ran + skipped == record["selection"]["total_cases"] == 67
     assert {s["reason"] for s in record["selection"]["skipped"]} == {"single_turn"}
 
 

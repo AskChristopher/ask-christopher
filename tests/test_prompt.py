@@ -65,7 +65,8 @@ def _write_tree(base: Path, *, newline: str = "\n", omit: str | None = None) -> 
 # --------------------------------------------------------------------------
 
 
-#: Candidate prefix calculated by independent assembly reproduction; confirm with Python before merge.
+#: Version 2 candidate prefix (November 2026 corpus optimization), confirmed by executing
+#: ``build_system_prompt()`` on 2026-11-30; see docs/release-candidate-offline-validation-2026-11-30.md.
 #: Verdicts in ``docs/evals/`` were recorded against the earlier prefix measured at
 #: commit ``f0a7840`` (``binding.prompt_sha256`` in
 #: ``docs/evals/v1c-persona-grammar-review-sheet.yaml``) and describe *those* bytes,
