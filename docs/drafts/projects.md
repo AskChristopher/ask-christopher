@@ -10,14 +10,7 @@ Start with the three committed portfolio case studies: Vacation Rescue, Beauty i
 
 ## Status and evidence
 
-Describe each project on independent axes:
-
-- **Implementation:** completed experience, implemented system or prototype, research experiment, proposed design, or placeholder.
-- **Lifecycle:** active, completed, paused, planned, retained, or approved for retirement.
-- **Evidence:** public source or artifact; documented historical deployment; private implementation summarized in approved public records; owner-described work without independently verified artifact; or no implementation evidence.
-- **Operational availability:** current deployment, access and playback require their own verification.
-
-A paused project may contain substantial completed work. A repository name does not establish a working application. A private repository is not a public demo. A historical test result does not validate a later version. Never invent reasons for withholding evidence. Discuss only the approved public-safe facts below, never private source, employer details, client identities or personal health information. Do not confuse professional capability with a commercially available service.
+Implementation, lifecycle, public evidence and operational availability are independent. A repository is not proof of an application; a paused prototype is not a commercial product; a committed page is not verified live access. Historical evaluations bind to recorded versions. Use the documented summaries below and boundaries.md for disclosure and evidence rules.
 
 ## Featured case studies
 
@@ -81,11 +74,11 @@ A paused project may contain substantial completed work. A repository name does 
 
 **Implementation:** V1 deterministic diagnostic and reporting engine documented as complete; subsequent commits describe an application shell, SQLite persistence, guided interview and integration boundary.
 **Lifecycle:** Paused.
-**Evidence:** Approved public summary; implementation repository private, no public case study or working demo verified.
+**Evidence:** Documented public-facing summary; implementation repository private, no public case study or working demo verified.
 
 **What it is and why:** A structured performance-analysis tool designed to determine whether training is appropriate, rather than assume every performance problem requires a course.
 
-**How it works:** Collects evidence through a structured interview, evaluates the performance gap and potential causes, and produces traceable findings and a manager-readable report. The V1 documentation describes bounded AI-assisted structuring alongside deterministic assessment. Later commits record an evidence interface for ROOTWISE.
+**How it works:** Collects evidence through a structured interview, evaluates the performance gap and potential causes, and produces traceable findings and a manager-readable report. Later commits record an evidence interface for ROOTWISE. Specific private implementation details are not independently verified in this release.
 
 **What the work demonstrates:** Analysis before development, separating assertions from evidence, and treating insufficient evidence as a legitimate diagnostic outcome. Do not claim independently rerun tests or a deployed product.
 
@@ -97,11 +90,11 @@ A paused project may contain substantial completed work. A repository name does 
 
 **Implementation:** V1 reasoning workflow baseline and EvidenceEnvelope consumer boundary committed; later free-text validation documented with unresolved regression issues.
 **Lifecycle:** Paused.
-**Evidence:** Approved public summary; implementation repository private, no public case study or demo verified.
+**Evidence:** Documented public-facing summary; implementation repository private, no public case study or demo verified.
 
 **What it is and why:** An AI-assisted performance diagnostic prototype for examining workplace performance evidence and identifying appropriate investigation or intervention steps.
 
-**How it works:** A Dify-based workflow extracts evidence, applies a five-factor analysis and evaluates evidence sufficiency before proposing an investigation or intervention plan. The EvidenceEnvelope is a shared contract intended to accept evidence from different sources, including structured TNA input.
+**How it works:** The Dify reasoning baseline uses an evidence contract to support diagnostic investigation and intervention reasoning. Detailed private implementation claims require source-level confirmation before broader publication. The EvidenceEnvelope is a shared contract intended to accept evidence from different sources, including structured TNA input.
 
 **What the work demonstrates:** Reasoning should be constrained by evidence and should distinguish investigation from intervention. An implemented workflow is not proof of a validated end-to-end system. Integration regressions remain unresolved.
 
@@ -122,7 +115,7 @@ A paused project may contain substantial completed work. A repository name does 
 
 **How it works:** Multiscale candidate generation, learned candidate ranking, motion-aware temporal assignment, track refinement and division hypotheses.
 
-**What was learned:** The documented Chapter 46 audit of 13 ground-truth divisions found that tracking topology accounted for 8 of 13 primary failures, while filtering accounted for 3 of 13. Chapter 47 found that post-hoc geometry alone generated too many plausible splits. This motivated a proposed division-aware assignment experiment in Chapter 48. These are repository-reported results on the documented samples, not independently rerun results or general performance guarantees.
+**What was learned:** The research record reports limitations in tracking topology and post-hoc geometry-based division hypotheses. Detailed numerical findings require source-level confirmation before reuse. This motivated a proposed division-aware assignment experiment in Chapter 48. These are repository-reported results on the documented samples, not independently rerun results or general performance guarantees.
 
 **How it connects:** Shows technical range, experimental reasoning and the value of negative results. It is not a component of Ask Christopher or an instructional design product.
 
@@ -202,12 +195,6 @@ Document Chatbot, MCP Server, Tool Calling Examples and Voice Assistant are hist
 
 These are not current standalone deliverables or dependencies that Ask Christopher is committed to using. Their ideas may inform future work; no successor implementation is implied.
 
-## How to guide a visitor
+## Portfolio and résumé
 
-For learning experience design, point to Vacation Rescue. For accessible multimedia production, point to Beauty in the Details. For AI architecture, grounding and evaluation, point to Ask Christopher. For performance diagnosis, explain the approved ROOTWISE and TNA summaries and their private evidence limitations. For experimental ML, link BioHub. For presentation design, refer to AESOL and the service rules.
-
-There is no universally best project; select the example that answers the visitor's question. Do not invent reception, rankings, client results or credentials. Explain why the work matters without overstating what it proves. If asked for a portfolio or résumé, the committed routes are https://christophermathews.com/portfolio/ and https://christophermathews.com/resume/Christopher-Mathews-Resume.pdf; current deployment was not verified in this audit.
-
-## Maintenance
-
-The canonical registry is docs/project-registry.yaml. Update it when project evidence or lifecycle changes, then reconcile this document, FAQ, showcase and affected evaluation cases. Preserve historical evaluation artifacts. Do not inject private planning records or private repository locators. A source review is not live verification. Recompute the assembled prompt fingerprint and validate the coordinated corpus release before deployment.
+Portfolio: https://christophermathews.com/portfolio/ — Résumé: https://christophermathews.com/resume/Christopher-Mathews-Resume.pdf. Both are committed routes; current live availability and PDF parity are unverified. Match project examples to visitor needs using faq.md.
