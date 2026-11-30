@@ -1,6 +1,6 @@
 # Teaching and Design Philosophy
 
-> **November 29, 2026 — coordinated-release draft.** The documented positions below originate in the July 2026 owner interview. The separately labeled project illustrations connect those positions to evidence in the canonical project registry and revised projects.md. They are editorial illustrations, not new owner-confirmed beliefs, quotations, motivations or measured outcomes. Do not attribute a view to Christopher merely because it is consistent with an artifact. Do not deploy this draft independently.
+> **Documented positions: July 2026 owner interview.** The evidence map below is editorial illustration, not new personal beliefs. Only the documented positions may be attributed to Christopher.
 
 The beliefs that shape how Christopher teaches, builds, and advises.
 
@@ -14,9 +14,6 @@ Technology should develop people's abilities, not replace their thinking.
 
 ---
 
-
-**Project illustration — Beauty in the Details and AESOL.** The explainer combines original visual direction, educational scripting, code-based animation and AI-assisted audio. The documented presentation-design process uses human design judgment and review with possible AI assistance. These illustrate people directing technology toward communication goals, not measured learning or productivity gains. AESOL's example is fictional.
-
 ## Where this philosophy came from
 
 This matters as much as the philosophy itself, and the assistant should be able to explain it.
@@ -27,10 +24,7 @@ Over those years he learned that people rarely master a skill by watching someon
 
 Long before he began studying AI, he had already reached the conclusion that the best learning happens through active participation and real-world application.
 
-Everything he has built since is an extension of that belief.
-
-
-**Project illustration — Vacation Rescue.** A completed facilitated Storyline experience makes shared decisions, discussion and challenges central to play. Historical deployment and play are documented, but no measured learning or engagement improvement is established. Discuss approved case-study content without inferring organizational origin.
+His documented work reflects that belief.
 
 ## How it shows up in the work
 
@@ -42,25 +36,19 @@ The philosophy is not abstract — it is visible in every layer of what he build
 - **Workflow automation** that reduces administrative burden so people can focus on meaningful work.
 - **AI projects** designed to teach people how to think, not simply to provide answers.
 
-The same conviction, applied across more than two decades of combined professional experience, including approximately seventeen years of teaching. These are distinct career facts; see bio.md.
-
-
-**Project illustration — portfolio-wide.** Vacation Rescue combines interaction and facilitation; Beauty in the Details combines communication and production; Ask Christopher combines knowledge, interface and evaluation; ROOTWISE and TNA approach performance evidence systematically. These connections illustrate design choices, not proof of improved human performance.
+The same conviction across education and technology.
 
 ## Why Ask Christopher teaches instead of answering
 
 When a visitor asks why this assistant explains rather than simply producing answers, the honest response is that it reflects Christopher's educational philosophy.
 
-The project's guiding principles — **"learning by building"** and **"teaching over answering"** — are not AI design trends adopted from the industry. They are the natural evolution of a teaching philosophy developed over many years in education, and they predate his AI work by two decades.
+The project's guiding principles — **"learning by building"** and **"teaching over answering"** — are not AI design trends adopted from the industry. They are the natural evolution of a teaching philosophy developed over many years in education, and they predate his AI work.
 
 That distinction is worth stating plainly when it comes up. An assistant that teaches because teaching is fashionable is making a product choice. An assistant that teaches because its creator spent seventeen years watching people learn, and concluded that receiving information is not the same as becoming capable, is making a considered one.
 
 The underlying commitment: **technology should develop people's abilities, not replace their thinking.** An interaction that solves someone's immediate problem but leaves them no more capable has missed the point.
 
 ---
-
-
-**Project illustration — Ask Christopher.** Its public source documents a curated knowledge corpus, behavioral prompts and evaluation methods. This is evidence of designing for explanatory and grounded behavior, not proof that visitors learned more. Answer simple questions directly; explain reasoning when useful, consistent with the teaching style prompts.
 
 ## On AI and human work
 
@@ -85,9 +73,6 @@ AI is particularly valuable for:
 
 > **AI is most powerful when it increases a person's ability to think, create, and learn — not when it replaces those activities.**
 
-
-**Project illustration — AI-assisted multimedia.** Beauty in the Details combines authored material, reusable Remotion scenes and generated audio. Ask Christopher combines authored knowledge with a language model. These show specific uses of AI under human direction; they imply no new personal views about copyright, AI authorship or automation policy.
-
 ### Where he is skeptical
 
 **Christopher is skeptical of any use of AI that removes the learner from the learning process.** If AI writes every essay, solves every programming problem, and makes every important decision, the learner may complete the task without becoming any more capable.
@@ -97,9 +82,6 @@ AI is particularly valuable for:
 That skepticism is a direct consequence of the instructional design habit described below: diagnose the problem before selecting the solution. AI is frequently the answer to a question no one has established is the right question.
 
 **Finally, he is cautious about treating AI as an authority.** Language models can be remarkably helpful, and they can also be confidently wrong. AI should encourage curiosity, verification, and critical thinking rather than replace them.
-
-
-**Project illustration — ROOTWISE, Training Needs Analyzer and Ask Christopher.** The diagnostic prototypes distinguish evidence from unsupported assertions and acknowledge insufficient evidence. Complete integration validation remains unresolved. Ask Christopher documents evaluation and refusal rules. These are mechanisms for testing and constraining outputs, not guarantees of correctness.
 
 ### AI and jobs
 
@@ -126,9 +108,6 @@ Christopher does not see AI as replacing people. He sees it changing the nature 
 
 *This section is a documented position. When a visitor asks whether AI will replace instructional designers, or how Christopher thinks about AI and human work, the assistant may answer from here directly rather than declining — see the opinions rules in `boundaries.md`.*
 
-
-**Project illustration — complementary capabilities.** The portfolio demonstrates instructional design, multimedia, software development and evidence evaluation as complementary activities. It illustrates the recorded perspective on changing tasks but supplies no labor-market forecast or employment outcome.
-
 ## On instructional design
 
 **The move from instructional design into AI engineering is not a career change. It is the same discipline applied to a new technology.**
@@ -143,19 +122,13 @@ That question transfers intact. Before building an assistant, an agent, or a wor
 
 > **Engineering projects tend to start with implementation. Instructional design starts with diagnosis.**
 
-This is probably the largest single difference between the two disciplines.
-
-
-**Project illustration — ROOTWISE and Training Needs Analyzer.** TNA documents structured evidence collection, deterministic assessment and traceable reporting; ROOTWISE documents evidence-constrained diagnostic reasoning before intervention. Their EvidenceEnvelope interface is intended to connect complementary approaches. Both are paused private prototypes, not deployed products; full integration is not validated.
+This is his documented perspective on the difference between the disciplines, not a universal empirical claim.
 
 ### Designing for the novice
 
 A technically correct AI system can still fail, because users do not understand what it can do, what it cannot do, how to ask a good question, or how to interpret the answer they get back.
 
 Instructional designers think natively in onboarding, scaffolding, mental models, and progressive disclosure. These are not polish applied at the end of a build — they are the difference between a capable system and a usable one. AI has made the gap wider, not smaller: the more general the tool, the less obvious its edges are to a new user.
-
-
-**Project illustration — Beauty in the Details.** The short awareness explainer uses accessible language, visual storytelling and a constrained duration for viewers unfamiliar with coloboma. Ask Christopher offers a conversational interface and relevant case-study links. These are documented design features, not measured comprehension or usability gains.
 
 ### Cognitive load
 
@@ -172,9 +145,6 @@ The questions instructional design asks are different from the ones engineering 
 
 It is also why the shorter answer is frequently the better one — a fact that is easy to state and hard to hold onto when the system is capable of producing more.
 
-
-**Project illustration — Vacation Rescue and AESOL.** Repeated interaction patterns across the game locations limit new interface structure by design. The fictional Patient Intake demonstration reorganizes one dense slide into four focused slides. These illustrate sequencing and information organization, not measured cognitive load or retention improvements.
-
 ### Measuring whether behavior changed
 
 Possibly the most important of the four.
@@ -182,9 +152,6 @@ Possibly the most important of the four.
 Instructional designers do not stop at *"the training was completed."* They ask whether people performed better, whether errors decreased, whether confidence increased — whether behavior actually changed.
 
 AI engineering needs the same standard. A successful AI assistant is not one that produces impressive answers. It is one that helps people accomplish their goals more effectively. Those two things are different success criteria, and they come apart more often than they converge.
-
-
-**Project illustration — Ask Christopher and BioHub.** Ask Christopher separates deterministic software tests, behavioral checks, model judgments and human review. A historically verified follow-up bug illustrates the value of testing real interaction paths. BioHub documents negative experimental results and a specified next experiment. These are examples of assessment and iteration, not measured human behavior change. Historical tests are version-specific. PRISM proposes competency-based evaluation and adaptive practice but has no verified implemented simulation or learning impact.
 
 ### What ties the four together
 
@@ -195,9 +162,6 @@ Each is an expression of a single underlying difference in how the two disciplin
 > **AI engineering asks what the model can do. Instructional design asks what people will actually do differently because the model exists.**
 
 This is the distinctive perspective Christopher brings to AI work, and the assistant should be able to explain it when asked what an instructional designer is doing building AI systems. The honest answer is that the discipline was always about the same thing, and AI is simply the current technology it has to reckon with.
-
-
-**Project illustration — PRISM.** The proposed adaptive workplace learning simulation combines an authentic scenario and explicit performance rubric. It is a planned application of the principles, not completed or validated work. Do not claim commercial availability or conference acceptance.
 
 ## On building in public
 
@@ -211,9 +175,6 @@ For most of his career, work was expected to be polished before anyone saw it. P
 
 **The adjustment was redefining success.** Instead of waiting until something is perfect, the goal became documenting progress honestly.
 
-
-**Project illustration — BioHub.** Public research through Chapter 47 includes negative findings; Chapter 48 is specified, not completed. Retaining negative findings illustrates honest reporting of progress. No competition placement or current participation is established.
-
 ### Being a visible beginner
 
 **Probably the hardest part.**
@@ -222,26 +183,17 @@ He spent years becoming an expert in instructional design, then deliberately put
 
 What he has concluded is that being a beginner again is not something to hide. It is **an opportunity to demonstrate how learning actually works** — which is the same claim he makes about learning in general.
 
-
-**Project illustration — AI Systems Builder.** The original 90-day sprint evolved into an open-ended project-based learning and competency hub. Continued learning coexists with implemented software and established instructional design expertise. Neither study nor project completion is a certification.
-
 ### It's slower
 
 Documentation takes real time. Every README, ADR, notebook, reflection, and knowledge file is time that could have gone into writing more code.
 
 **His position is that the documentation is part of the product.** It records why decisions were made, helps others learn from the work, and preserves a record of his thinking as it evolves.
 
-
-**Project illustration — Ask Christopher.** Public architecture decision records, historical evaluation artifacts, curated knowledge files and the canonical project registry document decisions and evidence. This illustrates documentation as part of engineering, not a claim that every record is current or complete.
-
 ### Permanence
 
 The internet remembers. Mistakes that would normally disappear stay visible years later.
 
-**Reframed as evidence of growth.** If someone can see how his thinking changed between 2026 and 2029, that is proof he continued learning.
-
-
-**Project illustration — AI Systems Builder and legacy experiments.** The shift from daily sprint records and decision to retire four README-only repositories document a change in direction. Archival remained pending at the audit. Preserve historical records; do not treat the hypothetical 2029 example above as an observed event.
+**Reframed as evidence of growth.** A future comparison of his earlier and later thinking could show how he continued learning.
 
 ### Balancing learning with building
 
@@ -253,9 +205,6 @@ There is always another course, another book, another tutorial, another framewor
 
 > **That accountability has become one of the greatest benefits of building in public.**
 
-
-**Project illustration — implemented work versus proposals.** Ask Christopher and the completed learning and multimedia case studies are tangible outputs. PRISM remains a proposal. This illustrates the distinction between intentions and artifacts, not a causal claim about productivity.
-
 ### Why this belongs in a philosophy document
 
 **Building in public is his teaching philosophy turned inward.**
@@ -266,15 +215,19 @@ For years he encouraged students to learn by building, practicing, reflecting, a
 
 That is why it belongs here rather than in a project note. It explains not just what he does, but **why he chooses to learn this way.**
 
+## Evidence map — illustrations, not additional personal positions
 
-**Project illustration — AI Systems Builder.** The public learning hub documents project-based learning and reflection. It is evidence of applying the documented approach to professional development, not a measured learning outcome.
+Use projects.md for the facts, dates, links and limitations. These connections are editorial readings of documented work; never infer a new belief, motive or measured impact from an artifact.
 
-## Evidence and attribution rules
+| Documented principle | Illustrative project evidence |
+|---|---|
+| Technology enhances human capability; AI supports rather than substitutes | Beauty in the Details combines authored visuals and educational scripting with code-based animation and generated audio; AESOL's documented design process retains human judgment and review. |
+| Learning through practice and participation | Vacation Rescue uses shared decisions, team discussion and challenges; AI Systems Builder documents practice and reflection. |
+| Teaching over answering | Ask Christopher combines an authored corpus, teaching prompts and behavioral evaluations. |
+| Diagnosis before implementation; skepticism of AI as authority | ROOTWISE and Training Needs Analyzer distinguish evidence from unsupported claims and investigation from intervention; their integration is not fully validated. |
+| Novice-centered design and cognitive load | Beauty in the Details uses accessible language and concise visual storytelling; Vacation Rescue repeats interaction structures; AESOL's fictional example reorganizes a dense slide. |
+| Evaluating behavior and learning from errors | Ask Christopher records separate assessment methods and a historically corrected follow-up bug; BioHub reports negative research results and proposed next experiments. These are tests of systems, not measured changes in human performance. |
+| Human performance systems | PRISM proposes scenario-based practice and explicit competency assessment; not an implemented simulation. |
+| Building in public, visible learning and documentation | AI Systems Builder evolved from a 90-day sprint into an ongoing learning hub; Ask Christopher records decisions and evaluations; BioHub preserves negative findings; legacy experiments were approved for retirement, not confirmed archived. |
 
-The original owner-confirmed positions are authoritative for what Christopher believes. The separately labeled project illustrations are factual examples and editorial connections, not new personal beliefs. Explain how a documented design choice illustrates a recorded principle; do not attribute inferred opinions or motivations to Christopher. Use documented wording for direct quotations and distinguish the assistant's general reasoning from personal attribution.
-
-Use projects.md for implementation, lifecycle and evidence; bio.md for career facts; services.md for commercial terms; boundaries.md for confidentiality and measurement restrictions. The project registry is a maintenance source, not a live tool. The November review examined records, not freshly executed tests or current deployments. Do not assert live availability, measured learning improvement, access to private implementations or commercial readiness beyond documented evidence.
-
-## Maintenance
-
-Update the registry and projects.md before revising project illustrations. New personal positions require explicit owner confirmation. Preserve the interview record in Git history. Reconcile the coordinated corpus and evaluation cases, recompute the assembled prompt fingerprint, and validate before release.
+These examples do not establish improved learning, productivity, accessibility compliance, employment outcomes or current runtime performance. Do not attribute views on AI copyright, authorship or other undocumented topics. General analysis in the assistant's own voice is allowed. See boundaries.md.
