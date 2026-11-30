@@ -1,6 +1,6 @@
 # Release candidate offline validation — 2026-11-30
 
-Status: **offline validation executed. One blocking test failure. Not approved for merge or deployment.**
+Status: **offline validation passed after one test fix (see Rerun). Behavioural evaluation not started. Not approved for merge or deployment.**
 
 This report executes the contract in [release-candidate-validation-2026-11-29.md](release-candidate-validation-2026-11-29.md). That document is left unchanged as the record of the provisional fingerprint; this one records what actually happened when the Python ran.
 
@@ -140,10 +140,27 @@ Category totals sum to 67; 48 judgement-only + 19 lexically scorable = 67.
 
 None of these are in the knowledge corpus or prompts, and none change the assembled prefix.
 
+## Rerun after fix — 2026-11-30
+
+Approved fix committed on the candidate branch as `ec06b55` (parent `1bc1199`), touching tests only:
+
+- `tests/test_run_evals.py:756` — suite-size pin 41 → 67. Kept as a literal so a silently dropped case still fails. Before changing it, confirmed all 41 version 1 case IDs are still present in the 67 (none removed, 26 added).
+- `tests/test_prompt.py` — comment only: fingerprint marked confirmed by execution. The SHA-256 and byte pins are unchanged.
+
+Same environment and offline conditions as above:
+
+| Check | Result |
+|---|---|
+| `python -m pytest -q` | **Pass** — 500 passed, exit 0 |
+| Loader/assembler script | **Pass** — 67 cases (62/2/3); 124230 bytes; SHA-256 `18cb5f4e…2343`; breakpoints (35563, 123989) |
+| `python scripts/run_evals.py list` | **Pass** — exit 0 |
+
+Offline validation gates are now clear for `ec06b55`.
+
 ## Remaining blockers before merge
 
-1. **Update the 41 → 67 pin** in `tests/test_run_evals.py` on the candidate branch, as a deliberate commit that names the suite expansion as the reason, then rerun `python -m pytest -q` for a full green run.
-2. Optionally in the same commit: update the 41-case references in `CLAUDE.md` and `tests/evals/README.md`, and drop "provisional" from the `test_prompt.py` comment.
+1. ~~Update the 41 → 67 pin~~ — done in `ec06b55`; suite green.
+2. Update the 41-case references in `CLAUDE.md` and `tests/evals/README.md` on the candidate (documentation only; no test depends on them).
 3. **Behavioural evaluation is still not run.** Per `CLAUDE.md`, prompt and knowledge changes need the eval suite before merge. That means a priced `live` / `converse` / `judge` dry run, a cost estimate, and explicit approval before any `--confirm`. Historical verdicts in `docs/evals/` describe the old 142,611-byte prefix, not this one.
 4. **Human review** of the 3 `human_review` cases after a live run.
 5. Optional: repeat pytest on Python 3.11 to match the deployment floor.
@@ -154,4 +171,4 @@ No changes to main runtime files. No merge. No deployment. No live model evaluat
 
 ## Release decision
 
-**Hold.** The candidate's content is verified: files match their staged blobs, the evaluation suite loads cleanly with the intended 67-case shape, and the Python assembler confirms the provisional fingerprint exactly. One stale test pin blocks a clean offline run, and behavioural evaluation has not started.
+**Hold.** The candidate's content is verified: files match their staged blobs, the evaluation suite loads cleanly with the intended 67-case shape, and the Python assembler confirms the provisional fingerprint exactly. One stale test pin blocked a clean offline run; it is fixed in `ec06b55` and the suite is green. Behavioural evaluation has not started and remains the gate.
