@@ -35,3 +35,4 @@ Do **not** write one for reversible, low-stakes choices — file naming, a helpe
 | # | Decision | Status | Date |
 |---|---|---|---|
 | [0001](0001-use-python-for-the-mvp.md) | Use Python for the MVP | Accepted | 2026-07-24 |
+| [0005](0005-evaluation-spend-ledger.md) | Gate paid evaluation runs through a shared ledger on a git branch | Accepted | 2026-11-30 |

@@ -31,11 +31,13 @@ python -m pytest -q                              # whole suite, offline, no cred
 python scripts/run_evals.py list                 # describe the eval suite, send nothing
 python scripts/run_evals.py replay --transcript docs/experiments/.../transcript.json
 python scripts/run_evals.py live                 # price a live eval run, send nothing
-python scripts/run_evals.py live --confirm       # send it (live API)
+python scripts/run_evals.py live --confirm --authorization ID --operation OP --out ...   # send it (live API, ledger-gated)
 python scripts/run_evals.py converse             # price a multi-turn run, send nothing
-python scripts/run_evals.py converse --confirm   # send it (live API)
+python scripts/run_evals.py converse --confirm --authorization ID --operation OP --out ...
 python scripts/run_evals.py judge --responses docs/evals/....json            # price a judge run, send nothing
-python scripts/run_evals.py judge --responses docs/evals/....json --confirm  # send it (live API)
+python scripts/run_evals.py judge --responses ... --confirm --authorization ID --operation OP --out ...
+python scripts/run_evals.py ledger status        # the shared spend ledger: lock, reservations, spend
+python scripts/run_evals.py ledger plan --file auth.yaml   # price an authorization conservatively, offline
 python scripts/run_evals.py review-template --responses docs/evals/....json  # emit a human review sheet
 python scripts/run_evals.py review-record --sheet ....yaml                   # validate and record it
 python -m ask_christopher.repl [--diagnostics]   # interactive session (live API)
@@ -83,6 +85,8 @@ These come from the vision doc and should be treated as requirements, not aspira
 **A judge verdict is a third kind of evidence, not a promotion.** `judge.py` returns `judged_pass` / `judged_fail` / `judged_uncertain`, deliberately disjoint from `evals.py`'s vocabulary so nothing downstream can add a judged verdict to a deterministic pass count and report the sum. Three further rules there are load-bearing rather than stylistic: lenses are **not** aggregated by majority (any falsification fails the case), every `fail` must quote the response verbatim or the harness downgrades it to `uncertain`, and the judge prefix carries the corpus but **not** the behaviour layer — a judge holding the assistant's own instructions grades intent rather than output.
 
 **A human verdict is a fourth, and `unreviewed` is never a pass.** `review.py` returns `reviewed_pass` / `reviewed_fail` / `reviewed_uncertain` / `unreviewed` — disjoint again, for the same reason. Three cases are scored this way and the judge is **barred** from them; a model verdict is not the evidence they ask for. An empty verdict, a missing reviewer, a missing rationale, or a case absent from the sheet all record as `unreviewed`, and `review-record` exits non-zero on any of them: the failure mode being engineered against is an unread case counted as fine, not a wrong verdict. A `reviewed_fail` must quote the response verbatim (checked with the judge's own `verify_quote`) or it downgrades to `reviewed_uncertain`, and a sheet whose responses file has changed since generation is refused rather than repaired.
+
+**No paid eval runs without a ledger authorization, and `--confirm` is not one.** `live`, `converse` and `judge` with `--confirm` also need `--authorization`, `--operation` and `--out`, naming an operation the owner approved on the `eval-ledger` branch ([ADR-0005](docs/decisions/0005-evaluation-spend-ledger.md)). The runner reserves a conservative maximum on that branch *before* sending, refuses duplicates and anything outside the authorization, and never overwrites an existing artifact. Three rules for sessions: **never create or publish an authorization except on the owner's explicit instruction in that conversation; never release a lock or reconcile a reservation you did not take without the owner's figure and evidence; never treat an unknown request outcome as zero cost.** The ledger is application-level: the REPL, the experiment scripts and direct SDK calls bypass it, so do not use them to spend on evaluation.
 
 **A conversation is priced differently from a single-turn run.** Every turn after the first re-sends the accumulated history as *uncached* input. `converse` breaks that line out explicitly, and it is the reason a conversation run is not simply "N cases at the single-turn rate". `converse` and `live` are exact mirrors — every case one runs, the other skips — so the 41 cases are partitioned, never double-counted.
 
