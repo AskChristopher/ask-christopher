@@ -502,7 +502,13 @@ def committed_nanos(state: Mapping[str, Any]) -> int:
         if res["id"] in covered:
             continue
         if res["status"] in ("open", "held"):
-            total += max(int(res["reserved_nanos"]), int(res["consumed_nanos"]))
+            # Held unknown spend lives inside the reservation; it is counted
+            # once, through the reservation, unless recorded plus held spend
+            # has overrun it.
+            total += max(
+                int(res["reserved_nanos"]),
+                int(res["consumed_nanos"]) + int(res.get("held_nanos") or 0),
+            )
         else:
             total += int(res["consumed_nanos"])
     total += sum(int(b["billed_nanos"]) for b in state.get("billing", []))
@@ -688,6 +694,7 @@ def finish_operation(
     cases_not_run: Iterable[str],
     artifacts: Iterable[Mapping[str, str]],
     now: datetime,
+    interrupted: Mapping[str, int] | None = None,
 ) -> None:
     if outcome not in ("completed", "partial", "needs_reconciliation"):
         raise LedgerError(f"unknown outcome {outcome!r}")
@@ -702,6 +709,9 @@ def finish_operation(
             "cases_completed": list(cases_completed),
             "cases_not_run": list(cases_not_run),
             "artifacts": [dict(a) for a in artifacts],
+            # Units that sent requests but did not complete: billed, journaled,
+            # and not scored. Listed so coverage is never overstated.
+            "units_interrupted": dict(interrupted or {}),
         }
     )
     if outcome != "needs_reconciliation":

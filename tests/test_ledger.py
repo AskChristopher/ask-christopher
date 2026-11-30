@@ -843,3 +843,124 @@ def test_local_usage_journals_are_ignored_by_git() -> None:
         ["git", "check-ignore", "-q", "docs/evals/example-live.usage.jsonl"], cwd=root
     )
     assert proc.returncode == 0
+
+
+# --------------------------------------------------------------------------
+# Immediate halt enforcement (review correction): a halt stops the next
+# request, mid-unit included. Accounting integrity outranks coverage.
+# --------------------------------------------------------------------------
+
+PANEL = [("c1", [BOUND, BOUND, BOUND]), ("c2", [BOUND, BOUND, BOUND])]
+
+
+def _panel_governor(a: GitLedgerStore, tmp_path: Path, clock: Clock | None = None, **kw: Any) -> Governor:
+    publish(a, auth_bytes(ops=[_op("s1-live", cases=["c1", "c2"])]))
+    gov = Governor(a, "t-auth", "s1-live", tmp_path / "journal.usage.jsonl", clock=clock or Clock(), **kw)
+    gov.claim(binding(("c1", "c2")))
+    gov.set_units(PANEL)
+    return gov
+
+
+def test_unknown_outcome_on_the_first_lens_refuses_the_second(tmp_path: Path, a: GitLedgerStore) -> None:
+    gov = _panel_governor(a, tmp_path)
+    gov.begin_unit("c1")
+    gov.before_call(BOUND)
+    gov.on_unknown_outcome(TimeoutError("read timed out"))
+    with pytest.raises(GovernanceStop, match=r"c1 interrupted after 1 request"):
+        gov.before_call(BOUND)  # lens 2 is never sent
+    with pytest.raises(GovernanceStop):
+        gov.begin_unit("c2")
+    journal = (tmp_path / "journal.usage.jsonl").read_text().splitlines()
+    assert len(journal) == 1 and '"outcome":"unknown"' in journal[0]
+
+    assert gov.finish([], ["c1", "c2"], []) == "needs_reconciliation"
+    state = state_of(a)
+    op = state["operations"]["s1-live"]
+    assert op["status"] == "needs_reconciliation"
+    assert op["units_interrupted"] == {"c1": 1}
+    assert op["cases_not_run"] == ["c1", "c2"]
+    assert a.view().lock() is not None
+
+
+def test_held_unknown_spend_is_preserved_and_counted_once(tmp_path: Path, a: GitLedgerStore) -> None:
+    gov = _panel_governor(a, tmp_path)
+    gov.begin_unit("c1")
+    gov.before_call(BOUND)
+    gov.after_call(USAGE)
+    gov.before_call(BOUND)
+    gov.on_unknown_outcome(ConnectionError("reset"))
+    # Both recorded and held spend come off what the reservation can still cover.
+    assert gov._res_remaining() == gov.res_reserved - CALL_COST - OBSERVED_WORST
+    gov.finish([], ["c1", "c2"], [])
+    res = state_of(a)["reservations"][0]
+    assert res["status"] == "held"
+    assert res["consumed_nanos"] == CALL_COST
+    assert res["held_nanos"] == OBSERVED_WORST  # the second call's bound, after observation
+    # Counted through the reservation, not reservation + held + consumed.
+    assert L.committed_nanos(state_of(a)) == res["reserved_nanos"]
+    assert res["reserved_nanos"] >= res["consumed_nanos"] + res["held_nanos"]
+
+
+def test_held_spend_beyond_the_reservation_is_still_counted() -> None:
+    auth = L.parse_authorization(auth_bytes())
+    state = L.new_execution(auth)
+    L.start_operation(auth, state, "s1-live", "h", T0)
+    rid = L.reserve(auth, state, "s1-live", "h", 40_000_000, T0)
+    L.hold_reservation(state, rid, "h", 10_000_000, 15_000_000, 2, "unknown_billing_outcome", T0)
+    assert L.committed_nanos(state) == 40_000_000
+    state["reservations"][0].update(consumed_nanos=30_000_000, held_nanos=15_000_000)
+    assert L.committed_nanos(state) == 45_000_000
+
+
+def test_expiry_between_conversation_turns_stops_the_next_turn(tmp_path: Path, a: GitLedgerStore) -> None:
+    clock = Clock()
+    gov = _panel_governor(a, tmp_path, clock)
+    gov.begin_unit("c1")
+    gov.before_call(BOUND)
+    gov.after_call(USAGE)
+    clock.now = T0 + timedelta(days=1, minutes=1)  # expires_at was T0 + 1 day
+    with pytest.raises(GovernanceStop, match="expired"):
+        gov.before_call(BOUND)  # turn 2 is never sent
+    assert gov.finish([], ["c1", "c2"], []) == "partial"
+    state = state_of(a)
+    assert state["operations"]["s1-live"]["units_interrupted"] == {"c1": 1}
+    assert L.committed_nanos(state) == CALL_COST
+    assert a.view().lock() is None
+
+
+def test_checkpoint_failure_mid_unit_stops_before_the_next_request(
+    tmp_path: Path, a: GitLedgerStore, remote: Path
+) -> None:
+    gov = _panel_governor(a, tmp_path, checkpoint_every=2)
+    gov.begin_unit("c1")
+    gov.before_call(BOUND)
+    gov.after_call(USAGE)
+    away = tmp_path / "away.git"
+    shutil.move(str(remote), str(away))
+    gov.before_call(BOUND)
+    gov.after_call(USAGE)  # the checkpoint after call 2 cannot be pushed
+    assert gov.halt_code == "checkpoint_failed"
+    with pytest.raises(GovernanceStop, match="checkpoint"):
+        gov.before_call(BOUND)
+    shutil.move(str(away), str(remote))
+    assert gov.finish([], ["c1", "c2"], []) == "partial"
+    state = state_of(a)
+    assert state["reservations"][0]["calls"] == 2
+    assert L.committed_nanos(state) == 2 * CALL_COST
+    assert state["operations"]["s1-live"]["units_interrupted"] == {"c1": 2}
+
+
+def test_a_cost_above_its_bound_stops_before_the_next_request(tmp_path: Path, a: GitLedgerStore) -> None:
+    gov = _panel_governor(a, tmp_path)
+    gov.begin_unit("c1")
+    gov.before_call(BOUND)
+    runaway = dict(USAGE, output_tokens=1_000)  # 10x the bound's max_tokens
+    gov.after_call(runaway)
+    assert gov.halt_code == "estimate_exceeded"
+    with pytest.raises(GovernanceStop):
+        gov.before_call(BOUND)
+    assert gov.finish([], ["c1", "c2"], []) == "partial"
+    state = state_of(a)
+    cost = L.call_cost_nanos("claude-opus-5", runaway)
+    assert L.committed_nanos(state) == cost  # recorded at what it actually cost
+    assert state["operations"]["s1-live"]["units_interrupted"] == {"c1": 1}

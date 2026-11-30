@@ -90,6 +90,7 @@ class FakeAPI:
     """Stands in for the anthropic package. Records, never sends."""
 
     def __init__(self, usage: dict[str, int] | None = None, fail_on_call: int | None = None) -> None:
+        self.usage_on_call: dict[int, dict[str, int]] = {}
         self.calls: list[dict[str, Any]] = []
         self.clients = 0
         self.usage = usage or {"input_tokens": 100, "output_tokens": 50,
@@ -113,7 +114,7 @@ class FakeAPI:
                 )
                 return SimpleNamespace(
                     content=[SimpleNamespace(type="text", text=text)],
-                    usage=SimpleNamespace(**api.usage),
+                    usage=SimpleNamespace(**api.usage_on_call.get(len(api.calls), api.usage)),
                     stop_reason="end_turn",
                     model=request["model"],
                     _request_id=f"req_fake_{len(api.calls)}",
@@ -365,3 +366,72 @@ def test_a_conversation_is_reserved_and_settled_as_one_unit(env: SimpleNamespace
     s = state(env)
     assert len(s["reservations"]) == 1 and s["reservations"][0]["calls"] == 2
     assert s["operations"]["s1-chat"]["status"] == "completed"
+
+
+def _judge(env: SimpleNamespace) -> int:
+    return env.run.main([
+        "--cases", str(env.cases), "judge", "--confirm",
+        "--responses", str(env.tmp / "live-responses.json"),
+        "--authorization", "t-e2e", "--operation", "s1-judge",
+        "--out", str(env.tmp / "judge.json"),
+    ])
+
+
+def test_unknown_outcome_on_the_first_judge_lens_sends_nothing_more(
+    env: SimpleNamespace, capsys: Any
+) -> None:
+    authorize(env)
+    api = FakeAPI()
+    install(env, api)
+    assert live(env) == 0
+    api.fail_on_call = len(api.calls) + 1  # the very first judge lens
+    assert _judge(env) == 1
+    assert len(api.calls) == 3 + 1  # no second lens, no second case, nothing re-sent
+    op = state(env)["operations"]["s1-judge"]
+    assert op["status"] == "needs_reconciliation"
+    assert op["units_interrupted"] == {"gov-one": 1}
+    assert op["cases_not_run"] == IDS
+    assert env.store.view().read(LOCK_PATH) is not None
+
+
+def test_a_runaway_cost_mid_panel_stops_the_next_lens_and_reports_coverage(env: SimpleNamespace) -> None:
+    authorize(env)
+    api = FakeAPI()
+    install(env, api)
+    assert live(env) == 0
+    # The first judge lens reports far more output than its 8,192-token bound allows.
+    api.usage_on_call[len(api.calls) + 1] = {
+        "input_tokens": 100, "output_tokens": 50_000,
+        "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0,
+    }
+    assert _judge(env) == 1
+    assert len(api.calls) == 3 + 1
+    op = state(env)["operations"]["s1-judge"]
+    assert op["status"] == "partial"
+    assert op["units_interrupted"] == {"gov-one": 1}
+    assert op["cases_not_run"] == IDS
+    assert env.store.view().read(LOCK_PATH) is None  # cost known: settled, not held
+
+
+def test_a_conversation_halted_mid_way_is_reported_as_interrupted(env: SimpleNamespace) -> None:
+    authorize(env, ops=[{"id": "s1-chat", "mode": "converse", "cases": ["gov-chat"],
+                         "sample": 1, "effort": "low", "max_tokens": 2048}])
+    api = FakeAPI()
+    api.usage_on_call[1] = {"input_tokens": 100, "output_tokens": 9_000,
+                            "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+    install(env, api)
+    rc = env.run.main([
+        "--cases", str(env.cases), "converse", "--confirm",
+        "--authorization", "t-e2e", "--operation", "s1-chat",
+        "--out", str(env.tmp / "chat.json"),
+        "--responses-out", str(env.tmp / "chat-responses.json"),
+    ])
+    assert rc == 1
+    assert len(api.calls) == 1  # turn 2 refused
+    op = state(env)["operations"]["s1-chat"]
+    assert op["status"] == "partial"
+    assert op["units_interrupted"] == {"gov-chat": 1}
+    assert op["cases_not_run"] == ["gov-chat"]
+    assert not (env.tmp / "chat.json").exists()  # nothing scored, so no record claims coverage
+    journal = (env.tmp / "chat.usage.jsonl").read_text().splitlines()
+    assert len(journal) == 1

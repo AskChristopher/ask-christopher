@@ -231,7 +231,7 @@ B: claimed s2-live
    - no long-context surcharge, with bounds above 200,000 input tokens refused
 
    A price change, the 1-hour cache tier or batch pricing needs a code change; an unpriced model fails closed.
-7. **Mid-unit stops are deferred.** A failed checkpoint or an expiry takes effect at the next unit, so a conversation or judge panel already reserved finishes its unit. The per-call reservation check is never deferred.
+7. ~~Mid-unit stops are deferred.~~ **Superseded by the review correction:** every halt now stops the very next request, mid-unit included. See [the review corrections](evaluation-ledger-review-corrections-2026-11-30.md).
 8. **Settlement after a run's last push fails** leaves the full reservation and the lock on the remote until `ledger reconcile`. That is conservative, but manual.
 9. **Expiry uses the container's clock.** Small skew is tolerated, not corrected.
 10. **Ledger pushes may need approval.** In this environment a push can require a permission prompt. Without a rule allowing pushes to `eval-ledger`, every reservation and checkpoint prompts. If a prompt is declined, the run stops before sending, which is safe.

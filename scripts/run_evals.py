@@ -1100,7 +1100,8 @@ def _run(
         on_loop_end(selected, skipped, results)
 
     if not results:
-        print("\nNothing was sent. Writing no record.", file=sys.stderr)
+        print("\nNo case was scored. Writing no record; any request already sent is in the "
+              "usage journal.", file=sys.stderr)
         return 1
 
     suite = SuiteResult(results=tuple(results))
@@ -1637,6 +1638,7 @@ def _judge_record_and_finish(
         "needs_reconciliation" if governor.held else "partial" if not_run else "completed"
     )
     summary["cases_not_run"] = not_run
+    summary["units_interrupted"] = governor.interrupted_units(done)
     summary["settlement"] = "recorded on the ledger after this file was written"
 
     rc = 1
@@ -1806,6 +1808,7 @@ def _run_governed(
             else "completed"
         )
         summary["cases_not_run"] = [c for c in case_ids if c not in done]
+        summary["units_interrupted"] = governor.interrupted_units(completed)
         summary["settlement"] = "recorded on the ledger after this file was written"
         extra["governance"] = summary
 

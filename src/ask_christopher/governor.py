@@ -14,10 +14,15 @@ knows about money:
                 sized to as many remaining units as the budget allows. If not
                 even this unit fits, stop.
 ``before_call`` / ``after_call`` / ``on_unknown_outcome``
-                around each request: check the call fits its reservation, then
-                journal its usage locally (fsync) and checkpoint it to the ledger
-                every few calls. A request that raised with no usage attached is
-                an unknown outcome: its full worst case stays reserved.
+                around each request. Before it: refuse if any halt is in force,
+                if the authorization has expired, or if the request's worst case
+                does not fit what remains of the reservation after recorded
+                consumption and held unknown spend. After it: journal its usage
+                locally (fsync) and checkpoint it to the ledger every few calls.
+                A request that raised with no usage attached is an unknown
+                outcome: its full worst case stays reserved and nothing further
+                is sent - not even the rest of the current judge panel or
+                conversation. Accounting integrity outranks evaluation coverage.
 ``finish``      settle what was spent, release the rest, record the outcome,
                 release the lock - unless an outcome is unknown, in which case
                 the lock and the reservation stay until a person reconciles.
@@ -128,6 +133,8 @@ class Governor:
         self.settlement = "not_started"
         self.current_unit: str | None = None
         self.halt_code: str | None = None
+        self.unit_calls: dict[str, int] = {}
+        self.inflight_bound: tuple[int, int] | None = None
 
     # -- helpers ---------------------------------------------------------
 
@@ -231,7 +238,7 @@ class Governor:
             raise GovernanceStop(self.halted)
         index = self._index(unit_id)
         need = self._unit_cost(index)
-        if self.res_id is not None and self.res_reserved - self.res_consumed >= need:
+        if self.res_id is not None and self._res_remaining() >= need:
             self.current_unit = unit_id
             return
         self._rotate(index)
@@ -287,17 +294,45 @@ class Governor:
 
     # -- per call --------------------------------------------------------
 
+    def _res_remaining(self) -> int:
+        """What the open reservation can still cover: recorded spend and held
+        unknown spend both come off it."""
+        return self.res_reserved - self.res_consumed - self.held
+
+    def _stop(self) -> GovernanceStop:
+        unit = self.current_unit
+        sent = self.unit_calls.get(unit or "", 0)
+        if unit and sent:
+            return GovernanceStop(f"{self.halted} ({unit} interrupted after {sent} request(s))")
+        return GovernanceStop(self.halted)
+
     def before_call(self, bound: CallBound) -> None:
-        # A halt (failed checkpoint, expiry) takes effect at the next unit, not
-        # mid-unit: a unit's reservation was pushed before it began, and
-        # stopping a conversation or a judge panel halfway would bill requests
-        # whose results could never be scored. The reservation check below is
-        # the one that cannot wait.
+        """The last gate before a request is sent. Every check runs every time.
+
+        A halt takes effect immediately, mid-unit included: a judge panel or a
+        conversation may be left incomplete, and is reported as interrupted
+        rather than scored. That is the accepted cost of never sending a
+        request the ledger cannot account for.
+        """
+        if self.halted:
+            raise self._stop()
+        assert self.auth is not None
+        if self.auth.expired(self.clock()):
+            self._halt(f"authorization {self.auth_id} expired during the run", "authorization_expired")
+            raise self._stop()
         cost = bound.worst_nanos(self.model, self.observed_prefix)
-        if self.res_id is None or self.res_reserved - self.res_consumed < cost:
-            self._halt("a call exceeded the reservation for its unit", "reservation_exceeded")
-            raise GovernanceStop(self.halted)
-        self.inflight = (self.current_unit or "?", cost)
+        if self.res_id is None or self._res_remaining() < cost:
+            self._halt("a request did not fit its reservation", "reservation_exceeded")
+            raise self._stop()
+        unit = self.current_unit or "?"
+        self.inflight = (unit, cost)
+        self.inflight_bound = (bound.input_tokens(self.observed_prefix), bound.max_tokens)
+        self.unit_calls[unit] = self.unit_calls.get(unit, 0) + 1
+
+    def interrupted_units(self, completed: Sequence[str]) -> dict[str, int]:
+        """Units that sent at least one request but did not complete."""
+        done = set(completed)
+        return {u: n for u, n in self.unit_calls.items() if u not in done}
 
     def after_call(self, usage: Mapping[str, Any], outcome: str = "ok", **meta: Any) -> None:
         cost = call_cost_nanos(self.model, usage)
@@ -331,9 +366,24 @@ class Governor:
         )
         if cached:
             self.observed_prefix = max(self.observed_prefix or 0, cached)
+        bound = self.inflight_bound
         self.inflight = None
+        self.inflight_bound = None
+        prompt_tokens = sum(
+            int(usage.get(k) or 0)
+            for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        )
+        output_tokens = int(usage.get("output_tokens") or 0)
         if worst is not None and cost > worst:
             self._halt(f"a call cost {format_usd(cost)}, above its bound {format_usd(worst)}", "estimate_exceeded")
+        elif bound is not None and (prompt_tokens > bound[0] or output_tokens > bound[1]):
+            # The total still fitted, but a component broke its bound: the
+            # cost model is wrong for this request, so no later bound can be trusted.
+            self._halt(
+                f"a call reported {prompt_tokens} prompt / {output_tokens} output tokens, "
+                f"above its bound of {bound[0]} / {bound[1]}",
+                "estimate_exceeded",
+            )
         if self.total_calls % self.checkpoint_every == 0:
             self._checkpoint()
 
@@ -434,7 +484,7 @@ class Governor:
                     )
             finish_operation(
                 state, self.op_id, self.holder, outcome, cases_completed, cases_not_run,
-                artifacts, now,
+                artifacts, now, interrupted=self.interrupted_units(cases_completed),
             )
             changes[execution_path(self.auth_id)] = dump_yaml(state)
             if outcome != "needs_reconciliation":
