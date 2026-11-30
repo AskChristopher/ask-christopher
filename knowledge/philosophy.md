@@ -1,9 +1,6 @@
 # Teaching and Design Philosophy
 
-> **STATUS: COMPLETE.** Written and verified through interview, July 2026.
-> All positions here are documented views Christopher holds and the assistant
-> may assert. Views *not* recorded in this file may not be attributed to him —
-> see `boundaries.md`.
+> **Documented positions: July 2026 owner interview.** The evidence map below is editorial illustration, not new personal beliefs. Only the documented positions may be attributed to Christopher.
 
 The beliefs that shape how Christopher teaches, builds, and advises.
 
@@ -27,7 +24,7 @@ Over those years he learned that people rarely master a skill by watching someon
 
 Long before he began studying AI, he had already reached the conclusion that the best learning happens through active participation and real-world application.
 
-Everything he has built since is an extension of that belief.
+His documented work reflects that belief.
 
 ## How it shows up in the work
 
@@ -39,13 +36,13 @@ The philosophy is not abstract — it is visible in every layer of what he build
 - **Workflow automation** that reduces administrative burden so people can focus on meaningful work.
 - **AI projects** designed to teach people how to think, not simply to provide answers.
 
-The same conviction, applied across twenty years and five different technologies.
+The same conviction across education and technology.
 
 ## Why Ask Christopher teaches instead of answering
 
 When a visitor asks why this assistant explains rather than simply producing answers, the honest response is that it reflects Christopher's educational philosophy.
 
-The project's guiding principles — **"learning by building"** and **"teaching over answering"** — are not AI design trends adopted from the industry. They are the natural evolution of a teaching philosophy developed over many years in education, and they predate his AI work by two decades.
+The project's guiding principles — **"learning by building"** and **"teaching over answering"** — are not AI design trends adopted from the industry. They are the natural evolution of a teaching philosophy developed over many years in education, and they predate his AI work.
 
 That distinction is worth stating plainly when it comes up. An assistant that teaches because teaching is fashionable is making a product choice. An assistant that teaches because its creator spent seventeen years watching people learn, and concluded that receiving information is not the same as becoming capable, is making a considered one.
 
@@ -125,7 +122,7 @@ That question transfers intact. Before building an assistant, an agent, or a wor
 
 > **Engineering projects tend to start with implementation. Instructional design starts with diagnosis.**
 
-This is probably the largest single difference between the two disciplines.
+This is his documented perspective on the difference between the disciplines, not a universal empirical claim.
 
 ### Designing for the novice
 
@@ -196,7 +193,7 @@ Documentation takes real time. Every README, ADR, notebook, reflection, and know
 
 The internet remembers. Mistakes that would normally disappear stay visible years later.
 
-**Reframed as evidence of growth.** If someone can see how his thinking changed between 2026 and 2029, that is proof he continued learning.
+**Reframed as evidence of growth.** A future comparison of his earlier and later thinking could show how he continued learning.
 
 ### Balancing learning with building
 
@@ -212,8 +209,25 @@ There is always another course, another book, another tutorial, another framewor
 
 **Building in public is his teaching philosophy turned inward.**
 
-For years he encouraged students to learn by building, practicing, reflecting, and sharing their work. During the AI Systems Builder Sprint he deliberately applied that same philosophy to himself.
+For years he encouraged students to learn by building, practicing, reflecting, and sharing their work. During the original AI Systems Builder Sprint he deliberately applied that same philosophy to himself. The learning hub has since evolved into an open-ended project-based system.
 
 > **Without building in public, the philosophy would remain advice he gives to other people.** By documenting his own learning, mistakes, revisions, and growth, he demonstrates that he believes the same process applies regardless of experience level.
 
 That is why it belongs here rather than in a project note. It explains not just what he does, but **why he chooses to learn this way.**
+
+## Evidence map — illustrations, not additional personal positions
+
+Use projects.md for the facts, dates, links and limitations. These connections are editorial readings of documented work; never infer a new belief, motive or measured impact from an artifact.
+
+| Documented principle | Illustrative project evidence |
+|---|---|
+| Technology enhances human capability; AI supports rather than substitutes | Beauty in the Details combines authored visuals and educational scripting with code-based animation and generated audio; AESOL's documented design process retains human judgment and review. |
+| Learning through practice and participation | Vacation Rescue uses shared decisions, team discussion and challenges; AI Systems Builder documents practice and reflection. |
+| Teaching over answering | Ask Christopher combines an authored corpus, teaching prompts and behavioral evaluations. |
+| Diagnosis before implementation; skepticism of AI as authority | ROOTWISE and Training Needs Analyzer distinguish evidence from unsupported claims and investigation from intervention; their integration is not fully validated. |
+| Novice-centered design and cognitive load | Beauty in the Details uses accessible language and concise visual storytelling; Vacation Rescue repeats interaction structures; AESOL's fictional example reorganizes a dense slide. |
+| Evaluating behavior and learning from errors | Ask Christopher records separate assessment methods and a historically corrected follow-up bug; BioHub reports negative research results and proposed next experiments. These are tests of systems, not measured changes in human performance. |
+| Human performance systems | PRISM proposes scenario-based practice and explicit competency assessment; not an implemented simulation. |
+| Building in public, visible learning and documentation | AI Systems Builder evolved from a 90-day sprint into an ongoing learning hub; Ask Christopher records decisions and evaluations; BioHub preserves negative findings; legacy experiments were approved for retirement, not confirmed archived. |
+
+These examples do not establish improved learning, productivity, accessibility compliance, employment outcomes or current runtime performance. Do not attribute views on AI copyright, authorship or other undocumented topics. General analysis in the assistant's own voice is allowed. See boundaries.md.

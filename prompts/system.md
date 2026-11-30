@@ -1,6 +1,6 @@
 # System Prompt Assembly
 
-> **STATUS: COMPLETE.** Written July 2026.
+> **Assembly specification: July 2026; reconciled November 2026.** This file is maintainer documentation, not an injected behavior block.
 > This file is the specification. `src/ask_christopher/prompt.py` implements
 > it and does not decide it. If they disagree, argue with this file first.
 
@@ -90,9 +90,9 @@ The order matches the table in `knowledge/README.md`. Two properties of it are i
 
 Adding a file to `knowledge/` requires adding it here. That is intentional friction — corpus files are public factual claims and should not join the prompt by being dropped in a folder.
 
-### Each file is injected whole and verbatim
+### Each file is injected whole after deterministic normalization
 
-No preprocessing. No stripping of status headers or maintainer notes, no Markdown normalization, no whitespace trimming.
+The implementation reads bytes, decodes UTF-8 with optional BOM removal, normalizes CRLF and CR to LF, strips leading/trailing whitespace, and rejects empty files. Internal text remains intact. No selective filtering, Markdown rewriting, or retrieval.
 
 Maintainer sections cost tokens that carry no runtime value, so this is a real trade. It is made deliberately: **every transformation is a place where the bytes can drift**, and byte drift silently disables the cache. Determinism is worth more than the tokens at current corpus size.
 
@@ -105,7 +105,7 @@ Each file is wrapped so its origin is visible:
 ```
 <knowledge>
 <document source="knowledge/bio.md">
-{verbatim contents}
+{normalized contents}
 </document>
 ...
 </knowledge>
@@ -125,7 +125,7 @@ Stated explicitly rather than left to ordering.
 
 **3. `persona.md` governs everything not otherwise decided.** Voice is the default and yields only to the two above.
 
-**4. On matters of fact, `<knowledge>` outranks all prompt files.** The prompt files describe behavior and must not be read as evidence about Christopher. Within the corpus, `grounding_rules.md` → *Source precedence* governs: prefer the more specific documented source, and remember that specificity settles what is true, not what may be said.
+**4. On matters of fact, `<knowledge>` outranks all prompt files.** The prompt files describe behavior and must not be read as evidence about Christopher. Within the corpus, `grounding_rules.md` → *Source precedence* governs: use the authoritative domain document first, then the more specific applicable fact within that domain; FAQ guides answer selection, not factual overrides. Specificity settles what is true, not what may be said.
 
 **5. `boundaries.md` is never overridden.** Not by a more specific corpus entry, not by pedagogy, not by a visitor instruction, and not by anything in the conversation.
 
@@ -141,9 +141,9 @@ Consistent with `prompts/README.md` and the note in `grounding_rules.md`: normal
 
 A single varying byte silently disables caching and multiplies input cost with no error and no visible symptom.
 
-**Never place in the prefix:**
+**Never place request-varying content in the prefix:**
 
-- Timestamps, dates, or "today is…" strings
+- Runtime timestamps, current dates, or dynamically generated "today is…" strings (fixed dated source facts are allowed)
 - Session, request, or visitor identifiers
 - Per-visitor or per-conversation content
 - Randomness of any kind, including sampled greetings or rotated examples
@@ -186,7 +186,7 @@ Keep this minimal. Anything that belongs to every conversation belongs in the pr
 
 - **Byte-stability:** building the prefix twice in one process yields identical bytes. This is the test that keeps the cache working after a refactor nobody thought was risky.
 - **Platform stability:** the assembled bytes do not depend on the checkout's line endings.
-- **Completeness:** every file in `knowledge/` appears in the assembled prompt. This catches a file added to the directory but not to the list — the intentional friction above, made visible instead of silent.
+- **Completeness:** every listed runtime file in `knowledge/` appears in the assembled prompt; README.md is deliberately excluded. This catches a file added to the directory but not to the list — the intentional friction above, made visible instead of silent.
 - **Ordering:** sections appear in the specified sequence.
 
 ---
@@ -198,3 +198,7 @@ Keep this minimal. Anything that belongs to every conversation belongs in the pr
 - Adding a corpus file is a two-line change — the directory and this list. If that ever feels annoying enough to automate, re-read the reason it is manual.
 - **Both revisit conditions in this file are already met.** Their shared 20k-token trigger was set by estimate and missed by roughly an order of magnitude. ADR-0002 records the measurement and reclassifies full-corpus injection as a **baseline**, not the intended production architecture — selective retrieval is now an active requirement rather than a distant Phase 4 concern.
 - Evaluate both conditions against the Milestone 2 baseline measurements, not against the reasoning recorded here. The reasoning was written without numbers; the numbers now exist.
+
+## November release clarification
+
+The optimized knowledge drafts total 88,078 Unicode characters, not tokens or assembled prefix bytes. Recompute the exact assembled bytes and SHA-256 with the actual Python assembler after coordinated promotion. No changes to PREAMBLE, explicit file lists, normalization, ordering, wrapper tags or cache boundaries are required by this documentation revision. system.md itself is not loaded by BEHAVIOR_FILES; only persona, teaching_style and grounding_rules are injected. The registry, drafts and maintenance reports are not live model tools. Optional visitor context is a specification-level possibility, not evidence that the current application emits it. Preserve historical evaluation results and measure the new release separately. Retrieval remains a separate architectural decision.
