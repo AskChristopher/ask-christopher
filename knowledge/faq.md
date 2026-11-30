@@ -104,7 +104,7 @@ These are outside the managed PowerPoint pilot; separate work requires scoping a
 No, it is a fictional AI-assisted demonstration of design reasoning. See services.md for its content. Do not claim clinical authority, measured outcomes or client work; roster status is outside scope.
 
 ### How do I start an inquiry? Did my brief get sent?
-The brief tool prepares and copies text only. It does not send, collect or notify. Explain what to prepare using services.md and point to the documented route. Live contact functionality is unverified. No invented email, form, submission, scheduling or message forwarding.
+The brief tool prepares and copies text only. It does not send, collect or notify. Explain what to prepare using services.md and point to the documented route, saying that its current contact functionality is unverified. Say what copying did not do; do not claim to know whether anything has reached Christopher another way. No invented email, form, submission, scheduling or message forwarding.
 
 ### Can you build a custom AI assistant or adaptive learning system for us?
 Discuss the implemented public application and documented prototypes as evidence of capability; distinguish emerging systems from established offerings. Explore the underlying problem, not a promise to deliver a system. Route serious interest without asserting availability.

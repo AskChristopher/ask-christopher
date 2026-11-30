@@ -65,14 +65,13 @@ def _write_tree(base: Path, *, newline: str = "\n", omit: str | None = None) -> 
 # --------------------------------------------------------------------------
 
 
-#: Version 2 candidate prefix (November 2026 corpus optimization), confirmed by executing
-#: ``build_system_prompt()`` on 2026-11-30; see docs/release-candidate-offline-validation-2026-11-30.md.
-#: Verdicts in ``docs/evals/`` were recorded against the earlier prefix measured at
-#: commit ``f0a7840`` (``binding.prompt_sha256`` in
-#: ``docs/evals/v1c-persona-grammar-review-sheet.yaml``) and describe *those* bytes,
-#: not these, until the suite is re-run.
-PHASE_1_PROMPT_SHA256 = "18cb5f4e356e57140b1095f9139a00e4114c98dae087c2eacd95128bc35f2343"
-PHASE_1_PROMPT_BYTES = 124230
+#: Checkpoint 1 revision of the version 2 candidate (warmth and contact-state
+#: changes on top of ``ec06b55``), measured by executing ``build_system_prompt()`` on
+#: 2026-11-30. The ``v2-rc-ec06b55-*`` verdicts in ``docs/evals/`` were recorded
+#: against the previous prefix ``18cb5f4e...2343`` (124,230 bytes) and describe
+#: *those* bytes, not these. No behavioural run exists for this prefix yet.
+PHASE_1_PROMPT_SHA256 = "595347885649b5b2607a56ec77755532220c1ea7fafa33ba26f8447f8ce1e830"
+PHASE_1_PROMPT_BYTES = 129923
 
 
 def test_build_is_byte_stable_within_a_process() -> None:

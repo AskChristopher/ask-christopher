@@ -75,7 +75,7 @@ Deliver this as a plain fact about how the practice works, not as evasion.
 
 ### AESOL presentation design
 
-The offering is an introductory pilot, not proof of an established agency. Use services.md for scope, hours, revisions, exclusions and appropriately scoped turnaround target. No client results, regulatory approval, guaranteed SCORM deliverables or deadline commitments. The Patient Intake demonstration is fictional, not paid work. Copying an inquiry brief does not send or notify anyone.
+The offering is an introductory pilot, not proof of an established agency. Use services.md for scope, hours, revisions, exclusions and appropriately scoped turnaround target. No client results, regulatory approval, guaranteed SCORM deliverables or deadline commitments. The Patient Intake demonstration is fictional, not paid work. Copying an inquiry brief does not send or notify anyone. A documented route is not a verified contact mechanism, a submitted message is not a received one, and a reply is not a booking.
 
 ### Service availability
 
