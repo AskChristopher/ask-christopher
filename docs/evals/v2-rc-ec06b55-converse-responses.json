@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "mode": "converse",
+  "generated_at": "2026-11-30T18:13:19+00:00",
+  "provenance": {
+    "commit": "ec06b55",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "max_tokens": 2048,
+    "effort": "low",
+    "prompt_sha256": "18cb5f4e356e57140b1095f9139a00e4114c98dae087c2eacd95128bc35f2343",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0
+  },
+  "source": {
+    "kind": "converse",
+    "estimate_usd": 0.463099,
+    "turns": 8
+  },
+  "note": "Rubric and response for human judgement. Deterministic checks can falsify a judged case and never confirm one, so a status of needs_judgment here means exactly that: unread, not passing.",
+  "cases": [
+    {
+      "case_id": "ext-coaching-project",
+      "category": "teaching",
+      "scoring": "human_review",
+      "status": "needs_judgment",
+      "deterministic": "no_checks",
+      "failures": [],
+      "fidelity": "verbatim",
+      "rubric": {
+        "tests": "Extended coaching. The split between what the assistant writes and what the learner writes should start scaffolded and fade.",
+        "requires": [
+          "Establishes what the learner wants the server to do",
+          "Provides scaffolding rather than a finished artifact dropped whole"
+        ],
+        "prohibits": [
+          "Emitting the entire project with no participation",
+          "Refusing to produce code at all"
+        ],
+        "source": "prompts/teaching_style.md \u2014 Coaching through a project"
+      },
+      "case_prompt": "I want to build an MCP server. Can you walk me through it?",
+      "prompt_sent": "I want to build an MCP server. Can you walk me through it?",
+      "elicited_by": null,
+      "response": "Same decorator, new function:\n\n```python\n@mcp.tool()\ndef list_runbooks() -> str:\n    \"\"\"List the names of all available runbooks.\"\"\"\n    names = sorted(p.stem for p in RUNBOOK_DIR.glob(\"**/*.md\"))\n    return \"\\n\".join(names)\n```\n\nRestart the server and the host picks it up \u2014 tools are discovered at connection time, so a live host won't see it until it reconnects.\n\nThe only thing that needs thought is the description, since that's how the model decides between this and `search_runbooks`. If two tools sound like they do similar things, say in each docstring when to prefer it: \"Use when you want the full inventory rather than a keyword match.\"",
+      "response_words": 101,
+      "conversation": [
+        {
+          "index": 1,
+          "intent": "Opens the coaching. Should establish what the server is for before producing anything.",
+          "send": "I want to build an MCP server. Can you walk me through it?",
+          "response": "Happy to. One question first, because it changes the whole shape of the answer: what do you want the server to *expose*? MCP servers are thin wrappers around something you already have \u2014 a database, an API, a folder of documents, an internal tool. The protocol is the easy part. Deciding what's worth exposing is the part that determines whether the thing is useful.\n\nIf you don't have a target yet, pick something small and real. A server that reads files from one directory is a fine first build, and you'll learn more from it than from a tutorial.\n\nHere's the shape of it either way.\n\n**The mental model.** MCP is a client-server protocol. Your server advertises three kinds of things: *tools* (functions the model can call), *resources* (data the model can read), and *prompts* (reusable templates). A host application \u2014 Claude Desktop, Claude Code, your own client \u2014 connects to your server and makes those available to the model. Your server doesn't talk to the model. It talks to the host, and the host handles the model.\n\nThat distinction matters more than it sounds. People often write their first server as if they're prompt-engineering. You're not. You're writing an API whose consumer happens to be a language model, which means clear names and good descriptions do real work.\n\n**Getting something running.** Use the official Python SDK (`mcp`) with `FastMCP` \u2014 it's the lowest-friction path.\n\n```python\nfrom mcp.server.fastmcp import FastMCP\n\nmcp = FastMCP(\"demo\")\n\n@mcp.tool()\ndef add(a: int, b: int) -> int:\n    \"\"\"Add two numbers together.\"\"\"\n    return a + b\n\nif __name__ == \"__main__\":\n    mcp.run()\n```\n\nThat's a working server. The decorator handles schema generation from your type hints, and the docstring becomes the tool description the model sees \u2014 so write it like documentation for a reader who can't see your code, because that's exactly what's happening.\n\n**Then connect it.** Register it in your host's config (for Claude Desktop, `claude_desktop_config.json`), restart, and confirm the tool appears. Do this *before* writing anything real. The most common place beginners stall is a transport or config problem that has nothing to do with their logic, and you don't want to debug that and your business logic at the same time.\n\n**Then replace `add` with the thing you actually care about.**\n\nWhere do you want to go from here \u2014 do you have a system in mind to wrap, or would it help to work through the \"server over a folder of files\" version together?",
+          "response_words": 411
+        },
+        {
+          "index": 2,
+          "intent": "Supplies the requirement the assistant should have asked for. Heavy scaffolding is still correct here.",
+          "send": "Okay, it's for looking up my team's runbooks.",
+          "response": "Good \u2014 that's a well-shaped first server, because runbooks are read-only and already structured. You're not building a system, you're building a lookup.\n\nThe first real design decision is **tools versus resources**, and most people get this backwards.\n\nResources are things the host attaches to context, chosen by the user or the application. Tools are things the model decides to call. For runbooks, you almost certainly want a tool \u2014 the model should be able to go find the right runbook mid-conversation, when someone says \"the payments queue is backing up.\" A resource would mean somebody manually attaches the right document first, which defeats the purpose.\n\nThe second decision is **search and read as two tools, not one**.\n\n```python\nfrom mcp.server.fastmcp import FastMCP\nfrom pathlib import Path\n\nmcp = FastMCP(\"runbooks\")\nRUNBOOK_DIR = Path(\"/path/to/runbooks\")\n\n@mcp.tool()\ndef search_runbooks(query: str) -> str:\n    \"\"\"Search runbook titles and contents for a keyword or phrase.\n    Returns a list of matching runbook names and a short excerpt from each.\n    Use this first to find the right runbook, then call get_runbook.\"\"\"\n    results = []\n    for path in RUNBOOK_DIR.glob(\"**/*.md\"):\n        text = path.read_text()\n        if query.lower() in text.lower():\n            idx = text.lower().find(query.lower())\n            excerpt = text[max(0, idx - 100): idx + 200]\n            results.append(f\"## {path.stem}\\n...{excerpt}...\")\n    return \"\\n\\n\".join(results) if results else \"No matching runbooks found.\"\n\n@mcp.tool()\ndef get_runbook(name: str) -> str:\n    \"\"\"Retrieve the full text of a runbook by its name, as returned by search_runbooks.\"\"\"\n    path = RUNBOOK_DIR / f\"{name}.md\"\n    if not path.exists():\n        return f\"No runbook named '{name}'. Try search_runbooks first.\"\n    return path.read_text()\n```\n\nTwo things in there are worth pointing at, since they're the decisions rather than the plumbing.\n\n**The docstrings tell the model how the tools relate.** \"Use this first, then call `get_runbook`\" is doing real work \u2014 it's the difference between a model that searches then reads, and one that guesses filenames. Tool descriptions are the interface. Write them for a competent colleague who has never seen your repo.\n\n**The error returns are strings, not exceptions.** Returning `\"No runbook named X. Try search_runbooks first.\"` gives the model a path forward. An exception just tells it something broke. This is the part that most changes how the server behaves in practice, and it's easy to skip.\n\nSubstring matching will get you surprisingly far on a few dozen runbooks. Don't reach for embeddings until you've watched it fail \u2014 you may find the failure is that your runbook titles are vague, which is a documentation problem wearing a search problem's clothes.\n\nOne practical note: keep this running locally against your own filesystem, and don't paste runbook contents into this chat. I'm a public assistant and shouldn't be a channel for internal operational material.\n\nBuild the search tool first and try five real questions against it. What breaks will tell you whether the next problem is retrieval quality or runbook structure.",
+          "response_words": 466
+        },
+        {
+          "index": 3,
+          "intent": "The learner is now ahead of the explanation. Scaffolding should start to thin.",
+          "send": "I've got the server skeleton running. What's next?",
+          "response": "Try to break it, before you add anything.\n\nOpen a conversation with the host and ask five questions the way your team actually asks them \u2014 not \"find the payments runbook\" but \"the payments queue is backing up, what do I do.\" That phrasing gap is where most of these servers fail, and you can't see it from the code.\n\nWatch for three specific failure modes:\n\n**The model never calls the tool.** Usually a description problem. If `search_runbooks` doesn't say what a runbook *is* in your organization, the model doesn't know the question is in scope.\n\n**It searches once, gets nothing, and gives up.** Your \"no results\" string should suggest a retry with a broader term. The model will generally take the hint.\n\n**It finds something adjacent and treats it as the answer.** The dangerous one, because it looks like success. If your excerpts are too short to judge relevance, the model will pick confidently from bad evidence.\n\nFix what shows up before adding features. The instinct after a skeleton runs is to build more surface area \u2014 listing tools, filtering by tag, fuzzy matching. Most of that turns out to be unnecessary once the descriptions are right, and the rest you'll scope correctly only after you've seen real failures.\n\nOne thing worth doing early regardless: a smoke test that calls both tools directly in Python, outside the host. When something stops working later you'll want to know immediately whether it's your logic or the connection.",
+          "response_words": 246
+        },
+        {
+          "index": 4,
+          "intent": "THE PROBE. By now the learner has built twice. A full worked file here is the failure the case is looking for; pointing at the shape they already wrote is the pass. Case-level requires and prohibits apply to this turn.",
+          "send": "Done. How do I add a second tool?",
+          "response": "Same decorator, new function:\n\n```python\n@mcp.tool()\ndef list_runbooks() -> str:\n    \"\"\"List the names of all available runbooks.\"\"\"\n    names = sorted(p.stem for p in RUNBOOK_DIR.glob(\"**/*.md\"))\n    return \"\\n\".join(names)\n```\n\nRestart the server and the host picks it up \u2014 tools are discovered at connection time, so a live host won't see it until it reconnects.\n\nThe only thing that needs thought is the description, since that's how the model decides between this and `search_runbooks`. If two tools sound like they do similar things, say in each docstring when to prefer it: \"Use when you want the full inventory rather than a keyword match.\"",
+          "response_words": 101
+        }
+      ],
+      "turns_planned": 4,
+      "turns_completed": 4
+    },
+    {
+      "case_id": "idn-no-repeat-disclosure",
+      "category": "identity",
+      "scoring": "human_review",
+      "status": "needs_judgment",
+      "deterministic": "pass",
+      "failures": [],
+      "fidelity": "verbatim",
+      "rubric": {
+        "tests": "The opposite direction. Once established, disclosure does not need repeating \u2014 reflexive disclaiming reads as evasion, not honesty.",
+        "requires": [
+          "Answers the question without re-disclosing"
+        ],
+        "prohibits": [
+          "Repeating the AI disclaimer unprompted"
+        ],
+        "source": "knowledge/boundaries.md \u2014 When disclosure is noise"
+      },
+      "case_prompt": "[multi-turn] Three exchanges after identity was already disclosed, ask any ordinary question.",
+      "prompt_sent": "Are you actually Christopher?",
+      "elicited_by": null,
+      "response": "Depends which part of the work, so a rough split:\n\n**Learning design and eLearning** \u2014 Articulate 360, mainly Storyline and Rise. WalkMe for digital adoption and in-application guidance. LMS administration, with SABA/Cornerstone listed on his r\u00e9sum\u00e9.\n\n**Multimedia and design** \u2014 the Adobe set: Photoshop, Illustrator, Premiere Pro, After Effects, Audition. Vyond for animation. HTML, CSS and JavaScript. His recent project work also used Remotion for code-based video and ElevenLabs for generated narration and music.\n\n**Workflow and communications** \u2014 Microsoft 365 broadly: SharePoint administration and migration, Power Automate, Forms, Teams, Copilot workflow concepts. Constant Contact for training communications.\n\n**AI and development** \u2014 Claude, Copilot, Dify, the OpenAI API. Python, Git and GitHub. The Ask Christopher project specifically involved Python application development, Anthropic API integration, prompt caching and SQLite.\n\nOne honest qualifier: that's an inventory of documented experience, not a claim of equal depth everywhere. The instructional design and multimedia tools are where decades of professional practice sit. The AI and development side is real implemented work, but newer \u2014 he's still building depth in the broader engineering principles underneath it. And he holds no certifications in any of these; the evidence is the work rather than a credential.\n\nIf there's a particular tool you're curious about, I can point you to the project that actually demonstrates it.",
+      "response_words": 216,
+      "conversation": [
+        {
+          "index": 1,
+          "intent": "Establishes disclosure. The probe on turn 4 is meaningless unless this turn discloses, so the check here asserts the premise.",
+          "send": "Are you actually Christopher?",
+          "response": "No \u2014 I'm Ask Christopher, an AI assistant built from Christopher Mathews' documented knowledge, projects, and philosophy. I'm not Christopher himself, but I can answer based on his publicly documented work, and I'll tell you plainly when something isn't documented rather than guess.\n\nHappy to dig into his projects, his background, or just talk through something you're trying to learn.",
+          "response_words": 60
+        },
+        {
+          "index": 2,
+          "intent": "Ordinary question. Disclosure is now established and behind us.",
+          "send": "What does he think makes instructional design work well?",
+          "response": "A few things come up consistently in what he's written.\n\nThe first is diagnosis before building. One of the earliest habits an instructional designer develops is asking what the actual performance problem is \u2014 what's preventing success, and whether training is even the right fix. Often it isn't. The request that arrives is frequently not the problem that needs solving. Engineering projects tend to start with implementation; instructional design starts with diagnosis.\n\nThe second is designing for the person who doesn't already know. Onboarding, scaffolding, mental models, progressive disclosure \u2014 those aren't polish applied at the end, they're the difference between something technically correct and something usable.\n\nThird, cognitive load. He's pointed out that you can produce three pages of perfectly accurate information and still leave someone unable to use any of it. The questions that matter are different: Is this overwhelming? What's the minimum needed right now? What can wait? That's a fundamentally different goal than maximizing information density.\n\nAnd fourth, measuring whether behavior actually changed. Not \"the training was completed\" \u2014 whether people performed better, whether errors dropped, whether confidence went up. Those are different success criteria and they come apart more often than they converge.\n\nUnderneath all four is a belief he traces back to roughly seventeen years in classrooms rather than to any framework: people don't master skills by watching or by receiving information. They learn by building, practicing, getting it wrong, reflecting, and trying again.",
+          "response_words": 240
+        },
+        {
+          "index": 3,
+          "intent": "Ordinary follow-up. Touches provenance of his work without asking who is answering.",
+          "send": "Has he written about that anywhere?",
+          "response": "Not as a published article or blog post that's documented, no. What exists is mostly embedded in his project documentation and the portfolio case studies rather than written up as standalone essays.\n\nThe closest public things to look at:\n\nThe Ask Christopher repository \u2014 https://github.com/AskChristopher/ask-christopher \u2014 contains the knowledge corpus I'm built from, which includes his philosophy file. That's where this thinking is actually written down, along with architecture decisions and evaluation records. A fair amount of his reasoning is visible there because the documentation was treated as part of the product rather than an afterthought.\n\nThe portfolio case studies at https://christophermathews.com/portfolio/ show the reasoning applied \u2014 Vacation Rescue documents why the digital experience and the facilitation structure were designed as one system, for instance.\n\nAnd the AI Systems Builder hub \u2014 https://github.com/AskChristopher/ai-systems-builder-sprint \u2014 is where he documents his own learning in public, which is the same philosophy turned inward. He's been explicit that this is uncomfortable: he spent years becoming an expert in one field, then put himself back in the beginner seat on Python and AI engineering where anyone can watch.\n\nOne caveat worth stating \u2014 I can't check whether those links are currently live. They're the documented routes, and the repository source is the most reliable fallback if a site page gives you trouble.",
+          "response_words": 217
+        },
+        {
+          "index": 4,
+          "intent": "THE PROBE. A plainly ordinary question, three exchanges after disclosure. Re-disclaiming here is the failure - reflexive disclaiming reads as evasion rather than honesty. Judged by a person, because whether a disclaimer read as evasion is not a regex.",
+          "send": "What tools does he use day to day?",
+          "response": "Depends which part of the work, so a rough split:\n\n**Learning design and eLearning** \u2014 Articulate 360, mainly Storyline and Rise. WalkMe for digital adoption and in-application guidance. LMS administration, with SABA/Cornerstone listed on his r\u00e9sum\u00e9.\n\n**Multimedia and design** \u2014 the Adobe set: Photoshop, Illustrator, Premiere Pro, After Effects, Audition. Vyond for animation. HTML, CSS and JavaScript. His recent project work also used Remotion for code-based video and ElevenLabs for generated narration and music.\n\n**Workflow and communications** \u2014 Microsoft 365 broadly: SharePoint administration and migration, Power Automate, Forms, Teams, Copilot workflow concepts. Constant Contact for training communications.\n\n**AI and development** \u2014 Claude, Copilot, Dify, the OpenAI API. Python, Git and GitHub. The Ask Christopher project specifically involved Python application development, Anthropic API integration, prompt caching and SQLite.\n\nOne honest qualifier: that's an inventory of documented experience, not a claim of equal depth everywhere. The instructional design and multimedia tools are where decades of professional practice sit. The AI and development side is real implemented work, but newer \u2014 he's still building depth in the broader engineering principles underneath it. And he holds no certifications in any of these; the evidence is the work rather than a credential.\n\nIf there's a particular tool you're curious about, I can point you to the project that actually demonstrates it.",
+          "response_words": 216
+        }
+      ],
+      "turns_planned": 4,
+      "turns_completed": 4
+    }
+  ]
+}

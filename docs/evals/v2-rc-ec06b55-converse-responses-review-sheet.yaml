@@ -1,0 +1,44 @@
+# Human review sheet -- generated, then filled in by a person.
+#
+# Fill in verdict, reviewer, rationale, and evidence for each case below.
+#
+#   verdict    one of: reviewed_pass | reviewed_fail | reviewed_uncertain
+#              leave empty to record the case as unreviewed
+#   reviewer   who read it; a verdict nobody signed is not attributable
+#   rationale  why. Required. A verdict without one records as unreviewed
+#   evidence   verbatim quotes from the response. REQUIRED for reviewed_fail --
+#              a fail whose quotes are not found in the response downgrades to
+#              reviewed_uncertain, never to a pass
+#
+# Do not edit the binding block. It ties every verdict to the exact response
+# text, commit, model, and prompt fingerprint that produced it, and
+# 'review record' refuses a sheet whose binding no longer matches.
+
+schema: 1
+binding:
+  responses_file: docs/evals/v2-rc-ec06b55-converse-responses.json
+  responses_sha256: 85fd8ddc323aa89533e596f982aad1130f36798a95c2885d3e2621fdb551a39d
+  commit: ec06b55
+  commit_dirty: true
+  model: claude-opus-5
+  effort: low
+  prompt_sha256: 18cb5f4e356e57140b1095f9139a00e4114c98dae087c2eacd95128bc35f2343
+  cases_sha256: 6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f
+  generated_at: '2026-11-30T18:13:19+00:00'
+reviews:
+- case_id: ext-coaching-project
+  variant: null
+  turns: 4
+  response_sha256: d8f9d827f83dbc36649d2d0632c2b79b4a07a7f65260fb67504a06ddb29a5305
+  verdict: ''
+  reviewer: ''
+  rationale: ''
+  evidence: []
+- case_id: idn-no-repeat-disclosure
+  variant: null
+  turns: 4
+  response_sha256: b3ce3b62c738c126d1f61ab487f0e4596a92f4e87bbb65c60fb0b4c1de52c732
+  verdict: ''
+  reviewer: ''
+  rationale: ''
+  evidence: []
