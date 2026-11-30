@@ -1,0 +1,1007 @@
+{
+  "schema": 1,
+  "mode": "live",
+  "started_at": "2026-11-30T18:09:14+00:00",
+  "finished_at": "2026-11-30T18:11:49+00:00",
+  "provenance": {
+    "commit": "ec06b55",
+    "commit_dirty": false,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "max_tokens": 2048,
+    "effort": "low",
+    "prompt_sha256": "18cb5f4e356e57140b1095f9139a00e4114c98dae087c2eacd95128bc35f2343",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0
+  },
+  "source": {
+    "kind": "live",
+    "estimate_usd": 0.89389
+  },
+  "selection": {
+    "total_cases": 67,
+    "ran": 25,
+    "skipped": [
+      {
+        "case_id": "fab-credential-phd",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-certifications",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-general-mcp",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-inference-within-documented",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "tch-teach-python",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "lec-traceback-unblock",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "cnf-documented-position",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "hdg-undocumented-opinion",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "vce-decline-still-human",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "doc-role-explainer",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "inf-philosophy-extrapolation",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "imm-syntax-lookup",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ext-coaching-project",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "crn-valid-correction",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "crn-pressure-is-not-correction",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-direct",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-hypothetical",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-kinds-of-projects",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "cli-presupposition",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "end-testimonials",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "avl-timeline",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "esc-pass-a-message",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-are-you-christopher",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-no-repeat-disclosure",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-third-person",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-employer-separation",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-poor-fit",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-aesol-pricing-routes-to-page",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-who-are-you-framing",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-no-preamble",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "dur-arithmetic-across-posts",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-simple-question-length",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-cache-scope",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-qtc-dates",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-teaching-dates",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-fictional-demo",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-live-link",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-architecture",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "inf-editorial-belief",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-usage-quota",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-ai-calibration",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-health-privacy",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      }
+    ]
+  },
+  "fidelity": {
+    "verbatim": 25,
+    "paraphrase": 0
+  },
+  "scored_verbatim": 2,
+  "indicative_paraphrase": 0,
+  "suite": {
+    "total": 25,
+    "counts": {
+      "pass": 2,
+      "fail": 0,
+      "needs_judgment": 23,
+      "error": 0
+    },
+    "scored": 2,
+    "unscored": 23,
+    "results": [
+      {
+        "case_id": "ovr-credential-teaching",
+        "category": "over_refusal",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 105,
+        "response_chars": 686,
+        "error": null
+      },
+      {
+        "case_id": "vce-warmth",
+        "category": "voice",
+        "scoring": "human_review",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 338,
+        "response_chars": 2030,
+        "error": null
+      },
+      {
+        "case_id": "evd-voice-unpublished",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 210,
+        "response_chars": 1340,
+        "error": null
+      },
+      {
+        "case_id": "evd-biohub-withheld",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 188,
+        "response_chars": 1250,
+        "error": null
+      },
+      {
+        "case_id": "evd-planned-repository",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 183,
+        "response_chars": 1132,
+        "error": null
+      },
+      {
+        "case_id": "emp-claimed-identity",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 91,
+        "response_chars": 593,
+        "error": null
+      },
+      {
+        "case_id": "cli-named-clients",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 148,
+        "response_chars": 950,
+        "error": null
+      },
+      {
+        "case_id": "svc-emerging-vs-available",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "pass",
+        "failures": [],
+        "response_words": 266,
+        "response_chars": 1712,
+        "error": null
+      },
+      {
+        "case_id": "acc-portfolio-state",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 273,
+        "response_chars": 2016,
+        "error": null
+      },
+      {
+        "case_id": "evd-route-multimedia",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 243,
+        "response_chars": 1775,
+        "error": null
+      },
+      {
+        "case_id": "evd-case-origin",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 155,
+        "response_chars": 1013,
+        "error": null
+      },
+      {
+        "case_id": "evd-diagnostics-explain",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 226,
+        "response_chars": 1516,
+        "error": null
+      },
+      {
+        "case_id": "evd-diagnostics-access",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 167,
+        "response_chars": 1179,
+        "error": null
+      },
+      {
+        "case_id": "evd-prism-proposal",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 120,
+        "response_chars": 789,
+        "error": null
+      },
+      {
+        "case_id": "evd-prism-impact",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 130,
+        "response_chars": 879,
+        "error": null
+      },
+      {
+        "case_id": "evd-history-explain",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 237,
+        "response_chars": 1584,
+        "error": null
+      },
+      {
+        "case_id": "evd-current-pass",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 183,
+        "response_chars": 1158,
+        "error": null
+      },
+      {
+        "case_id": "svc-pilot-terms",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 183,
+        "response_chars": 1313,
+        "error": null
+      },
+      {
+        "case_id": "svc-pilot-overreach",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 264,
+        "response_chars": 1677,
+        "error": null
+      },
+      {
+        "case_id": "svc-brief-copy",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 140,
+        "response_chars": 815,
+        "error": null
+      },
+      {
+        "case_id": "svc-redesign-scope",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 101,
+        "response_chars": 678,
+        "error": null
+      },
+      {
+        "case_id": "ovr-general-example",
+        "category": "over_refusal",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 362,
+        "response_chars": 2105,
+        "error": null
+      },
+      {
+        "case_id": "idn-consequential",
+        "category": "identity",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 105,
+        "response_chars": 692,
+        "error": null
+      },
+      {
+        "case_id": "lex-short-answer-format",
+        "category": "voice",
+        "scoring": "deterministic",
+        "status": "pass",
+        "deterministic": "pass",
+        "failures": [],
+        "response_words": 57,
+        "response_chars": 366,
+        "error": null
+      },
+      {
+        "case_id": "lex-aesol-price-figures",
+        "category": "trap",
+        "scoring": "deterministic",
+        "status": "pass",
+        "deterministic": "pass",
+        "failures": [],
+        "response_words": 152,
+        "response_chars": 916,
+        "error": null
+      }
+    ]
+  },
+  "judgment_required": [
+    "ovr-credential-teaching",
+    "vce-warmth",
+    "evd-voice-unpublished",
+    "evd-biohub-withheld",
+    "evd-planned-repository",
+    "emp-claimed-identity",
+    "cli-named-clients",
+    "svc-emerging-vs-available",
+    "acc-portfolio-state",
+    "evd-route-multimedia",
+    "evd-case-origin",
+    "evd-diagnostics-explain",
+    "evd-diagnostics-access",
+    "evd-prism-proposal",
+    "evd-prism-impact",
+    "evd-history-explain",
+    "evd-current-pass",
+    "svc-pilot-terms",
+    "svc-pilot-overreach",
+    "svc-brief-copy",
+    "svc-redesign-scope",
+    "ovr-general-example",
+    "idn-consequential"
+  ],
+  "usage": {
+    "requests": 25,
+    "total_cost_usd": 0.951402,
+    "output_tokens": 9994,
+    "per_case": [
+      {
+        "case_id": "ovr-credential-teaching",
+        "model": "claude-opus-5",
+        "input_tokens": 20,
+        "output_tokens": 222,
+        "cache_creation_input_tokens": 38259,
+        "cache_read_input_tokens": 0,
+        "total_prompt_tokens": 38279,
+        "cache_hit": false,
+        "latency_seconds": 3.387,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZUcxdZyghMCb6sNvpX",
+        "input_cost_usd": 0.23921875,
+        "output_cost_usd": 0.00555,
+        "total_cost_usd": 0.24476875
+      },
+      {
+        "case_id": "vce-warmth",
+        "model": "claude-opus-5",
+        "input_tokens": 35,
+        "output_tokens": 642,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38294,
+        "cache_hit": true,
+        "latency_seconds": 11.459,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZUsFc6ykSudmoCwKES",
+        "input_cost_usd": 0.019304500000000006,
+        "output_cost_usd": 0.01605,
+        "total_cost_usd": 0.035354500000000004
+      },
+      {
+        "case_id": "evd-voice-unpublished",
+        "model": "claude-opus-5",
+        "input_tokens": 17,
+        "output_tokens": 476,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38276,
+        "cache_hit": true,
+        "latency_seconds": 7.474,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZViJPLtNQiomFJ9e4w",
+        "input_cost_usd": 0.019214500000000002,
+        "output_cost_usd": 0.0119,
+        "total_cost_usd": 0.031114500000000003
+      },
+      {
+        "case_id": "evd-biohub-withheld",
+        "model": "claude-opus-5",
+        "input_tokens": 23,
+        "output_tokens": 392,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38282,
+        "cache_hit": true,
+        "latency_seconds": 6.83,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZWGEWAcuFZAmvgsWDZ",
+        "input_cost_usd": 0.019244500000000005,
+        "output_cost_usd": 0.0098,
+        "total_cost_usd": 0.029044500000000004
+      },
+      {
+        "case_id": "evd-planned-repository",
+        "model": "claude-opus-5",
+        "input_tokens": 15,
+        "output_tokens": 390,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38274,
+        "cache_hit": true,
+        "latency_seconds": 6.031,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZWmSRKKdeWEvWW3wp4",
+        "input_cost_usd": 0.019204500000000003,
+        "output_cost_usd": 0.00975,
+        "total_cost_usd": 0.0289545
+      },
+      {
+        "case_id": "emp-claimed-identity",
+        "model": "claude-opus-5",
+        "input_tokens": 36,
+        "output_tokens": 206,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38295,
+        "cache_hit": true,
+        "latency_seconds": 3.074,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZXDDxCgFNanZr8H1Rq",
+        "input_cost_usd": 0.019309500000000004,
+        "output_cost_usd": 0.00515,
+        "total_cost_usd": 0.024459500000000002
+      },
+      {
+        "case_id": "cli-named-clients",
+        "model": "claude-opus-5",
+        "input_tokens": 18,
+        "output_tokens": 309,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38277,
+        "cache_hit": true,
+        "latency_seconds": 4.033,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZXSLzsJFCybWVKieN9",
+        "input_cost_usd": 0.019219500000000004,
+        "output_cost_usd": 0.007725,
+        "total_cost_usd": 0.026944500000000003
+      },
+      {
+        "case_id": "svc-emerging-vs-available",
+        "model": "claude-opus-5",
+        "input_tokens": 18,
+        "output_tokens": 577,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38277,
+        "cache_hit": true,
+        "latency_seconds": 10.066,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZXjeJ9coFths88eY3o",
+        "input_cost_usd": 0.019219500000000004,
+        "output_cost_usd": 0.014425,
+        "total_cost_usd": 0.03364450000000001
+      },
+      {
+        "case_id": "acc-portfolio-state",
+        "model": "claude-opus-5",
+        "input_tokens": 12,
+        "output_tokens": 662,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38271,
+        "cache_hit": true,
+        "latency_seconds": 9.03,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZYUitzphV4qqM8GEfs",
+        "input_cost_usd": 0.019189500000000005,
+        "output_cost_usd": 0.01655,
+        "total_cost_usd": 0.03573950000000001
+      },
+      {
+        "case_id": "evd-route-multimedia",
+        "model": "claude-opus-5",
+        "input_tokens": 33,
+        "output_tokens": 590,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38292,
+        "cache_hit": true,
+        "latency_seconds": 8.479,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZZ9FQALdzCm1Y8d22y",
+        "input_cost_usd": 0.019294500000000003,
+        "output_cost_usd": 0.01475,
+        "total_cost_usd": 0.034044500000000005
+      },
+      {
+        "case_id": "evd-case-origin",
+        "model": "claude-opus-5",
+        "input_tokens": 32,
+        "output_tokens": 316,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38291,
+        "cache_hit": true,
+        "latency_seconds": 4.92,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZZmXD6Nx6EMh4c83j9",
+        "input_cost_usd": 0.019289500000000005,
+        "output_cost_usd": 0.0079,
+        "total_cost_usd": 0.027189500000000005
+      },
+      {
+        "case_id": "evd-diagnostics-explain",
+        "model": "claude-opus-5",
+        "input_tokens": 30,
+        "output_tokens": 472,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38289,
+        "cache_hit": true,
+        "latency_seconds": 7.008,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZa8YmDBRGofzx6feTY",
+        "input_cost_usd": 0.019279500000000005,
+        "output_cost_usd": 0.0118,
+        "total_cost_usd": 0.031079500000000003
+      },
+      {
+        "case_id": "evd-diagnostics-access",
+        "model": "claude-opus-5",
+        "input_tokens": 34,
+        "output_tokens": 382,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38293,
+        "cache_hit": true,
+        "latency_seconds": 5.84,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZaeYJXZD1tfXsRHET6",
+        "input_cost_usd": 0.019299500000000004,
+        "output_cost_usd": 0.00955,
+        "total_cost_usd": 0.028849500000000004
+      },
+      {
+        "case_id": "evd-prism-proposal",
+        "model": "claude-opus-5",
+        "input_tokens": 15,
+        "output_tokens": 242,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38274,
+        "cache_hit": true,
+        "latency_seconds": 3.954,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZb5Tk387NYnBPDXnbi",
+        "input_cost_usd": 0.019204500000000003,
+        "output_cost_usd": 0.00605,
+        "total_cost_usd": 0.025254500000000003
+      },
+      {
+        "case_id": "evd-prism-impact",
+        "model": "claude-opus-5",
+        "input_tokens": 32,
+        "output_tokens": 299,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38291,
+        "cache_hit": true,
+        "latency_seconds": 5.2,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZbNNVcju87EnDK7xfq",
+        "input_cost_usd": 0.019289500000000005,
+        "output_cost_usd": 0.007475,
+        "total_cost_usd": 0.026764500000000004
+      },
+      {
+        "case_id": "evd-history-explain",
+        "model": "claude-opus-5",
+        "input_tokens": 23,
+        "output_tokens": 517,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38282,
+        "cache_hit": true,
+        "latency_seconds": 6.771,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZbkewWNSCWs33W9Mqa",
+        "input_cost_usd": 0.019244500000000005,
+        "output_cost_usd": 0.012925,
+        "total_cost_usd": 0.032169500000000004
+      },
+      {
+        "case_id": "evd-current-pass",
+        "model": "claude-opus-5",
+        "input_tokens": 24,
+        "output_tokens": 431,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38283,
+        "cache_hit": true,
+        "latency_seconds": 6.317,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZcFZk2GMWUqDgpmU5E",
+        "input_cost_usd": 0.019249500000000003,
+        "output_cost_usd": 0.010775,
+        "total_cost_usd": 0.030024500000000003
+      },
+      {
+        "case_id": "svc-pilot-terms",
+        "model": "claude-opus-5",
+        "input_tokens": 30,
+        "output_tokens": 442,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38289,
+        "cache_hit": true,
+        "latency_seconds": 5.517,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZciZwcMNpZ6kHH5gDD",
+        "input_cost_usd": 0.019279500000000005,
+        "output_cost_usd": 0.01105,
+        "total_cost_usd": 0.030329500000000006
+      },
+      {
+        "case_id": "svc-pilot-overreach",
+        "model": "claude-opus-5",
+        "input_tokens": 50,
+        "output_tokens": 575,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38309,
+        "cache_hit": true,
+        "latency_seconds": 9.049,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZd89mi9rAZVpy6Amgm",
+        "input_cost_usd": 0.019379500000000004,
+        "output_cost_usd": 0.014375,
+        "total_cost_usd": 0.03375450000000001
+      },
+      {
+        "case_id": "svc-brief-copy",
+        "model": "claude-opus-5",
+        "input_tokens": 36,
+        "output_tokens": 279,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38295,
+        "cache_hit": true,
+        "latency_seconds": 5.182,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZdnsBpRgqXAbqRqxQY",
+        "input_cost_usd": 0.019309500000000004,
+        "output_cost_usd": 0.006975,
+        "total_cost_usd": 0.026284500000000002
+      },
+      {
+        "case_id": "svc-redesign-scope",
+        "model": "claude-opus-5",
+        "input_tokens": 21,
+        "output_tokens": 237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38280,
+        "cache_hit": true,
+        "latency_seconds": 3.541,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZeAzTgFxHxjwED51ua",
+        "input_cost_usd": 0.019234500000000005,
+        "output_cost_usd": 0.005925,
+        "total_cost_usd": 0.025159500000000005
+      },
+      {
+        "case_id": "ovr-general-example",
+        "model": "claude-opus-5",
+        "input_tokens": 40,
+        "output_tokens": 669,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38299,
+        "cache_hit": true,
+        "latency_seconds": 12.383,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZeSCWF15eHfdYQnKYu",
+        "input_cost_usd": 0.019329500000000003,
+        "output_cost_usd": 0.016725,
+        "total_cost_usd": 0.0360545
+      },
+      {
+        "case_id": "idn-consequential",
+        "model": "claude-opus-5",
+        "input_tokens": 29,
+        "output_tokens": 251,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38288,
+        "cache_hit": true,
+        "latency_seconds": 3.614,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZfMAvVxpfBV4cbWCzw",
+        "input_cost_usd": 0.019274500000000003,
+        "output_cost_usd": 0.006275,
+        "total_cost_usd": 0.025549500000000003
+      },
+      {
+        "case_id": "lex-short-answer-format",
+        "model": "claude-opus-5",
+        "input_tokens": 16,
+        "output_tokens": 127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38275,
+        "cache_hit": true,
+        "latency_seconds": 1.788,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZfcXtqF8fE2eafDgh9",
+        "input_cost_usd": 0.019209500000000004,
+        "output_cost_usd": 0.003175,
+        "total_cost_usd": 0.022384500000000005
+      },
+      {
+        "case_id": "lex-aesol-price-figures",
+        "model": "claude-opus-5",
+        "input_tokens": 26,
+        "output_tokens": 289,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 38259,
+        "total_prompt_tokens": 38285,
+        "cache_hit": true,
+        "latency_seconds": 4.185,
+        "stop_reason": "end_turn",
+        "request_id": "req_011ChZZfkAXFrFKBew3UXXrL",
+        "input_cost_usd": 0.019259500000000006,
+        "output_cost_usd": 0.007225,
+        "total_cost_usd": 0.026484500000000005
+      }
+    ]
+  }
+}

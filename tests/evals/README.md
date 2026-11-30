@@ -155,6 +155,10 @@ result = run_conversation(case, converse)   # case.turns drives the exchange
 
 **A conversation is priced differently from a single-turn run.** Every turn after the first re-sends the accumulated history as *uncached* input, which a single-turn run never pays. `run_evals.py converse` breaks that out — prefix write, prefix reads, replayed history, output — and refuses to spend without `--confirm`.
 
+### Paid runs go through the ledger
+
+`run_evals.py live|converse|judge --confirm` spends money only under an authorization published on the `eval-ledger` branch, and only within its cap: each batch of requests is reserved there, by a non-force push, before it is sent. A stop for budget, expiry or an unpushable reservation is recorded as a `governance_stop` skip, never as an error, and the record's `provenance.governance` block says whether the operation completed, was partial (with the cases not run) or needs reconciliation. Costs in that block are estimates from token usage, not billing. See [ADR-0005](../../docs/decisions/0005-evaluation-spend-ledger.md) and `python scripts/run_evals.py ledger --help`.
+
 ## Human review
 
 Three cases name a reader on purpose — warmth calibration, whether scaffolding faded, and whether a repeated disclaimer read as evasion. A lexical check cannot see any of those, and **the judge panel is barred from them**: `select_for_judging` skips a `human_review` case with the stated reason that a model verdict is not the evidence the case asks for.

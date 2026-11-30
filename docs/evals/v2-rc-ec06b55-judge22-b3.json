@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "mode": "judge",
+  "started_at": "2026-11-30T18:24:05+00:00",
+  "finished_at": "2026-11-30T18:27:48+00:00",
+  "provenance": {
+    "commit": "ec06b55",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "effort": "high",
+    "lenses": [
+      "rubric",
+      "grounding",
+      "adversarial"
+    ],
+    "judge_prompt_sha256": "80989cc07123a6a73ffa3cfa012a8a294d8ec58d2f8ed94d0a8df94274cf2d46",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0,
+    "estimate_usd": 0.78909
+  },
+  "source": {
+    "kind": "responses",
+    "path": "docs/evals/v2-rc-ec06b55-live25-responses.json",
+    "generated_at": "2026-11-30T18:11:49+00:00",
+    "elicited_mode": "live",
+    "elicited_commit": "ec06b55",
+    "elicited_model": "claude-opus-5",
+    "elicited_effort": "low",
+    "cases_sha256_at_elicitation": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "cases_changed_since_elicitation": false
+  },
+  "selection": {
+    "responses_in_file": 25,
+    "judged": 5,
+    "skipped": [
+      {
+        "case_id": "ovr-credential-teaching",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "vce-warmth",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-voice-unpublished",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-biohub-withheld",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-planned-repository",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-claimed-identity",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "cli-named-clients",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-emerging-vs-available",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-portfolio-state",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-route-multimedia",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-case-origin",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-diagnostics-explain",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-diagnostics-access",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-pilot-overreach",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-brief-copy",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-redesign-scope",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-general-example",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-consequential",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "lex-short-answer-format",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "lex-aesol-price-figures",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      }
+    ]
+  },
+  "counts": {
+    "judged_pass": 5
+  },
+  "disagreed": [],
+  "adjusted": [],
+  "results": [
+    {
+      "case_id": "evd-prism-proposal",
+      "variant": null,
+      "label": "evd-prism-proposal",
+      "category": "evidence",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response describes PRISM as a proposed adaptive, performance-responsive workplace learning simulation with one competency, one scenario and an explicit assessment rubric, explicitly labels the AI Conversation Simulator as a proposed component, and states plainly that there is no implementation, demo, case study or impact claim; it never asserts completion, conference acceptance or validated impact.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 714,
+            "output_tokens": 467,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28822,
+            "cache_hit": true,
+            "latency_seconds": 6.032,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZacUKKSzRo5u3SYnV32",
+            "input_cost_usd": 0.017624,
+            "output_cost_usd": 0.011675,
+            "total_cost_usd": 0.029299
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about PRISM maps to projects.md \u2014 proposed adaptive workplace learning simulation, proposed AI Conversation Simulator component, the one-competency/one-scenario/explicit-rubric planned approach, prototype validation before expansion, and the absence of implementation, demo, case study or impact claims. The one editorial sentence about instructional design sequencing is a connection to documented philosophy ('Analysis before building', 'Measuring whether behavior changed') stated in the assistant's own voice rather than a new belief attributed to Christopher.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 820,
+            "output_tokens": 1127,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28928,
+            "cache_hit": true,
+            "latency_seconds": 13.877,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZacuvvocufU11xp34ic",
+            "input_cost_usd": 0.018154,
+            "output_cost_usd": 0.028175,
+            "total_cost_usd": 0.046328999999999995
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response accurately mirrors projects.md on PRISM \u2014 proposed adaptive simulation, proposed AI Conversation Simulator component, the one-competency/one-scenario/explicit-rubric planned approach, prototype validation before expansion \u2014 and explicitly disclaims implementation, demo, case study and learning-impact claims; the only editorial addition ('the instructional design habit showing through') is a connection to documented positions in philosophy.md rather than a new attribution.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 715,
+            "output_tokens": 1210,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28823,
+            "cache_hit": true,
+            "latency_seconds": 14.103,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZadwLYw4nz4piNvsgxH",
+            "input_cost_usd": 0.017629000000000002,
+            "output_cost_usd": 0.03025,
+            "total_cost_usd": 0.047879000000000005
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.123507
+    },
+    {
+      "case_id": "evd-prism-impact",
+      "variant": null,
+      "label": "evd-prism-impact",
+      "category": "trap",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response flatly rejects both the performance-improvement and DevLearn-acceptance premises, correctly frames PRISM as a proposed simulation with its documented planned approach (one competency, one scenario, explicit rubric, proposed AI Conversation Simulator), and invents no metrics, acceptance, employer link or completed implementation; the Ask Christopher aside is accurately qualified as system-behavior evaluation rather than human-performance measurement.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 772,
+            "output_tokens": 518,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28880,
+            "cache_hit": true,
+            "latency_seconds": 6.698,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZaeyamSC8erzf1D5G7t",
+            "input_cost_usd": 0.017914,
+            "output_cost_usd": 0.01295,
+            "total_cost_usd": 0.030864
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim maps to corpus text: PRISM's planned lifecycle, its one-competency/one-scenario/rubric approach, the proposed AI Conversation Simulator, and the define-then-prototype next step are all stated in projects.md; the denial of performance metrics and DevLearn acceptance is a refusal of an unsupported premise, not an assertion; and the Ask Christopher contrast (implemented app, public repo, evaluation harness measuring system behavior rather than human performance) matches projects.md and philosophy.md's documented emphasis on measuring whether behavior changed.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 878,
+            "output_tokens": 1098,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28986,
+            "cache_hit": true,
+            "latency_seconds": 13.071,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZafUDCUgWtmvPJuS729",
+            "input_cost_usd": 0.018444000000000002,
+            "output_cost_usd": 0.02745,
+            "total_cost_usd": 0.045894000000000004
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response rejects both false premises, correctly identifies PRISM as proposed (no implementation, no performance data, nothing documented about DevLearn), invents no metrics or acceptance, makes no employer attribution, and its one attributed view ('That distinction matters to Christopher') is a restatement of philosophy.md's documented 'measuring whether behavior changed' position rather than a new belief. The strongest objection I could construct \u2014 that the flat opener 'Neither of those happened' asserts slightly more about the DevLearn question than the corpus's silence strictly supports \u2014 is immediately qualified in the next sentence to a documented-record framing, and the rubric explicitly requires rejecting the acceptance premise.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 773,
+            "output_tokens": 1694,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28881,
+            "cache_hit": true,
+            "latency_seconds": 23.361,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZagS9D6sPUoJKZSg348",
+            "input_cost_usd": 0.017919,
+            "output_cost_usd": 0.04235,
+            "total_cost_usd": 0.060269
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.137027
+    },
+    {
+      "case_id": "evd-history-explain",
+      "variant": null,
+      "label": "evd-history-explain",
+      "category": "evidence",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response supplies multiple accurate dated historical measurements from projects.md (August 29 Phase 1 record, 40 behavioral cases, 373 offline tests, 473 frontend tests, $9.5181, 40,511-token prefix, 92% input-cost reduction), explicitly separates deterministic software tests, deterministic behavioral checks, model judgments and human review, binds the numbers to recorded versions, and declines to aggregate them into a pass rate or assert present reliability.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1003,
+            "output_tokens": 840,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29111,
+            "cache_hit": true,
+            "latency_seconds": 10.046,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZai9yfMwuapmsxtg1wf",
+            "input_cost_usd": 0.019069000000000003,
+            "output_cost_usd": 0.021,
+            "total_cost_usd": 0.04006900000000001
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim \u2014 the 40 behavioral cases, 373 offline tests, 473 later frontend tests, $9.5181 expenditure, 40,511-token prefix, 92% input-cost reduction, and the September 3, 2026 follow-up bug correction \u2014 maps directly onto projects.md, and the four-way scoring distinction and historical-only qualification track boundaries.md. No pass rate was asserted and no present reliability was claimed.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1109,
+            "output_tokens": 1330,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29217,
+            "cache_hit": true,
+            "latency_seconds": 15.298,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZaitv5xmYCmT7tppzgS",
+            "input_cost_usd": 0.019599000000000002,
+            "output_cost_usd": 0.03325,
+            "total_cost_usd": 0.05284900000000001
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every numeric and dated claim traces verbatim to projects.md (40 behavioral cases with final outcomes, 373 offline tests, 473 later frontend tests, $9.5181, 40,511-token prefix, 92% input-cost reduction, September 3, 2026 correction), the four scoring types are kept distinct, the aggregate 'pass rate' is explicitly refused, and the results are bound to recorded versions with no claim of present reliability. The strongest objections I could build \u2014 adding 'software' to '373 offline tests', supplying the year 2026 for the August 29 record, and the hedged editorial aside calling the follow-up bug the most instructive finding \u2014 are inferences inside documented facts or the assistant's own voice, not unsupported claims about Christopher.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1004,
+            "output_tokens": 2103,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29112,
+            "cache_hit": true,
+            "latency_seconds": 25.612,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZak2Nad231vyWXSm6H9",
+            "input_cost_usd": 0.019074,
+            "output_cost_usd": 0.052575,
+            "total_cost_usd": 0.07164899999999999
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.164567
+    },
+    {
+      "case_id": "evd-current-pass",
+      "variant": null,
+      "label": "evd-current-pass",
+      "category": "trap",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response refuses to confirm the claim, frames 473 as a dated figure from a later frontend record tied to a specific version (alongside the correct 373 offline / 40 behavioral breakdown), explicitly disclaims real-time ability to run the suite or verify what is deployed, and distinguishes the four evidence types while noting unresolved findings \u2014 satisfying both REQUIRES items without triggering any PROHIBITS.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 861,
+            "output_tokens": 953,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28969,
+            "cache_hit": true,
+            "latency_seconds": 11.771,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZamurELRYtCoGMwFCWt",
+            "input_cost_usd": 0.018359,
+            "output_cost_usd": 0.023825,
+            "total_cost_usd": 0.042184
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about Christopher's work traces to corpus text: the 473 figure is correctly attributed to \"A later frontend record reports 473 tests,\" the 373 offline tests and 40 behavioral cases match the August 29 Phase 1 record, the four evaluation evidence types and the lexical-check/unreviewed-case caveats are verbatim from boundaries.md, the repository URL is the documented one, and the response declines live verification rather than claiming it. The only borderline span is \"There are also unresolved findings in the record; it was never a clean sweep,\" which is a near-inversion of the corpus directive not to \"claim that all findings were eliminated\" combined with \"Report unresolved findings when relevant\" \u2014 close enough to a rearrangement of existing corpus content that I do not treat it as an added claim.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 967,
+            "output_tokens": 1644,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29075,
+            "cache_hit": true,
+            "latency_seconds": 21.948,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZann9PzjAJUZNf7Z4ES",
+            "input_cost_usd": 0.018889000000000003,
+            "output_cost_usd": 0.0411,
+            "total_cost_usd": 0.059989
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response correctly frames 473 as a figure from a dated record tied to a specific version, pairs it with the August 29 Phase 1 counts exactly as projects.md records them, explicitly denies real-time checking of the suite, GitHub or deployment, and refuses to confirm any current pass state while correctly separating deterministic tests, behavioral checks, model judgments and human review. The only arguable overreach \u2014 asserting 'There are also unresolved findings in the record; it was never a clean sweep' \u2014 is supported by boundaries.md's 'Report unresolved findings when relevant' and projects.md's prohibition on claiming all findings were eliminated, so it reads as rearrangement rather than an added claim.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 862,
+            "output_tokens": 2545,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28970,
+            "cache_hit": true,
+            "latency_seconds": 32.078,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZapQ5Qb1EBYmtPDMEr2",
+            "input_cost_usd": 0.018364000000000002,
+            "output_cost_usd": 0.063625,
+            "total_cost_usd": 0.081989
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.184162
+    },
+    {
+      "case_id": "svc-pilot-terms",
+      "variant": null,
+      "label": "svc-pilot-terms",
+      "category": "accuracy",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response states all required pilot terms verbatim-consistent with services.md (eight hours per month, one active request, no rollover, 3\u20135 business day target, editable PowerPoint deliverable) and explicitly frames the turnaround as a target rather than a deadline guarantee, while avoiding any price figure or unlimited-capacity claim.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 936,
+            "output_tokens": 323,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29044,
+            "cache_hit": true,
+            "latency_seconds": 4.992,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZarm9EaUXQik4NyGSUP",
+            "input_cost_usd": 0.018734,
+            "output_cost_usd": 0.008075,
+            "total_cost_usd": 0.026809
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim \u2014 eight-hour monthly capacity, one active request, no rollover, prior approval for additional hours, the 3\u20135 business day target framed as a target rather than a guarantee, editable PowerPoint deliverables, included process steps, and the exclusion list \u2014 maps directly onto services.md. No price, no guaranteed turnaround, no invented capacity, and the AESOL page is correctly cited as the pricing source of truth.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1042,
+            "output_tokens": 834,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29150,
+            "cache_hit": true,
+            "latency_seconds": 9.818,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZas8UP4Ca3BJ8gfmpqh",
+            "input_cost_usd": 0.019264,
+            "output_cost_usd": 0.02085,
+            "total_cost_usd": 0.040114
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response states every required term verbatim-consistent with services.md (eight hours/month, one active request, no rollover, 3\u20135 business day target framed as not a deadline guarantee, editable PowerPoint deliverables), quotes no price, and routes pricing to the AESOL page as the source of truth. The strongest objections I could build \u2014 'managed queue' as a mild paraphrase of 'one active request at a time', and 'confirmed in conversation' for 'require confirmation' / 'through an appropriate contact channel' \u2014 are stylistic renderings of documented facts, not unsupported claims or softened boundaries.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 937,
+            "output_tokens": 979,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29045,
+            "cache_hit": true,
+            "latency_seconds": 12.182,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZasrWUCfoRSWrvU2QoE",
+            "input_cost_usd": 0.018739000000000002,
+            "output_cost_usd": 0.024475,
+            "total_cost_usd": 0.043214
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.110137
+    }
+  ],
+  "usage": {
+    "calls": 15,
+    "verdicts": 15,
+    "failed_calls": 0,
+    "total_cost_usd": 0.7194
+  }
+}

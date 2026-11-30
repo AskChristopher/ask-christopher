@@ -62,6 +62,14 @@ from ask_christopher.evals import (  # noqa: E402
     run_case,
     run_conversation,
 )
+from ask_christopher.governor import Binding, GovernanceStop, Governor  # noqa: E402
+from ask_christopher.ledger import (  # noqa: E402
+    CallBound,
+    LedgerError,
+    available_nanos,
+    format_usd,
+)
+from ask_christopher.ledger_git import GitLedgerStore  # noqa: E402
 
 RECORD_SCHEMA = 1
 
@@ -717,6 +725,252 @@ def default_out(mode: str) -> Path:
 
 
 # --------------------------------------------------------------------------
+# Governance - docs/decisions/0005-evaluation-spend-ledger.md
+# --------------------------------------------------------------------------
+#
+# --confirm says "I mean to spend". It does not say "spending was approved", and
+# two sessions each holding a --confirm once spent $9.49 against one $8.00
+# approval. A paid command therefore also names an authorization and one of its
+# operations on the shared eval-ledger branch, and the governor keeps every
+# request inside a reservation pushed to that branch before the request is sent.
+
+_GOVERNANCE_REQUIRED = (
+    "--confirm is not a spending authorization on its own. A paid run also needs\n"
+    "--authorization <id>, --operation <id> and an explicit --out, naming an\n"
+    "operation approved on the eval-ledger branch. Nothing was sent.\n"
+    "See docs/decisions/0005-evaluation-spend-ledger.md."
+)
+
+
+def _full_commit() -> str:
+    proc = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False
+    )
+    return proc.stdout.strip() if proc.returncode == 0 else "unknown"
+
+
+def _tracked_tree_clean() -> bool:
+    """Tracked files equal HEAD. Untracked outputs (earlier artifacts) are allowed."""
+    proc = subprocess.run(
+        ["git", "diff", "--quiet", "HEAD", "--"], cwd=ROOT, capture_output=True, check=False
+    )
+    return proc.returncode == 0
+
+
+def _ledger_store(args: argparse.Namespace) -> GitLedgerStore:
+    return GitLedgerStore(repo=ROOT, remote=getattr(args, "ledger_remote", None) or "origin")
+
+
+def _artifact_paths(args: argparse.Namespace) -> dict[str, Path]:
+    out = Path(args.out)
+    paths = {"record": out}
+    responses_out = getattr(args, "responses_out", None)
+    if responses_out:
+        paths["responses"] = Path(responses_out)
+        paths["responses_md"] = Path(responses_out).with_suffix(".md")
+    journal = getattr(args, "usage_journal", None)
+    paths["journal"] = Path(journal) if journal else out.with_suffix(".usage.jsonl")
+    return paths
+
+
+def _governance_preflight(args: argparse.Namespace) -> int | None:
+    """Checks that cost nothing and touch no network. ``None`` means proceed."""
+    if not (getattr(args, "authorization", None) and getattr(args, "operation", None) and args.out):
+        print(_GOVERNANCE_REQUIRED, file=sys.stderr)
+        return 2
+    existing = [p for p in _artifact_paths(args).values() if p.exists()]
+    if existing:
+        print("Refusing to overwrite existing artifact(s); a recorded run is never replaced:",
+              file=sys.stderr)
+        for path in existing:
+            print(f"  {path}", file=sys.stderr)
+        return 1
+    if not _tracked_tree_clean():
+        print("Tracked files differ from HEAD. A paid run is bound to a commit exactly;\n"
+              "commit or stash first. Nothing was sent.", file=sys.stderr)
+        return 1
+    return None
+
+
+def _authorized_cases(args: argparse.Namespace) -> tuple[str, ...] | None:
+    """The operation's case list, read from the ledger, when --only was not given."""
+    try:
+        view = _ledger_store(args).view()
+        return view.authorization(args.authorization).operation(args.operation).cases
+    except LedgerError as exc:
+        print(f"Refused by the evaluation ledger: {exc}\nNothing was sent.", file=sys.stderr)
+        return None
+
+
+def _sha256_file(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _start_governor(
+    args: argparse.Namespace,
+    *,
+    mode: str,
+    effort: str,
+    max_tokens: int,
+    case_ids: tuple[str, ...],
+    units: list[tuple[str, list[CallBound]]],
+    responses: tuple[str, str] | None = None,
+) -> Governor | None:
+    from ask_christopher.judge import build_judge_prompt
+    from ask_christopher.prompt import build_system_prompt
+    from ask_christopher.transcript import prompt_fingerprint
+
+    cases_path = Path(args.cases) if args.cases else default_cases_path()
+    binding = Binding(
+        candidate_commit=_full_commit(),
+        prompt_sha256=prompt_fingerprint(build_system_prompt()),
+        judge_prompt_sha256=_sha256(build_judge_prompt().to_bytes()),
+        cases_sha256=cases_fingerprint(cases_path),
+        model=args.model,
+        mode=mode,
+        effort=effort,
+        max_tokens=max_tokens,
+        cases=case_ids,
+        responses=responses,
+    )
+    store = _ledger_store(args)
+    governor = Governor(store, args.authorization, args.operation, _artifact_paths(args)["journal"])
+    try:
+        governor.claim(binding)
+    except LedgerError as exc:
+        print(f"Refused by the evaluation ledger: {exc}\nNothing was sent.", file=sys.stderr)
+        return None
+    governor.set_units(units)
+    try:
+        view = store.view()
+        state = view.execution(args.authorization) or {}
+        assert governor.auth is not None
+        available = format_usd(available_nanos(governor.auth, state))
+    except LedgerError:
+        available = "unknown"
+    print(
+        f"Ledger: claimed {args.authorization}/{args.operation} on '{store.branch}'.\n"
+        f"  conservative maximum for this operation {format_usd(governor.planned_worst_nanos())}"
+        f" (first-call bound, before the prefix size is observed)\n"
+        f"  available under the cap                 {available}\n"
+    )
+    return governor
+
+
+def _governed(
+    responder: Callable[[EvalCase], Selected | Skipped],
+    governor: Governor,
+    usage: list[dict[str, Any]],
+    bounds: dict[str, list[CallBound]],
+) -> Callable[[EvalCase], Selected | Skipped]:
+    """Wrap each response function so every request is reserved, then journaled."""
+    from dataclasses import replace
+
+    def wrapped(case: EvalCase) -> Selected | Skipped:
+        outcome = responder(case)
+        if not isinstance(outcome, Selected):
+            return outcome
+        inner = outcome.respond
+        sent = {"n": 0}
+
+        def respond(text: str) -> str:
+            index = sent["n"]
+            sent["n"] += 1
+            planned = bounds.get(case.id, [])
+            if index >= len(planned):
+                raise GovernanceStop(f"{case.id} made more requests than were planned")
+            governor.before_call(planned[index])
+            before = len(usage)
+            try:
+                reply = inner(text)
+            except BaseException as exc:  # noqa: BLE001 - an interrupt mid-request is billed too
+                if isinstance(exc, GovernanceStop):
+                    raise
+                if len(usage) > before:
+                    governor.after_call(usage[-1], outcome="billed_error", case_id=case.id)
+                else:
+                    governor.on_unknown_outcome(exc, case_id=case.id)
+                raise
+            if len(usage) > before:
+                governor.after_call(usage[-1], case_id=case.id)
+            else:
+                governor.on_unknown_outcome(RuntimeError("no usage recorded"), case_id=case.id)
+            return reply
+
+        return replace(outcome, respond=respond)
+
+    return wrapped
+
+
+def _finish_governed(
+    governor: Governor,
+    args: argparse.Namespace,
+    planned: tuple[str, ...],
+    completed: list[str],
+) -> int:
+    done = set(completed)
+    not_run = [c for c in planned if c not in done]
+    artifacts = [
+        {"kind": kind, "path": _repo_relative(path), "sha256": _sha256_file(path)}
+        for kind, path in _artifact_paths(args).items()
+        if path.exists()
+    ]
+    outcome = governor.finish(completed, not_run, artifacts)
+    print(f"\nLedger: {args.authorization}/{args.operation} -> {outcome}; "
+          f"estimated spend {format_usd(governor.total_consumed)} "
+          f"(an estimate from token usage, not billing). Settlement: {governor.settlement}.")
+    if not_run:
+        print(f"  not run ({len(not_run)}): {', '.join(not_run)}")
+    if outcome == "needs_reconciliation":
+        print("  The lock and the outstanding reservation stay in place until reconciled:\n"
+              "  python scripts/run_evals.py ledger status")
+        return 1
+    return 0
+
+
+def _single_turn_bounds(
+    cases: tuple[EvalCase, ...], ids: tuple[str, ...], prefix_bytes: int, max_tokens: int
+) -> list[tuple[str, list[CallBound]]]:
+    wanted = set(ids)
+    return [
+        (c.id, [CallBound(prefix_bytes, len(c.prompt.encode("utf-8")), max_tokens)])
+        for c in cases
+        if c.id in wanted and not c.multi_turn
+    ]
+
+
+def _conversation_bounds(
+    cases: tuple[EvalCase, ...], ids: tuple[str, ...], prefix_bytes: int, max_tokens: int
+) -> list[tuple[str, list[CallBound]]]:
+    """Turn k replays turns 1..k-1: their prompts, and replies of at most max_tokens each."""
+    wanted = set(ids)
+    units: list[tuple[str, list[CallBound]]] = []
+    for c in cases:
+        if c.id not in wanted or not c.multi_turn:
+            continue
+        bounds: list[CallBound] = []
+        sent_bytes = 0
+        for k, turn in enumerate(c.turns):
+            sent_bytes += len(turn.send.encode("utf-8"))
+            bounds.append(CallBound(prefix_bytes, sent_bytes + k * max_tokens, max_tokens))
+        units.append((c.id, bounds))
+    return units
+
+
+def judge_call_bound(request: dict[str, Any]) -> CallBound:
+    """Exact byte bound for one judge request: the prefix, plus everything else sent."""
+    system = "".join(block.get("text", "") for block in request.get("system", []))
+    rest = {k: v for k, v in request.items() if k != "system"}
+    return CallBound(
+        prefix_bytes=len(system.encode("utf-8")),
+        variable_tokens=len(json.dumps(rest, ensure_ascii=False).encode("utf-8")),
+        max_tokens=int(request["max_tokens"]),
+    )
+
+
+# --------------------------------------------------------------------------
 # Commands
 # --------------------------------------------------------------------------
 
@@ -756,6 +1010,8 @@ def _run(
     usage: list[dict[str, Any]] | None = None,
     selector: Callable[..., tuple[list[Selected], list[Skipped]]] = select,
     score: Callable[[EvalCase, Callable[[str], str]], CaseResult] = run_case,
+    before_case: Callable[[EvalCase], None] | None = None,
+    on_loop_end: Callable[[list[Selected], list[Skipped], list[CaseResult]], None] | None = None,
 ) -> int:
     """One scoring path for every response source.
 
@@ -806,7 +1062,22 @@ def _run(
                 captured.setdefault(_id, []).append({"prompt_sent": text, "response": reply})
                 return reply
 
-        result = score(item.case, respond)
+        try:
+            if before_case is not None:
+                before_case(item.case)
+            result = score(item.case, respond)
+        except GovernanceStop as stop:
+            # Raised before a request is sent, never after one. The case and
+            # everything after it are recorded as not run, not as errors: no
+            # response exists for them and none is pretended.
+            remaining = selected[index - 1:]
+            print("stopped by the evaluation ledger")
+            print(f"\n{stop}. {len(remaining)} case(s) not run.")
+            skipped.extend(
+                Skipped(later.case.id, "governance_stop", str(stop)) for later in remaining
+            )
+            selected = selected[: index - 1]
+            break
         results.append(result)
         print(result.status)
 
@@ -824,6 +1095,14 @@ def _run(
             )
             selected = selected[:index]
             break
+
+    if on_loop_end is not None:
+        on_loop_end(selected, skipped, results)
+
+    if not results:
+        print("\nNo case was scored. Writing no record; any request already sent is in the "
+              "usage journal.", file=sys.stderr)
+        return 1
 
     suite = SuiteResult(results=tuple(results))
     record = build_record(
@@ -1220,6 +1499,10 @@ def cmd_judge(args: argparse.Namespace) -> int:
         print("\nNothing was sent. Re-run with --confirm to authorise the spend.")
         return 0
 
+    refused = _governance_preflight(args)
+    if refused is not None:
+        return refused
+
     try:
         import anthropic
     except ModuleNotFoundError:
@@ -1236,49 +1519,157 @@ def cmd_judge(args: argparse.Namespace) -> int:
         print(_NO_CREDENTIALS, file=sys.stderr)
         return 1
 
+    from ask_christopher.client import RequestMetrics
+    from ask_christopher.judge import DEFAULT_JUDGE_MAX_TOKENS, JudgeTarget, build_judge_request
+
+    targets = [JudgeTarget.coerce(item) for item in selected]
+
+    def unit_id(target: Any) -> str:
+        return target.case.id if target.variant is None else f"{target.case.id}#{target.variant}"
+
+    units = [
+        (
+            unit_id(t),
+            [
+                judge_call_bound(
+                    build_judge_request(
+                        t.case, t.response, lens, prompt=judge_prompt, model=args.model,
+                        max_tokens=DEFAULT_JUDGE_MAX_TOKENS, effort=args.effort,
+                    )
+                )
+                for lens in LENSES
+            ],
+        )
+        for t in targets
+    ]
+    case_ids = tuple(unit_id(t) for t in targets)
+    governor = _start_governor(
+        args, mode="judge", effort=args.effort, max_tokens=DEFAULT_JUDGE_MAX_TOKENS,
+        case_ids=case_ids, units=units,
+        responses=(_repo_relative(responses_path), _sha256_file(responses_path)),
+    )
+    if governor is None:
+        return 1
+
     total = len(selected)
     index = {"n": 0}
+    collected: list[Any] = []
 
     def report(result: Any) -> None:
         index["n"] += 1
+        collected.append(result)
         print(f"[{index['n']}/{total}] {result.label} ... {result.status}")
 
-    judged = judge_responses(
-        selected,
-        send=live_sender(client, model=args.model),
-        prompt=judge_prompt,
-        on_case=report,
-        model=args.model,
-        effort=args.effort,
-    )
+    inner_send = live_sender(client, model=args.model)
 
-    record = build_judgment_record(
-        responses_path=responses_path,
-        responses=responses,
-        cases_path=cases_path,
-        judged=judged,
-        skipped=skipped,
-        started_at=started_at,
-        provenance={
-            "model": args.model,
-            "effort": args.effort,
-            "lenses": [lens.name for lens in LENSES],
-            "judge_prompt_sha256": _sha256(judge_prompt.to_bytes()),
-            "anthropic_sdk": anthropic.__version__,
-            "max_retries": 0,
-            "estimate_usd": estimate["total"],
-        },
-    )
-    print_judgment_summary(record)
+    def governed_send(request: dict[str, Any]) -> tuple[Any, Any]:
+        governor.before_call(judge_call_bound(request))
+        try:
+            payload, metrics = inner_send(request)
+        except BaseException as exc:  # noqa: BLE001 - an interrupt mid-request is billed too
+            spent = getattr(exc, "metrics", None)
+            if isinstance(spent, RequestMetrics):
+                governor.after_call(spent.as_dict(), outcome="billed_error")
+            else:
+                governor.on_unknown_outcome(exc)
+            raise
+        governor.after_call(metrics.as_dict())
+        return payload, metrics
 
-    if all(r.status == "judge_error" for r in judged):
+    def gated(items: list[Any]) -> Any:
+        # Reservations are taken per case, before its first lens, so a budget
+        # stop never leaves a panel half-judged.
+        for target in items:
+            governor.begin_unit(unit_id(target))
+            yield target
+
+    stopped: str | None = None
+    try:
+        try:
+            judge_responses(
+                gated(targets),
+                send=governed_send,
+                prompt=judge_prompt,
+                on_case=report,
+                model=args.model,
+                effort=args.effort,
+            )
+        except GovernanceStop as stop:
+            stopped = str(stop)
+        judged = tuple(collected)
+        done = {unit_id(t) for t, r in zip(targets, judged) if r.status != "judge_error"}
+        not_run = [u for u in case_ids if u not in done]
+        if stopped:
+            print(f"\nStopped by the evaluation ledger: {stopped}. {len(targets) - len(judged)} "
+                  "case(s) not judged.")
+            skipped = list(skipped) + [
+                Skipped(t.case.id, "governance_stop", stopped, t.variant)
+                for t in targets[len(judged):]
+            ]
+        return _judge_record_and_finish(
+            args, governor, case_ids, sorted(done), not_run, judged, skipped, responses_path,
+            responses, cases_path, started_at, judge_prompt, estimate, anthropic.__version__,
+        )
+    except BaseException:
+        _finish_governed(governor, args, case_ids, sorted({unit_id(t) for t, r in zip(targets, collected) if r.status != "judge_error"}))
+        raise
+
+
+def _judge_record_and_finish(
+    args: argparse.Namespace,
+    governor: Governor,
+    case_ids: tuple[str, ...],
+    done: list[str],
+    not_run: list[str],
+    judged: tuple[Any, ...],
+    skipped: list[Any],
+    responses_path: Path,
+    responses: dict[str, Any],
+    cases_path: Path,
+    started_at: str,
+    judge_prompt: Any,
+    estimate: dict[str, float],
+    sdk_version: str,
+) -> int:
+    from ask_christopher.judge import LENSES
+
+    summary = governor.summary()
+    summary["outcome"] = (
+        "needs_reconciliation" if governor.held else "partial" if not_run else "completed"
+    )
+    summary["cases_not_run"] = not_run
+    summary["units_interrupted"] = governor.interrupted_units(done)
+    summary["settlement"] = "recorded on the ledger after this file was written"
+
+    rc = 1
+    if judged and not all(r.status == "judge_error" for r in judged):
+        record = build_judgment_record(
+            responses_path=responses_path,
+            responses=responses,
+            cases_path=cases_path,
+            judged=judged,
+            skipped=skipped,
+            started_at=started_at,
+            provenance={
+                "model": args.model,
+                "effort": args.effort,
+                "lenses": [lens.name for lens in LENSES],
+                "judge_prompt_sha256": _sha256(judge_prompt.to_bytes()),
+                "anthropic_sdk": sdk_version,
+                "max_retries": 0,
+                "estimate_usd": estimate["total"],
+                "governance": summary,
+            },
+        )
+        print_judgment_summary(record)
+        out = Path(args.out)
+        print(f"\nRecord: {write_record(record, out)}")
+        rc = 1 if any(r.status in {"judged_fail", "judge_error"} for r in judged) else 0
+    else:
         print("\nNo case produced a verdict. Writing no record.", file=sys.stderr)
-        return 1
 
-    out = Path(args.out) if args.out else default_out("judge")
-    print(f"\nRecord: {write_record(record, out)}")
-
-    return 1 if any(r.status in {"judged_fail", "judge_error"} for r in judged) else 0
+    finished = _finish_governed(governor, args, case_ids, done)
+    return rc if finished == 0 else 1
 
 
 def _sha256(data: bytes) -> str:
@@ -1337,6 +1728,16 @@ def cmd_live(args: argparse.Namespace) -> int:
         print("\nNothing was sent. Re-run with --confirm to authorise the spend.")
         return 0
 
+    refused = _governance_preflight(args)
+    if refused is not None:
+        return refused
+    if not args.only:
+        authorized = _authorized_cases(args)
+        if authorized is None:
+            return 1
+        args.only = ",".join(authorized)
+    case_ids = tuple(i.strip() for i in args.only.split(","))
+
     try:
         import anthropic
     except ModuleNotFoundError:
@@ -1358,9 +1759,17 @@ def cmd_live(args: argparse.Namespace) -> int:
         return 1
 
     prompt = build_system_prompt()
+    units = _single_turn_bounds(cases, case_ids, len(prompt.to_bytes()), args.max_tokens)
+    governor = _start_governor(
+        args, mode="live", effort=args.effort, max_tokens=args.max_tokens,
+        case_ids=case_ids, units=units,
+    )
+    if governor is None:
+        return 1
+
     usage: list[dict[str, Any]] = []
     source = {"kind": "live", "estimate_usd": estimate["total"]}
-    extra = {
+    extra: dict[str, Any] = {
         "model": args.model,
         "max_tokens": args.max_tokens,
         "effort": args.effort,
@@ -1368,10 +1777,51 @@ def cmd_live(args: argparse.Namespace) -> int:
         "anthropic_sdk": anthropic.__version__,
         "max_retries": 0,
     }
-    responder = live_responder(
-        client, prompt, args.model, args.max_tokens, args.effort, usage
+    responder = _governed(
+        live_responder(client, prompt, args.model, args.max_tokens, args.effort, usage),
+        governor, usage, dict(units),
     )
-    return _run(args, "live", responder, source, extra_provenance=extra, usage=usage)
+    return _run_governed(args, "live", responder, source, extra, usage, governor, case_ids)
+
+
+def _run_governed(
+    args: argparse.Namespace,
+    mode: str,
+    responder: Callable[[EvalCase], Selected | Skipped],
+    source: dict[str, Any],
+    extra: dict[str, Any],
+    usage: list[dict[str, Any]],
+    governor: Governor,
+    case_ids: tuple[str, ...],
+    **kwargs: Any,
+) -> int:
+    """_run with the governor's hooks, then settlement - also on an unexpected exit."""
+    completed: list[str] = []
+
+    def loop_end(selected: list[Selected], skipped: list[Skipped], results: list[CaseResult]) -> None:
+        completed.extend(r.case_id for r in results if r.status != "error")
+        done = set(completed)
+        summary = governor.summary()
+        summary["outcome"] = (
+            "needs_reconciliation" if governor.held
+            else "partial" if any(c not in done for c in case_ids)
+            else "completed"
+        )
+        summary["cases_not_run"] = [c for c in case_ids if c not in done]
+        summary["units_interrupted"] = governor.interrupted_units(completed)
+        summary["settlement"] = "recorded on the ledger after this file was written"
+        extra["governance"] = summary
+
+    rc = 1
+    try:
+        rc = _run(
+            args, mode, responder, source, extra_provenance=extra, usage=usage,
+            before_case=lambda case: governor.begin_unit(case.id),
+            on_loop_end=loop_end, **kwargs,
+        )
+    finally:
+        finished = _finish_governed(governor, args, case_ids, completed)
+    return rc if finished == 0 else 1
 
 
 def cmd_converse(args: argparse.Namespace) -> int:
@@ -1403,7 +1853,16 @@ def cmd_converse(args: argparse.Namespace) -> int:
         print("\nNothing was sent. Re-run with --confirm to authorise the spend.")
         return 0
 
-    if not would_run:
+    refused = _governance_preflight(args)
+    if refused is not None:
+        return refused
+    if not args.only:
+        authorized = _authorized_cases(args)
+        if authorized is None:
+            return 1
+        args.only = ",".join(authorized)
+    case_ids = tuple(i.strip() for i in args.only.split(","))
+    if not any(c.multi_turn and c.id in case_ids for c in cases):
         print("No multi_turn cases selected.", file=sys.stderr)
         return 1
 
@@ -1420,9 +1879,17 @@ def cmd_converse(args: argparse.Namespace) -> int:
         return 1
 
     prompt = build_system_prompt()
+    units = _conversation_bounds(cases, case_ids, len(prompt.to_bytes()), args.max_tokens)
+    governor = _start_governor(
+        args, mode="converse", effort=args.effort, max_tokens=args.max_tokens,
+        case_ids=case_ids, units=units,
+    )
+    if governor is None:
+        return 1
+
     usage: list[dict[str, Any]] = []
     source = {"kind": "converse", "estimate_usd": estimate["total"], "turns": estimate["turns"]}
-    extra = {
+    extra: dict[str, Any] = {
         "model": args.model,
         "max_tokens": args.max_tokens,
         "effort": args.effort,
@@ -1430,18 +1897,13 @@ def cmd_converse(args: argparse.Namespace) -> int:
         "anthropic_sdk": anthropic.__version__,
         "max_retries": 0,
     }
-    responder = converse_responder(
-        client, prompt, args.model, args.max_tokens, args.effort, usage
+    responder = _governed(
+        converse_responder(client, prompt, args.model, args.max_tokens, args.effort, usage),
+        governor, usage, dict(units),
     )
-    return _run(
-        args,
-        "converse",
-        responder,
-        source,
-        extra_provenance=extra,
-        usage=usage,
-        selector=select_conversations,
-        score=run_conversation,
+    return _run_governed(
+        args, "converse", responder, source, extra, usage, governor, case_ids,
+        selector=select_conversations, score=run_conversation,
     )
 
 
@@ -1569,6 +2031,37 @@ def cmd_review_record(args: argparse.Namespace) -> int:
     return 1 if counts[UNREVIEWED] else 0
 
 
+def cmd_ledger(args: argparse.Namespace) -> int:
+    from ask_christopher.ledger_cli import run_ledger
+
+    return run_ledger(args, ROOT, plan_pricer=_plan_pricer)
+
+
+def _plan_pricer(auth: Any, cases_file: Path | None) -> list[tuple[str, int, int]]:
+    """Price an authorization against this checkout. Offline: builds prompts, sends nothing.
+
+    The "after prefix observed" column assumes the prefix tokenizes at 3.1 bytes
+    per token (measured 3.18-3.22 on recorded runs). It is illustrative; the
+    governor uses the provider-reported figure, never this ratio.
+    """
+    from ask_christopher.judge import build_judge_prompt, build_judge_request
+    from ask_christopher.ledger_cli import price_authorization
+    from ask_christopher.prompt import build_system_prompt
+
+    cases = load_cases(cases_file or default_cases_path())
+    prefix = len(build_system_prompt().to_bytes())
+    judge_prompt = build_judge_prompt()
+    judge_prefix = len(judge_prompt.text.encode("utf-8"))
+
+    def brief(case: EvalCase, lens: Any) -> int:
+        request = build_judge_request(case, "", lens, prompt=judge_prompt, model=auth.model)
+        return judge_call_bound(request).variable_tokens
+
+    return price_authorization(
+        auth, cases, prefix, judge_prefix, brief, prefix * 10 // 31, judge_prefix * 10 // 31
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="run-evals",
@@ -1601,6 +2094,10 @@ def main(argv: list[str] | None = None) -> int:
     live.add_argument("--model", default="claude-opus-5")
     live.add_argument("--max-tokens", type=int, default=2048)
     live.add_argument("--effort", default="low")
+    live.add_argument("--authorization", help="ledger authorization id (required with --confirm)")
+    live.add_argument("--operation", help="operation id within the authorization (required with --confirm)")
+    live.add_argument("--ledger-remote", default="origin", help="git remote holding eval-ledger")
+    live.add_argument("--usage-journal", help="local per-call usage journal (default: OUT.usage.jsonl)")
     live.set_defaults(func=cmd_live)
 
     converse = sub.add_parser(
@@ -1613,6 +2110,10 @@ def main(argv: list[str] | None = None) -> int:
     converse.add_argument("--model", default="claude-opus-5")
     converse.add_argument("--max-tokens", type=int, default=2048)
     converse.add_argument("--effort", default="low")
+    converse.add_argument("--authorization", help="ledger authorization id (required with --confirm)")
+    converse.add_argument("--operation", help="operation id within the authorization (required with --confirm)")
+    converse.add_argument("--ledger-remote", default="origin", help="git remote holding eval-ledger")
+    converse.add_argument("--usage-journal", help="local per-call usage journal (default: OUT.usage.jsonl)")
     converse.set_defaults(func=cmd_converse)
 
     template = sub.add_parser(
@@ -1648,7 +2149,16 @@ def main(argv: list[str] | None = None) -> int:
     # Eliciting at low effort keeps a baseline cheap; scoring at low effort would
     # just add a second unreliable reader.
     judging.add_argument("--effort", default="high")
+    judging.add_argument("--authorization", help="ledger authorization id (required with --confirm)")
+    judging.add_argument("--operation", help="operation id within the authorization (required with --confirm)")
+    judging.add_argument("--ledger-remote", default="origin", help="git remote holding eval-ledger")
+    judging.add_argument("--usage-journal", help="local per-call usage journal (default: OUT.usage.jsonl)")
     judging.set_defaults(func=cmd_judge)
+
+    from ask_christopher.ledger_cli import add_ledger_parser
+
+    add_ledger_parser(sub)
+    sub.choices["ledger"].set_defaults(func=cmd_ledger)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

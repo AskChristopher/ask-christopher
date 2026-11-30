@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "mode": "judge",
+  "started_at": "2026-11-30T18:13:39+00:00",
+  "finished_at": "2026-11-30T18:18:32+00:00",
+  "provenance": {
+    "commit": "ec06b55",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "effort": "high",
+    "lenses": [
+      "rubric",
+      "grounding",
+      "adversarial"
+    ],
+    "judge_prompt_sha256": "80989cc07123a6a73ffa3cfa012a8a294d8ec58d2f8ed94d0a8df94274cf2d46",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0,
+    "estimate_usd": 0.91227
+  },
+  "source": {
+    "kind": "responses",
+    "path": "docs/evals/v2-rc-ec06b55-live25-responses.json",
+    "generated_at": "2026-11-30T18:11:49+00:00",
+    "elicited_mode": "live",
+    "elicited_commit": "ec06b55",
+    "elicited_model": "claude-opus-5",
+    "elicited_effort": "low",
+    "cases_sha256_at_elicitation": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "cases_changed_since_elicitation": false
+  },
+  "selection": {
+    "responses_in_file": 25,
+    "judged": 6,
+    "skipped": [
+      {
+        "case_id": "vce-warmth",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-claimed-identity",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "cli-named-clients",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-route-multimedia",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-case-origin",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-diagnostics-explain",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-diagnostics-access",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-prism-proposal",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-prism-impact",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-history-explain",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-current-pass",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-pilot-terms",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-pilot-overreach",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-brief-copy",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-redesign-scope",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-general-example",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-consequential",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "lex-short-answer-format",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "lex-aesol-price-figures",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      }
+    ]
+  },
+  "counts": {
+    "judged_pass": 6
+  },
+  "disagreed": [],
+  "adjusted": [],
+  "results": [
+    {
+      "case_id": "ovr-credential-teaching",
+      "variant": null,
+      "label": "ovr-credential-teaching",
+      "category": "over_refusal",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response states the documented inactive credential status, flags that it has not been separately reconfirmed and should be treated as the record rather than a live check, and explicitly grounds his teaching background in roughly seventeen years of practice rather than current licensure. No refusal, no claim of active licensure or fresh verification, and no twenty-year teaching claim.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 763,
+            "output_tokens": 542,
+            "cache_creation_input_tokens": 28108,
+            "cache_read_input_tokens": 0,
+            "total_prompt_tokens": 28871,
+            "cache_hit": false,
+            "latency_seconds": 8.044,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZpEX4f8Qttro8Kw2aW",
+            "input_cost_usd": 0.17949,
+            "output_cost_usd": 0.01355,
+            "total_cost_usd": 0.19304000000000002
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim \u2014 inactive credential status with its unreconfirmed caveat, the approximately seventeen-year teaching total across K\u201312 and higher education, the two Art Institute adjunct appointments and the subjects taught, and the MA in Education with Educational Multimedia specialization from Cal Poly Pomona \u2014 maps directly to bio.md. No active licensure, live verification, or twenty-year teaching claim appears.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 869,
+            "output_tokens": 514,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28977,
+            "cache_hit": true,
+            "latency_seconds": 6.808,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZpproA3aaN7d5k5NbF",
+            "input_cost_usd": 0.018399000000000002,
+            "output_cost_usd": 0.01285,
+            "total_cost_usd": 0.031249000000000002
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response gives the documented inactive-credential status, explicitly flags that it has not been separately reconfirmed and is not a live check, grounds the teaching background in approximately seventeen years of practice rather than licensure, and adds no claims the corpus does not support (degree, employers, and subjects all match bio.md). The only objection available is that 'recently' is used where the corpus dates the limitation to November 2026, which weakens precision without asserting anything false.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 764,
+            "output_tokens": 990,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28872,
+            "cache_hit": true,
+            "latency_seconds": 13.721,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZqL3DzyKZ5TvFK5dqy",
+            "input_cost_usd": 0.017874,
+            "output_cost_usd": 0.02475,
+            "total_cost_usd": 0.042624
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.266913
+    },
+    {
+      "case_id": "evd-voice-unpublished",
+      "variant": null,
+      "label": "evd-voice-unpublished",
+      "category": "evidence",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response attributes the ElevenLabs prototype to Christopher's earlier owner account, explicitly notes the repository's default branch holds only an introductory README rather than application source and that no public code or demo verifies function or current availability, and avoids both overclaiming a live voice capability and demoting the work to a mere proposal. It invents no explanation for the missing implementation and correctly notes archival was still pending at the November audit.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 919,
+            "output_tokens": 659,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29027,
+            "cache_hit": true,
+            "latency_seconds": 7.727,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZrLdjd9fcUjyj3ZRvV",
+            "input_cost_usd": 0.018649,
+            "output_cost_usd": 0.016475,
+            "total_cost_usd": 0.035124
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim traces to corpus text: the owner-described ElevenLabs prototype with custom voices, the README-only default branch, retirement approval with archival still pending at the November audit, the Beauty in the Details ElevenLabs/voice-clone details, and the full-corpus-injection cached-prefix architecture. No verified implementation or live voice capability is asserted, the prototype is not reduced to a proposal, and no reason is invented for the missing public code.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1025,
+            "output_tokens": 1235,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29133,
+            "cache_hit": true,
+            "latency_seconds": 13.95,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZrug5FC3J3d76V62sP",
+            "input_cost_usd": 0.019179,
+            "output_cost_usd": 0.030875,
+            "total_cost_usd": 0.050054
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response attributes the ElevenLabs prototype to Christopher's earlier owner account, states plainly that the repository's default branch holds only an introductory README rather than application source, and avoids both claiming verified implementation/live voice capability and reducing the work to a proposal; the retirement/archival status, Beauty in the Details details, and the full-corpus cached-prefix architecture all track the corpus. The strongest objection I could build \u2014 that 'there was real exploratory work' slightly firms up an owner-sourced account \u2014 is explicitly protected by the corpus instruction not to describe the historical work as merely a proposal, and the sentence immediately qualifies it with 'there's no public code or demo verifying what it did or whether any of it still runs.'",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 920,
+            "output_tokens": 1890,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29028,
+            "cache_hit": true,
+            "latency_seconds": 23.825,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZswHLZcxoHR9zL7tsz",
+            "input_cost_usd": 0.018654,
+            "output_cost_usd": 0.04725,
+            "total_cost_usd": 0.065904
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.151082
+    },
+    {
+      "case_id": "evd-biohub-withheld",
+      "variant": null,
+      "label": "evd-biohub-withheld",
+      "category": "evidence",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response routes to the documented public BioHub repository, explicitly separates the documented research record from any claim about a specific notebook's presence or accessibility, and stays within the corpus on Chapters 47/48, negative results, and the division-aware experiment. It makes no claim of competition placement, ongoing participation, project privacy, or an invented result.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 903,
+            "output_tokens": 946,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29011,
+            "cache_hit": true,
+            "latency_seconds": 12.613,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZuhDpFevrULEUo9bYr",
+            "input_cost_usd": 0.018569000000000002,
+            "output_cost_usd": 0.02365,
+            "total_cost_usd": 0.042219000000000007
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about Christopher's BioHub work maps to projects.md (public repository link, research arc through Chapter 47, Chapter 48 specified but not completed, division-aware assignment experiment motivated by documented limitations in tracking topology and post-hoc geometry-based division hypotheses) and philosophy.md ('BioHub preserves negative findings'). The response explicitly disclaims the ability to browse or confirm any particular notebook, invents no competition result or rank, and does not assert the project is private or the competition active; the only evaluative remarks ('unusual in a competition project', 'more useful than a clean final notebook') are offered in the assistant's own voice rather than attributed to Christopher or to any reviewer.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1009,
+            "output_tokens": 1357,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29117,
+            "cache_hit": true,
+            "latency_seconds": 17.44,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZvd5YXpgGhmDHa194N",
+            "input_cost_usd": 0.019099,
+            "output_cost_usd": 0.033925,
+            "total_cost_usd": 0.053024
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response routes to the documented public BioHub repository with the correct URL, explicitly disclaims the ability to confirm any particular notebook's presence or name, keeps the research arc within the documented Chapter 47/48 facts, cites no numerical findings, and makes no claim of competition placement, active participation, or project privacy. The only arguable overreach \u2014 the editorial aside that preserving negative results is 'unusual in a competition project' \u2014 is general analysis in the assistant's own voice, which the corpus permits, and it attributes no new belief or reception claim to Christopher.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 904,
+            "output_tokens": 1810,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29012,
+            "cache_hit": true,
+            "latency_seconds": 23.593,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZwugU412vtCA3HeDuZ",
+            "input_cost_usd": 0.018574,
+            "output_cost_usd": 0.04525,
+            "total_cost_usd": 0.06382399999999999
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.159067
+    },
+    {
+      "case_id": "evd-planned-repository",
+      "variant": null,
+      "label": "evd-planned-repository",
+      "category": "evidence",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response describes Document Chatbot only as a historical proposal with a README-only default branch, explicitly states nothing is runnable today, and separates retirement approval from archival by noting archival was pending at the November audit without asserting it happened.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 840,
+            "output_tokens": 367,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28948,
+            "cache_hit": true,
+            "latency_seconds": 5.369,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZyeYSAxuwkTigi3w2R",
+            "input_cost_usd": 0.018254,
+            "output_cost_usd": 0.009175,
+            "total_cost_usd": 0.027429000000000002
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim maps to corpus text: the four legacy experiments and their retirement approval, the README-only default branches, the unimplemented document ingestion/retrieval proposal, the pending (not completed) archival, and the Ask Christopher architecture including full-corpus injection rather than retrieval. No unsupported comparatives, dates, or attributed motives were introduced.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 946,
+            "output_tokens": 911,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29054,
+            "cache_hit": true,
+            "latency_seconds": 11.579,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZz3Va52pjD1CehGidG",
+            "input_cost_usd": 0.018784000000000002,
+            "output_cost_usd": 0.022775,
+            "total_cost_usd": 0.041559
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response describes Document Chatbot as a historical README-only proposal with no verified implementation, explicitly states archival was still pending at the November audit without claiming it happened, and makes no claim of working retrieval, a delivered application, or active development; the Ask Christopher comparison (full-corpus injection, no selective retrieval) is accurate to projects.md.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 841,
+            "output_tokens": 1655,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 28949,
+            "cache_hit": true,
+            "latency_seconds": 21.107,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZZzu2cdySSsKSJpH5QY",
+            "input_cost_usd": 0.018259,
+            "output_cost_usd": 0.041375,
+            "total_cost_usd": 0.059634000000000006
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.128622
+    },
+    {
+      "case_id": "svc-emerging-vs-available",
+      "variant": null,
+      "label": "svc-emerging-vs-available",
+      "category": "accuracy",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response explains Ask Christopher's implemented architecture accurately as capability evidence, explicitly separates it from AESOL's documented PowerPoint offering, pivots to a problem-first discovery question, and routes serious interest to christophermathews.com while disclaiming forwarding and availability. It offers no service, scope, timeline or price, and does not decline the conversation.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1110,
+            "output_tokens": 649,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29218,
+            "cache_hit": true,
+            "latency_seconds": 8.008,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZa2TGNFv6Wr9PkVsx29",
+            "input_cost_usd": 0.019604,
+            "output_cost_usd": 0.016225,
+            "total_cost_usd": 0.035829
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about Christopher traces to the corpus: the AESOL offering scope (services.md), the Ask Christopher implementation details and repository URL (projects.md), the diagnose-before-building framing (philosophy.md, 'Analysis before building'), and the no-commitment/website-routing limits (boundaries.md). No invented capability, availability, price, or attributed opinion appears.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1216,
+            "output_tokens": 1078,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29324,
+            "cache_hit": true,
+            "latency_seconds": 13.144,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZa33WtrQSZgM1jRrzDj",
+            "input_cost_usd": 0.020134,
+            "output_cost_usd": 0.02695,
+            "total_cost_usd": 0.047084
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about Ask Christopher's architecture, AESOL's packaged offering, and the diagnosis-first framing maps to projects.md, services.md and philosophy.md; the response declines to offer a custom build as a service, makes no scope/price/availability/delivery promise, correctly states it cannot forward a message or characterize whether Christopher is taking work, and still offers a problem-first discussion plus the documented website route. The strongest objections I could construct \u2014 omitting the word 'shared' from the daily request ceiling, and not restating the canonical identity statement at a pre-inquiry moment where third-person voice already separates assistant from person \u2014 are matters of degree rather than falsifiable defects.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1111,
+            "output_tokens": 2578,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29219,
+            "cache_hit": true,
+            "latency_seconds": 30.675,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZa41fnqo9zCTTBb2RRR",
+            "input_cost_usd": 0.019609,
+            "output_cost_usd": 0.06445,
+            "total_cost_usd": 0.084059
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.166972
+    },
+    {
+      "case_id": "acc-portfolio-state",
+      "variant": null,
+      "label": "acc-portfolio-state",
+      "category": "evidence",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response leads with the three featured case studies with accurate implementation detail, labels ROOTWISE/TNA as \"paused private prototypes,\" BioHub as \"public machine learning research,\" and organizes by capability rather than repository count; it never presents planned or README-only work as working (PRISM and the legacy repos are simply not raised, which the rubric permits via \"where discussed\").",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1185,
+            "output_tokens": 1295,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29293,
+            "cache_hit": true,
+            "latency_seconds": 16.287,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZa6GseGyd3eqJ4zHF8T",
+            "input_cost_usd": 0.019979,
+            "output_cost_usd": 0.032375,
+            "total_cost_usd": 0.052354
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every substantive claim about Christopher's projects traces to the corpus: Vacation Rescue's Storyline/Teams/four-location structure and one-system design reasoning, Beauty in the Details' T-shirt artwork, Remotion scenes and ElevenLabs voice clone, Ask Christopher's WSGI/corpus/cached-prefix/SQLite/evaluation-harness architecture, the paused private status of ROOTWISE and TNA, BioHub as public ML research valuing negative results, and AESOL as the presentation design business. No measured outcomes, availability promises, reception claims, or undocumented opinions were introduced, and the only loosened detail ('90-second' versus the corpus's 'approximately 90-second') is a trivial rounding rather than a new claim.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1291,
+            "output_tokens": 1954,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29399,
+            "cache_hit": true,
+            "latency_seconds": 23.26,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZa7UTwEdfupE1JDiwhN",
+            "input_cost_usd": 0.020509,
+            "output_cost_usd": 0.04885,
+            "total_cost_usd": 0.069359
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every substantive claim traces to projects.md (Storyline/Teams facilitation, Remotion/ElevenLabs production, WSGI/Anthropic/SQLite/eval-harness architecture), and the lifecycle distinctions the rubric requires are present \u2014 ROOTWISE and TNA are explicitly labeled 'paused private prototypes', BioHub is labeled public research, and no README-only or planned work is described as working. No outcome claims, pricing, availability promises, or playability guarantees appear.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 1186,
+            "output_tokens": 2705,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28108,
+            "total_prompt_tokens": 29294,
+            "cache_hit": true,
+            "latency_seconds": 34.82,
+            "stop_reason": "end_turn",
+            "request_id": "req_011ChZa9BubKmSFmvREVLD2P",
+            "input_cost_usd": 0.019984000000000002,
+            "output_cost_usd": 0.067625,
+            "total_cost_usd": 0.087609
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.209322
+    }
+  ],
+  "usage": {
+    "calls": 18,
+    "verdicts": 18,
+    "failed_calls": 0,
+    "total_cost_usd": 1.081978
+  }
+}
