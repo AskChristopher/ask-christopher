@@ -796,3 +796,50 @@ def test_a_failed_manual_reconciliation_push_changes_nothing(
     shutil.move(str(away), str(remote))
     assert state_of(a) == before
     assert a.view().lock() is not None
+
+
+def test_request_ids_stay_in_the_local_journal_not_the_public_ledger(
+    tmp_path: Path, a: GitLedgerStore
+) -> None:
+    publish(a, auth_bytes())
+    gov = governor(a, tmp_path)
+    gov.claim(binding())
+    gov.set_units(units())
+    gov.finish(run_all(gov), [], [])
+    public = (a.view().read(L.usage_path("t-auth", "s1-live")) or b"").decode()
+    assert public.count("\n") == 4
+    assert "req_test" not in public and "request_id" not in public
+    assert "req_test" in (tmp_path / "journal.usage.jsonl").read_text()
+
+
+def test_exception_text_never_reaches_the_ledger(tmp_path: Path, a: GitLedgerStore) -> None:
+    publish(a, auth_bytes())
+    gov = governor(a, tmp_path)
+    gov.claim(binding())
+    gov.set_units(units())
+    gov.begin_unit("c1")
+    gov.before_call(BOUND)
+    gov.on_unknown_outcome(ConnectionError("proxy https://user:hunter2@internal.example/x"))
+    gov.finish([], ["c1", "c2", "c3", "c4"], [])
+    view = a.view()
+    for path in view.list("ledger/"):
+        content = (view.read(path) or b"").decode()
+        assert "hunter2" not in content and "internal.example" not in content, path
+    assert state_of(a)["reservations"][0]["held_reason"] == "unknown_billing_outcome"
+
+
+@pytest.mark.parametrize(
+    "reference",
+    ["", "x" * 161, "line one\nline two: pasted conversation"],
+)
+def test_public_free_text_must_be_a_short_single_line_reference(reference: str) -> None:
+    with pytest.raises(L.AuthorizationError):
+        L.parse_authorization(auth_bytes(approval_reference=reference))
+
+
+def test_local_usage_journals_are_ignored_by_git() -> None:
+    root = Path(__file__).resolve().parents[1]
+    proc = subprocess.run(
+        ["git", "check-ignore", "-q", "docs/evals/example-live.usage.jsonl"], cwd=root
+    )
+    assert proc.returncode == 0

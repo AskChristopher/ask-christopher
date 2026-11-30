@@ -127,6 +127,7 @@ class Governor:
         self.outcome: str | None = None
         self.settlement = "not_started"
         self.current_unit: str | None = None
+        self.halt_code: str | None = None
 
     # -- helpers ---------------------------------------------------------
 
@@ -135,9 +136,13 @@ class Governor:
         assert self.auth is not None
         return self.auth.model
 
-    def _halt(self, reason: str) -> None:
+    def _halt(self, reason: str, code: str) -> None:
+        """``reason`` is for the operator's console and the local record; only the
+        fixed ``code`` is written to the public ledger, so no exception text, git
+        output or remote URL can reach it."""
         if self.halted is None:
             self.halted = reason
+            self.halt_code = code
 
     def _require_lock(self, view: LedgerView) -> None:
         lock = view.lock()
@@ -222,7 +227,7 @@ class Governor:
             raise GovernanceStop(self.halted)
         assert self.auth is not None
         if self.auth.expired(self.clock()):
-            self._halt(f"authorization {self.auth_id} expired during the run")
+            self._halt(f"authorization {self.auth_id} expired during the run", "authorization_expired")
             raise GovernanceStop(self.halted)
         index = self._index(unit_id)
         need = self._unit_cost(index)
@@ -262,7 +267,7 @@ class Governor:
         try:
             self.store.transact(build, f"reserve {self.auth_id}/{self.op_id}")
         except LedgerError as exc:
-            self._halt(f"could not persist a reservation; nothing sent: {exc}")
+            self._halt(f"could not persist a reservation; nothing sent: {exc}", "reservation_not_persisted")
             raise GovernanceStop(self.halted) from None
 
         self.pending_lines = []
@@ -270,7 +275,8 @@ class Governor:
         if not result["count"]:
             self._halt(
                 f"budget: the next unit needs up to {format_usd(result['need'])}, "
-                f"available {format_usd(result['available'])}"
+                f"available {format_usd(result['available'])}",
+                "budget_exhausted",
             )
             raise GovernanceStop(self.halted)
         self.res_id = result["res_id"]
@@ -289,7 +295,7 @@ class Governor:
         # the one that cannot wait.
         cost = bound.worst_nanos(self.model, self.observed_prefix)
         if self.res_id is None or self.res_reserved - self.res_consumed < cost:
-            self._halt("a call exceeded the reservation for its unit")
+            self._halt("a call exceeded the reservation for its unit", "reservation_exceeded")
             raise GovernanceStop(self.halted)
         self.inflight = (self.current_unit or "?", cost)
 
@@ -314,12 +320,12 @@ class Governor:
             "at": self.clock().replace(microsecond=0).isoformat(),
             **meta,
         }
-        line = self._journal(entry)
+        self._journal(entry)
         self.res_consumed += cost
         self.total_consumed += cost
         self.res_calls += 1
         self.total_calls += 1
-        self.pending_lines.append(line)
+        self.pending_lines.append(usage_line(_public(entry)))
         cached = int(usage.get("cache_creation_input_tokens") or 0) + int(
             usage.get("cache_read_input_tokens") or 0
         )
@@ -327,7 +333,7 @@ class Governor:
             self.observed_prefix = max(self.observed_prefix or 0, cached)
         self.inflight = None
         if worst is not None and cost > worst:
-            self._halt(f"a call cost {format_usd(cost)}, above its bound {format_usd(worst)}")
+            self._halt(f"a call cost {format_usd(cost)}, above its bound {format_usd(worst)}", "estimate_exceeded")
         if self.total_calls % self.checkpoint_every == 0:
             self._checkpoint()
 
@@ -348,9 +354,10 @@ class Governor:
             "at": self.clock().replace(microsecond=0).isoformat(),
             **meta,
         }
-        self.pending_lines.append(self._journal(entry))
+        self._journal(entry)
+        self.pending_lines.append(usage_line(_public(entry)))
         self.inflight = None
-        self._halt("a request's billing outcome is unknown; manual reconciliation required")
+        self._halt("a request's billing outcome is unknown; manual reconciliation required", "unknown_billing_outcome")
 
     def _checkpoint(self) -> None:
         def build(view: LedgerView) -> dict[str, bytes | None]:
@@ -367,7 +374,7 @@ class Governor:
             self.store.transact(build, f"checkpoint {self.auth_id}/{self.op_id}")
             self.pending_lines = []
         except LedgerError as exc:
-            self._halt(f"checkpoint could not be persisted: {exc}")
+            self._halt(f"checkpoint could not be persisted: {exc}", "checkpoint_failed")
 
     # -- finish ----------------------------------------------------------
 
@@ -390,7 +397,7 @@ class Governor:
                 state = view.execution(self.auth_id)
                 assert state is not None
                 release_unstarted_operation(
-                    state, self.op_id, self.holder, self.halted or "nothing sent", self.clock()
+                    state, self.op_id, self.holder, self.halt_code or "nothing_sent", self.clock()
                 )
                 return {execution_path(self.auth_id): dump_yaml(state), LOCK_PATH: None}
 
@@ -419,7 +426,7 @@ class Governor:
                 if self.held:
                     hold_reservation(
                         state, self.res_id, self.holder, self.res_consumed, self.held,
-                        self.res_calls, self.halted or "unknown outcome", now,
+                        self.res_calls, self.halt_code or "unknown_billing_outcome", now,
                     )
                 else:
                     settle_reservation(
@@ -464,6 +471,34 @@ class Governor:
             "reservations": list(self.reservations_made),
             "settlement": self.settlement,
         }
+
+
+#: What a usage line may carry onto the public ledger. Allow-listed rather than
+#: deny-listed, so a field added to the local journal later stays local by default.
+#: Request ids are deliberately absent: they serve reconciliation with the
+#: provider, which the operator does from the local journal, and the ledger does
+#: not need them to account for money.
+_PUBLIC_USAGE_FIELDS = (
+    "seq",
+    "operation",
+    "reservation",
+    "unit",
+    "outcome",
+    "error",
+    "input_tokens",
+    "cache_creation_input_tokens",
+    "cache_read_input_tokens",
+    "output_tokens",
+    "stop_reason",
+    "estimated_cost_nanos",
+    "worst_case_nanos",
+    "held_nanos",
+    "at",
+)
+
+
+def _public(entry: Mapping[str, Any]) -> dict[str, Any]:
+    return {k: entry[k] for k in _PUBLIC_USAGE_FIELDS if k in entry}
 
 
 def _compare(auth: Authorization, op: Any, binding: Binding) -> None:

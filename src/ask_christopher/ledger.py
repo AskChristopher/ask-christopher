@@ -47,6 +47,7 @@ __all__ = [
     "Authorization",
     "CallBound",
     "usd_to_nanos",
+    "short_text",
     "format_usd",
     "rates_for",
     "call_cost_nanos",
@@ -282,6 +283,24 @@ _AUTH_KEYS = {
 _OP_KEYS = {"id", "mode", "cases", "sample", "effort", "max_tokens", "responses_from"}
 
 
+#: Free text the ledger publishes. The repository is public, so these fields are
+#: references, not messages: short, single-line, and never a pasted conversation.
+SHORT_TEXT_LIMIT = 160
+
+
+def short_text(value: Any, name: str, limit: int = SHORT_TEXT_LIMIT) -> str:
+    """A public free-text field: non-empty, one line, at most ``limit`` characters."""
+    text = str(value or "").strip()
+    if not text:
+        raise LedgerError(f"{name} is required and may not be empty")
+    if "\n" in text or "\r" in text or len(text) > limit:
+        raise LedgerError(
+            f"{name} must be a single line of at most {limit} characters; it is published "
+            "on a public branch, so give a reference, not a message"
+        )
+    return text
+
+
 def _timestamp(value: Any, name: str) -> datetime:
     if isinstance(value, datetime):
         moment = value
@@ -318,8 +337,10 @@ def parse_authorization(raw: bytes) -> Authorization:
     if not _ID.match(auth_id):
         raise AuthorizationError(f"auth_id {auth_id!r} must match {_ID.pattern}")
     for key in ("approved_by", "approval_reference"):
-        if not str(data[key] or "").strip():
-            raise AuthorizationError(f"{key} is required and may not be empty")
+        try:
+            short_text(data[key], key)
+        except LedgerError as exc:
+            raise AuthorizationError(str(exc)) from None
     created = _timestamp(data["created_at"], "created_at")
     expires = _timestamp(data["expires_at"], "expires_at")
     if expires <= created:
@@ -695,6 +716,7 @@ def release_unstarted_operation(
     entry = _require_holder(state, op_id, holder)
     if any(r["operation"] == op_id for r in state["reservations"]):
         raise LedgerError(f"operation {op_id} has reservations; it cannot be released unspent")
+    reason = short_text(reason, "reason")
     entry.update({"status": "pending", "holder": None})
     entry.pop("started_at", None)
     state["log"].append(
@@ -710,8 +732,9 @@ def reconcile_reservation(
     now: datetime,
 ) -> None:
     """Manual settlement of an open or held reservation. The amount is never implied."""
-    if not evidence.strip():
+    if not str(evidence or "").strip():
         raise LedgerError("reconciliation needs evidence (what the figure is based on)")
+    evidence = short_text(evidence, "evidence")
     res = _reservation(state, res_id)
     if res["status"] not in ("open", "held"):
         raise LedgerError(f"reservation {res_id} is {res['status']}, not open or held")
@@ -744,8 +767,9 @@ def record_billing(
     now: datetime,
 ) -> None:
     """Replace the estimates of settled reservations with a provider figure."""
-    if not covers or not source.strip():
+    if not covers or not str(source or "").strip():
         raise LedgerError("billing needs the reservations it covers and its source")
+    source = short_text(source, "source")
     already = _covered(state)
     for res_id in covers:
         res = _reservation(state, res_id)
