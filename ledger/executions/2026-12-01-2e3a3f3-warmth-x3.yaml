@@ -48,8 +48,9 @@ operations:
       sha256: f202f87927d098dc5a30e359a93682ba64b6307be35d56ac14c562d24a9edda3
     units_interrupted: {}
   s3-live:
-    status: pending
-    holder: null
+    status: running
+    holder: h-1a9f3f84652e9a9d
+    started_at: '2026-12-01T03:22:59+00:00'
 reservations:
 - id: r0001
   operation: s1-live
@@ -87,3 +88,6 @@ log:
 - at: '2026-12-01T03:22:54+00:00'
   event: finish:completed
   operation: s2-live
+- at: '2026-12-01T03:22:59+00:00'
+  event: start
+  operation: s3-live
