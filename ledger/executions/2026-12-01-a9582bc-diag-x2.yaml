@@ -111,9 +111,9 @@ reservations:
   holder: h-02d7f5898d00403f
   created_at: '2026-12-01T02:21:51+00:00'
   reserved_nanos: 2409162500
-  consumed_nanos: 0
+  consumed_nanos: 222217500
   held_nanos: 0
-  calls: 0
+  calls: 5
   status: open
 billing: []
 log:
