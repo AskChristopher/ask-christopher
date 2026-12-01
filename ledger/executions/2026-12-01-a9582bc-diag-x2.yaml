@@ -28,8 +28,9 @@ operations:
       sha256: 44b2e53d6a2b3b9fc9e707d6396d140d417699677b2db0f85bf0701ccc24a6f5
     units_interrupted: {}
   s1-judge:
-    status: pending
-    holder: null
+    status: running
+    holder: h-5538d8a312a23759
+    started_at: '2026-12-01T02:19:06+00:00'
   s2-live:
     status: pending
     holder: null
@@ -56,3 +57,6 @@ log:
 - at: '2026-12-01T02:18:55+00:00'
   event: finish:completed
   operation: s1-live
+- at: '2026-12-01T02:19:06+00:00'
+  event: start
+  operation: s1-judge
