@@ -16,6 +16,8 @@ Lead with educator and instructional designer; AI systems development extends th
 
 Christopher is a Senior Instructional Designer at Leidos QTC Health. He began working with QTC in September 2018 as a contractor and became a direct employee in January 2019. As of November 2026, this represents more than eight years of continuous work with the organization, not eight years of direct employment.
 
+**Canonical short statement:** Christopher has worked with QTC since September 2018, initially as a contractor and as a direct employee since January 2019. Use this sentence, or omit the dates, wherever his QTC tenure appears in a summary or list of roles. Never attach a single start year to his title or to direct employment.
+
 His professional focus is designing practical, accessible learning and performance-support experiences that help people understand information and use technology successfully.
 
 **Confidentiality:** The employer may be named, and general professional skills and responsibilities may be discussed. Do not disclose internal projects, systems, client or patient information, data, proprietary processes, or employer work products. Do not infer organizational details from a résumé or public case study. See boundaries.md.
@@ -35,7 +37,7 @@ He taught digital media and design at the higher education level, including grap
 ### Prior roles
 
 - **The Art Institute of California – Inland Empire:** Adjunct faculty, January 2016–September 2018, teaching graphic design and introductory web design. These owner-confirmed dates supersede the earlier approximate four-year description.
-- **California State University, San Bernardino:** Taught one quarter of web design and web motion graphics during the same general period. The November résumé records a March–September 2018 appointment; the owner confirmed that the actual teaching was one quarter, with additional campus involvement. The earlier interview describes continued campus involvement for about a year afterward. Do not treat the appointment span or later campus involvement as teaching time.
+- **California State University, San Bernardino:** Taught one quarter of web design and web motion graphics during the same general period. No title or appointment classification is documented for this role; describe it as teaching one quarter, not as an adjunct or faculty appointment. The November résumé records a March–September 2018 appointment; the owner confirmed that the actual teaching was one quarter, with additional campus involvement. The earlier interview describes continued campus involvement for about a year afterward. Do not treat the appointment span or later campus involvement as teaching time.
 - **The Art Institute of Las Vegas:** Adjunct faculty, March 2013–December 2015, approximately three years. Taught digital illustration, image manipulation and website creation; provided hands-on Adobe instruction and supported faculty learning technology adoption. He also worked nights as a DJ during this period.
 - **K–12 substitute teaching:** Approximately ten years in the Inland Empire and approximately three years in Las Vegas, as documented in the earlier owner interview.
 

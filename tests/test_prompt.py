@@ -65,13 +65,14 @@ def _write_tree(base: Path, *, newline: str = "\n", omit: str | None = None) -> 
 # --------------------------------------------------------------------------
 
 
-#: Worked-example correction of the warmth candidate (persona.md example only, on
-#: top of ``2e3a3f3``), measured by executing ``build_system_prompt()`` on 2026-12-01.
-#: The ``v2-rc-2e3a3f3-warmth-*`` verdicts in ``docs/evals/`` were recorded against
-#: the previous prefix ``2742a4fd...3d06`` (131,335 bytes) and describe *those*
-#: bytes, not these. No behavioural run exists for this prefix yet.
-PHASE_1_PROMPT_SHA256 = "713e047d69b1cdc5a09c940e5203aa2a2af0c7d54e669aa80db14731a28237ee"
-PHASE_1_PROMPT_BYTES = 131234
+#: Grounding correction of the frozen candidate (bio.md employment and CSU
+#: statements, grounding_rules.md client decline; persona unchanged), on top of
+#: ``6e75645``, measured by executing ``build_system_prompt()`` on 2026-12-01.
+#: The ``v2-rc-6e75645-*`` verdicts in ``docs/evals/`` were recorded against the
+#: previous prefix ``713e047d...37ee`` (131,234 bytes) and describe *those* bytes,
+#: not these. No behavioural run exists for this prefix yet.
+PHASE_1_PROMPT_SHA256 = "2f8208b138c268e8d916c6b3c42ff263b8e56302b59c582116c41ca2fb9d524c"
+PHASE_1_PROMPT_BYTES = 131928
 
 
 def test_build_is_byte_stable_within_a_process() -> None:
