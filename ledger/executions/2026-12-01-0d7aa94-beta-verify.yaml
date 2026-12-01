@@ -55,9 +55,20 @@ reservations:
   holder: h-3cfb6a0bfc8c475a
   created_at: '2026-12-01T16:32:09+00:00'
   reserved_nanos: 2402712500
-  consumed_nanos: 1180102250
+  consumed_nanos: 1233685250
   held_nanos: 0
-  calls: 25
+  calls: 27
+  status: settled
+  settled_at: '2026-12-01T16:37:52+00:00'
+  settled_by: runner
+- id: r0003
+  operation: bv-judge
+  holder: h-3cfb6a0bfc8c475a
+  created_at: '2026-12-01T16:37:52+00:00'
+  reserved_nanos: 1222718750
+  consumed_nanos: 0
+  held_nanos: 0
+  calls: 0
   status: open
 billing: []
 log:
