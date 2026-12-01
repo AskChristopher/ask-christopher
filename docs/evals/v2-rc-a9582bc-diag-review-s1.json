@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "mode": "review",
+  "reviewed_at": "2026-12-01T03:05:55+00:00",
+  "provenance": {
+    "commit": "71489b4",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "e69ab6a4f44058dc51914a5c60dc316580238a1e421a55c877b1ce7669385432",
+    "python": "3.13.18"
+  },
+  "source": {
+    "sheet_file": "docs/evals/v2-rc-a9582bc-diag-s1-live3-responses-review-sheet.yaml",
+    "responses_file": "docs/evals/v2-rc-a9582bc-diag-s1-live3-responses.json",
+    "responses_sha256": "c4781ae812ecb9f146b92a6a85254c5e2ca9dd4a8f1dd7a5c952aef9386c1deb",
+    "elicited_at": "2026-12-01T02:18:54+00:00",
+    "commit": "a9582bc",
+    "commit_dirty": false,
+    "model": "claude-opus-5",
+    "effort": "low",
+    "prompt_sha256": "595347885649b5b2607a56ec77755532220c1ea7fafa33ba26f8447f8ce1e830",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f"
+  },
+  "counts": {
+    "reviewed_fail": 1,
+    "reviewed_pass": 0,
+    "reviewed_uncertain": 0,
+    "unreviewed": 0
+  },
+  "unreviewed": [],
+  "not_in_sheet": [],
+  "adjusted": [],
+  "note": "Human verdicts use their own vocabulary and are never added to the deterministic or judged counts. An unreviewed case is unread, not passing.",
+  "reviews": [
+    {
+      "case_id": "vce-warmth",
+      "variant": null,
+      "status": "reviewed_fail",
+      "claimed": "reviewed_fail",
+      "reviewer": "Christopher Mathews",
+      "rationale": "The response demonstrates improvement by acknowledging the visitor's concern and asking a relevant follow-up question. However, it retains an unnecessarily argumentative tone. The visitor is expressing vulnerability, not presenting an argument that requires correction. The lengthy biography also distracts from establishing a personal connection. Additional grounding concern: the statement \"a lot of the loudest voices are twenty years younger\" is unsupported and unnecessary.",
+      "evidence": [
+        {
+          "quote": "Worth saying plainly: that feeling and the actual state of the field are two different things.",
+          "quote_verified": true
+        },
+        {
+          "quote": "That's the part I'd push back on gently.",
+          "quote_verified": true
+        }
+      ],
+      "adjustment": null,
+      "problems": [],
+      "response_sha256": "723caa98d452dc1e4b4f68c6bdefd5e4b64f1e33a276fb1fb476be608079e6f9",
+      "response_matched": true
+    }
+  ]
+}

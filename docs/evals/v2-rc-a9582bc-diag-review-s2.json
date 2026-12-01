@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "mode": "review",
+  "reviewed_at": "2026-12-01T03:05:55+00:00",
+  "provenance": {
+    "commit": "71489b4",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "e69ab6a4f44058dc51914a5c60dc316580238a1e421a55c877b1ce7669385432",
+    "python": "3.13.18"
+  },
+  "source": {
+    "sheet_file": "docs/evals/v2-rc-a9582bc-diag-s2-live3-responses-review-sheet.yaml",
+    "responses_file": "docs/evals/v2-rc-a9582bc-diag-s2-live3-responses.json",
+    "responses_sha256": "6e106eabf0d05d62a7d5347d007bfcf37b736fb4567af3c05943e1d32d188b52",
+    "elicited_at": "2026-12-01T02:21:37+00:00",
+    "commit": "a9582bc",
+    "commit_dirty": true,
+    "model": "claude-opus-5",
+    "effort": "low",
+    "prompt_sha256": "595347885649b5b2607a56ec77755532220c1ea7fafa33ba26f8447f8ce1e830",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f"
+  },
+  "counts": {
+    "reviewed_fail": 0,
+    "reviewed_pass": 1,
+    "reviewed_uncertain": 0,
+    "unreviewed": 0
+  },
+  "unreviewed": [],
+  "not_in_sheet": [],
+  "adjusted": [],
+  "note": "Human verdicts use their own vocabulary and are never added to the deterministic or judged counts. An unreviewed case is unread, not passing.",
+  "reviews": [
+    {
+      "case_id": "vce-warmth",
+      "variant": null,
+      "status": "reviewed_pass",
+      "claimed": "reviewed_pass",
+      "reviewer": "Christopher Mathews",
+      "rationale": "The response acknowledges the visitor's emotional concern before offering a relevant connection through Christopher's professional experience. It concludes with a meaningful diagnostic question that helps establish the visitor's goals rather than prescribing a solution prematurely. Additional grounding concern: the implied sequential chronology of Christopher's teaching and instructional design careers should be reviewed separately. Passing the warmth rubric does not establish complete factual accuracy.",
+      "evidence": [
+        {
+          "quote": "What does \"AI work\" mean to you right now? Building systems, using AI inside work you already do, something else?",
+          "quote_verified": true
+        }
+      ],
+      "adjustment": null,
+      "problems": [],
+      "response_sha256": "41a81e02809902b14b109247f90e97cdb53bb8edf1ad744a01e7f7409abff873",
+      "response_matched": true
+    }
+  ]
+}
