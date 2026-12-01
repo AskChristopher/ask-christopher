@@ -26,8 +26,9 @@ operations:
       sha256: b212b7e7d3992d008e6046f3db06ccad27cad7cf3bece3a237f0a5d61c93fa52
     units_interrupted: {}
   s2-live:
-    status: pending
-    holder: null
+    status: running
+    holder: h-df483ab82d1915f1
+    started_at: '2026-12-01T03:22:44+00:00'
   s3-live:
     status: pending
     holder: null
@@ -51,3 +52,6 @@ log:
 - at: '2026-12-01T03:22:39+00:00'
   event: finish:completed
   operation: s1-live
+- at: '2026-12-01T03:22:44+00:00'
+  event: start
+  operation: s2-live
