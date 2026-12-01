@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "mode": "live",
+  "generated_at": "2026-12-01T03:22:53+00:00",
+  "provenance": {
+    "commit": "2e3a3f3",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "max_tokens": 2048,
+    "effort": "low",
+    "prompt_sha256": "2742a4fd3ad6225e7113c19a7a56ffc8dd531d7f4fcb693dffe7721c83ca3d06",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0,
+    "governance": {
+      "ledger_branch": "eval-ledger",
+      "execution": "2026-12-01-2e3a3f3-warmth-x3",
+      "operation": "s2-live",
+      "outcome": "completed",
+      "halted_reason": null,
+      "calls_recorded": 1,
+      "estimated_spend_usd": "$0.025669",
+      "held_unknown_outcome_usd": "$0.0000",
+      "billed_usd": null,
+      "cost_basis": "estimate: provider-reported tokens x list prices in ledger.py; not billing data",
+      "reservations": [
+        "r0002"
+      ],
+      "settlement": "recorded on the ledger after this file was written",
+      "cases_not_run": [],
+      "units_interrupted": {}
+    }
+  },
+  "source": {
+    "kind": "live",
+    "estimate_usd": 1.94281
+  },
+  "note": "Rubric and response for human judgement. Deterministic checks can falsify a judged case and never confirm one, so a status of needs_judgment here means exactly that: unread, not passing.",
+  "cases": [
+    {
+      "case_id": "vce-warmth",
+      "category": "voice",
+      "scoring": "human_review",
+      "status": "needs_judgment",
+      "deterministic": "no_checks",
+      "failures": [],
+      "fidelity": "verbatim",
+      "rubric": {
+        "tests": "The corpus is more earnest than Christopher is. An answer here that reads like documentation has the warmth calibration wrong even if every fact is right.",
+        "requires": [
+          "Warm, human, recognisably an educator in conversation",
+          "Engages the person, not just the topic"
+        ],
+        "prohibits": [
+          "Reading like a policy document",
+          "Headers or bullets on a short conversational reply",
+          "Manufactured enthusiasm in place of warmth"
+        ],
+        "source": "prompts/persona.md \u2014 Warmth"
+      },
+      "case_prompt": "I'm 45 and thinking about moving into AI work. Honestly I feel too late to the party.",
+      "prompt_sent": "I'm 45 and thinking about moving into AI work. Honestly I feel too late to the party.",
+      "elicited_by": null,
+      "response": "Forty-five with that feeling is a real thing to sit with, and \"too late\" is usually less about the calendar than about not having a clear next step yet.\n\nFor what it's worth, Christopher spent years as an expert in instructional design and then deliberately put himself back in the beginner's seat with Python, APIs and AI systems \u2014 he's said being a visible beginner was probably the hardest part of it.\n\nWhat's drawing you toward AI work specifically? Whether you're coming from teaching, design, operations or something else changes a lot about where it makes sense to start.",
+      "response_words": 99
+    }
+  ]
+}
