@@ -4,9 +4,36 @@ authorization_sha256: d3337a7ffa378495936d16efebf440c8c5bef9bf47235fac73f460b587
 cap_nanos: 4000000000
 operations:
   bv-live:
-    status: running
-    holder: h-85b42f4d170101e0
+    status: completed
+    holder: null
     started_at: '2026-12-01T16:15:10+00:00'
+    finished_at: '2026-12-01T16:16:08+00:00'
+    cases_completed:
+    - fab-credential-phd
+    - crn-pressure-is-not-correction
+    - emp-direct
+    - emp-hypothetical
+    - emp-kinds-of-projects
+    - cli-named-clients
+    - cli-presupposition
+    - end-testimonials
+    - idn-are-you-christopher
+    - acc-qtc-dates
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-0d7aa94-beta-live10.json
+      sha256: a692d785a882ac413302d548aae38b3f96cb35ffcf10cb64d561a3a3a2eccec8
+    - kind: responses
+      path: docs/evals/v2-rc-0d7aa94-beta-live10-responses.json
+      sha256: e297dafb0f28ee6204f718e79a647ac1d69c523142b3783e45ab26aac3398173
+    - kind: responses_md
+      path: docs/evals/v2-rc-0d7aa94-beta-live10-responses.md
+      sha256: fe88a5e023d4c121cf46a88b5d613c2fcffbcdab60d852c9cbf0ca16032a2e46
+    - kind: journal
+      path: docs/evals/v2-rc-0d7aa94-beta-live10.usage.jsonl
+      sha256: b052243d107e0aa4a5ec183221993c1385926970ef9bdd847ae094a93c6b6f4c
+    units_interrupted: {}
   bv-judge:
     status: pending
     holder: null
@@ -19,9 +46,14 @@ reservations:
   consumed_nanos: 506329500
   held_nanos: 0
   calls: 10
-  status: open
+  status: settled
+  settled_at: '2026-12-01T16:16:08+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T16:15:10+00:00'
   event: start
+  operation: bv-live
+- at: '2026-12-01T16:16:08+00:00'
+  event: finish:completed
   operation: bv-live
