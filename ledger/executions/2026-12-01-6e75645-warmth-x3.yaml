@@ -1,0 +1,21 @@
+schema: 1
+execution_id: 2026-12-01-6e75645-warmth-x3
+authorization_sha256: fbf780a328332885aeefcf191d94f14a2a630f46d44be7bac564e34720d1f3e4
+cap_nanos: 1500000000
+operations:
+  s1-live:
+    status: running
+    holder: h-c162bde159b83740
+    started_at: '2026-12-01T04:25:29+00:00'
+  s2-live:
+    status: pending
+    holder: null
+  s3-live:
+    status: pending
+    holder: null
+reservations: []
+billing: []
+log:
+- at: '2026-12-01T04:25:29+00:00'
+  event: start
+  operation: s1-live
