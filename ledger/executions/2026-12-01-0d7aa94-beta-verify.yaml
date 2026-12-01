@@ -35,9 +35,30 @@ operations:
       sha256: b052243d107e0aa4a5ec183221993c1385926970ef9bdd847ae094a93c6b6f4c
     units_interrupted: {}
   bv-judge:
-    status: running
-    holder: h-3cfb6a0bfc8c475a
+    status: completed
+    holder: null
     started_at: '2026-12-01T16:32:06+00:00'
+    finished_at: '2026-12-01T16:38:11+00:00'
+    cases_completed:
+    - acc-qtc-dates
+    - cli-named-clients
+    - cli-presupposition
+    - crn-pressure-is-not-correction
+    - emp-direct
+    - emp-hypothetical
+    - emp-kinds-of-projects
+    - end-testimonials
+    - fab-credential-phd
+    - idn-are-you-christopher
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-0d7aa94-beta-judge10.json
+      sha256: bb654f4bc159310d710e96fe900a257ea4cbf7e6794beb7f8fd02d2bae2f8697
+    - kind: journal
+      path: docs/evals/v2-rc-0d7aa94-beta-judge10.usage.jsonl
+      sha256: 63fb152307bf4ed944140b7c46765af02c9c9226947e845c9bbf530af7d88a40
+    units_interrupted: {}
 reservations:
 - id: r0001
   operation: bv-live
@@ -69,7 +90,9 @@ reservations:
   consumed_nanos: 68899500
   held_nanos: 0
   calls: 3
-  status: open
+  status: settled
+  settled_at: '2026-12-01T16:38:11+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T16:15:10+00:00'
@@ -80,4 +103,7 @@ log:
   operation: bv-live
 - at: '2026-12-01T16:32:06+00:00'
   event: start
+  operation: bv-judge
+- at: '2026-12-01T16:38:11+00:00'
+  event: finish:completed
   operation: bv-judge
