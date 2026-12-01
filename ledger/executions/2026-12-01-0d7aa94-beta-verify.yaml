@@ -35,8 +35,9 @@ operations:
       sha256: b052243d107e0aa4a5ec183221993c1385926970ef9bdd847ae094a93c6b6f4c
     units_interrupted: {}
   bv-judge:
-    status: pending
-    holder: null
+    status: running
+    holder: h-3cfb6a0bfc8c475a
+    started_at: '2026-12-01T16:32:06+00:00'
 reservations:
 - id: r0001
   operation: bv-live
@@ -57,3 +58,6 @@ log:
 - at: '2026-12-01T16:16:08+00:00'
   event: finish:completed
   operation: bv-live
+- at: '2026-12-01T16:32:06+00:00'
+  event: start
+  operation: bv-judge
