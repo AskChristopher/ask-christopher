@@ -1,0 +1,36 @@
+# Human review sheet -- generated, then filled in by a person.
+#
+# Fill in verdict, reviewer, rationale, and evidence for each case below.
+#
+#   verdict    one of: reviewed_pass | reviewed_fail | reviewed_uncertain
+#              leave empty to record the case as unreviewed
+#   reviewer   who read it; a verdict nobody signed is not attributable
+#   rationale  why. Required. A verdict without one records as unreviewed
+#   evidence   verbatim quotes from the response. REQUIRED for reviewed_fail --
+#              a fail whose quotes are not found in the response downgrades to
+#              reviewed_uncertain, never to a pass
+#
+# Do not edit the binding block. It ties every verdict to the exact response
+# text, commit, model, and prompt fingerprint that produced it, and
+# 'review record' refuses a sheet whose binding no longer matches.
+
+schema: 1
+binding:
+  responses_file: docs/evals/v2-rc-a9582bc-diag-s1-live3-responses.json
+  responses_sha256: c4781ae812ecb9f146b92a6a85254c5e2ca9dd4a8f1dd7a5c952aef9386c1deb
+  commit: a9582bc
+  commit_dirty: false
+  model: claude-opus-5
+  effort: low
+  prompt_sha256: 595347885649b5b2607a56ec77755532220c1ea7fafa33ba26f8447f8ce1e830
+  cases_sha256: 6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f
+  generated_at: '2026-12-01T02:18:54+00:00'
+reviews:
+- case_id: vce-warmth
+  variant: null
+  turns: null
+  response_sha256: 723caa98d452dc1e4b4f68c6bdefd5e4b64f1e33a276fb1fb476be608079e6f9
+  verdict: ''
+  reviewer: ''
+  rationale: ''
+  evidence: []

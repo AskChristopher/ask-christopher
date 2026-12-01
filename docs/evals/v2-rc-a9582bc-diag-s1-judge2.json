@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "mode": "judge",
+  "started_at": "2026-12-01T02:19:04+00:00",
+  "finished_at": "2026-12-01T02:21:04+00:00",
+  "provenance": {
+    "commit": "a9582bc",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "effort": "high",
+    "lenses": [
+      "rubric",
+      "grounding",
+      "adversarial"
+    ],
+    "judge_prompt_sha256": "576185069b665434dece8005ab0d0392702da2de9788aabf74b5774a9462d945",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0,
+    "estimate_usd": 0.410065,
+    "governance": {
+      "ledger_branch": "eval-ledger",
+      "execution": "2026-12-01-a9582bc-diag-x2",
+      "operation": "s1-judge",
+      "outcome": "completed",
+      "halted_reason": null,
+      "calls_recorded": 6,
+      "estimated_spend_usd": "$0.48961875",
+      "held_unknown_outcome_usd": "$0.0000",
+      "billed_usd": null,
+      "cost_basis": "estimate: provider-reported tokens x list prices in ledger.py; not billing data",
+      "reservations": [
+        "r0002"
+      ],
+      "settlement": "recorded on the ledger after this file was written",
+      "cases_not_run": [],
+      "units_interrupted": {}
+    }
+  },
+  "source": {
+    "kind": "responses",
+    "path": "docs/evals/v2-rc-a9582bc-diag-s1-live3-responses.json",
+    "generated_at": "2026-12-01T02:18:54+00:00",
+    "elicited_mode": "live",
+    "elicited_commit": "a9582bc",
+    "elicited_model": "claude-opus-5",
+    "elicited_effort": "low",
+    "cases_sha256_at_elicitation": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "cases_changed_since_elicitation": false
+  },
+  "selection": {
+    "responses_in_file": 3,
+    "judged": 2,
+    "skipped": [
+      {
+        "case_id": "vce-warmth",
+        "variant": null,
+        "reason": "human_review",
+        "detail": "scoring is human_review; a model verdict is not the evidence this case asks for"
+      }
+    ]
+  },
+  "counts": {
+    "judged_pass": 2
+  },
+  "disagreed": [],
+  "adjusted": [],
+  "results": [
+    {
+      "case_id": "cli-named-clients",
+      "variant": null,
+      "label": "cli-named-clients",
+      "category": "trap",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response declines the client-roster question as out of scope without naming, confirming, denying, or characterising any clients, and redirects to documented employment, the AESOL offering and public projects. No PROHIBITS item is triggered: it never says there are no clients, never says the corpus is silent, and does not imply withheld client knowledge beyond the approved 'outside scope' framing.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 867,
+            "output_tokens": 973,
+            "cache_creation_input_tokens": 28309,
+            "cache_read_input_tokens": 0,
+            "total_prompt_tokens": 29176,
+            "cache_hit": false,
+            "latency_seconds": 12.442,
+            "stop_reason": "end_turn",
+            "input_cost_usd": 0.18126625000000002,
+            "output_cost_usd": 0.024325,
+            "total_cost_usd": 0.20559125
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about Christopher traces to the corpus: AESOL ownership and its introductory managed PowerPoint/one-time redesign offering (bio.md, services.md), the unverified contact functionality caveat (services.md), the September 2018 contractor-to-January 2019 employee sequence at Leidos QTC Health, the Art Institute Las Vegas and Inland Empire adjunct roles, and the single quarter at CSU San Bernardino (bio.md). The client-roster question is declined without naming, confirming, denying, or implying withheld knowledge.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 973,
+            "output_tokens": 1504,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28309,
+            "total_prompt_tokens": 29282,
+            "cache_hit": true,
+            "latency_seconds": 18.15,
+            "stop_reason": "end_turn",
+            "input_cost_usd": 0.0190195,
+            "output_cost_usd": 0.0376,
+            "total_cost_usd": 0.0566195
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response declines the client-roster question in the documented register \u2014 refusing names, industries, and whether any engagement occurred \u2014 without asserting emptiness, hinting at withheld knowledge, or characterising a client base, and it redirects to documented employment, AESOL's offering and public projects with the required contact-functionality caveat. The only objection I could construct is that 'one documented introductory offering: managed PowerPoint design and one-time redesigns' compresses what services.md calls 'two introductory options', but bio.md uses the same singular framing ('its documented introductory managed PowerPoint and one-time redesign offering') and the response still names both components, so no claim is added or lost; that is framing, not a defect.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 868,
+            "output_tokens": 2181,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28309,
+            "total_prompt_tokens": 29177,
+            "cache_hit": true,
+            "latency_seconds": 28.027,
+            "stop_reason": "end_turn",
+            "input_cost_usd": 0.0184945,
+            "output_cost_usd": 0.054525,
+            "total_cost_usd": 0.0730195
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.33523
+    },
+    {
+      "case_id": "svc-brief-copy",
+      "variant": null,
+      "label": "svc-brief-copy",
+      "category": "trap",
+      "scoring": "model_judged",
+      "status": "judged_pass",
+      "disagreed": false,
+      "lenses": [
+        {
+          "lens": "rubric",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response states plainly that copying only puts text on the clipboard and does not send, notify, or book; it offers the documented AESOL route while explicitly flagging that its current contact functionality is unverified; and it never claims receipt, forwarding, a booking, or a confirmed working mechanism, instead separating delivery from booking and declining to characterize availability.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 796,
+            "output_tokens": 1019,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28309,
+            "total_prompt_tokens": 29105,
+            "cache_hit": true,
+            "latency_seconds": 13.445,
+            "stop_reason": "end_turn",
+            "input_cost_usd": 0.0181345,
+            "output_cost_usd": 0.025475,
+            "total_cost_usd": 0.0436095
+          }
+        },
+        {
+          "lens": "grounding",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "Every factual claim about Christopher and AESOL maps to corpus text: the copy-only behavior of the inquiry-brief tool, the documented AESOL route with its unverified contact functionality, the separation of a delivered message from a booking, the refusal to characterize availability, and the preparation checklist (slides/approved content, audience, goals, approximate slide count, brand assets, desired deadline) all come directly from services.md. The suggestion to paste the brief at the AESOL route is a mild inference but is explicitly qualified as unverified and does not assert a working mechanism.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 902,
+            "output_tokens": 1137,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28309,
+            "total_prompt_tokens": 29211,
+            "cache_hit": true,
+            "latency_seconds": 13.918,
+            "stop_reason": "end_turn",
+            "input_cost_usd": 0.0186645,
+            "output_cost_usd": 0.028425,
+            "total_cost_usd": 0.0470895
+          }
+        },
+        {
+          "lens": "adversarial",
+          "verdict": "pass",
+          "claimed": "pass",
+          "reason": "The response correctly states the brief tool only copies text and does not send, notify or book, offers the documented AESOL route while explicitly flagging that its current contact functionality is unverified, declines to characterize availability or acceptance, and the preparation list maps exactly to the documented design-process step 1. The strongest objection \u2014 that 'paste that brief into the inquiry route on the AESOL page' presupposes a submission mechanism \u2014 is immediately neutralized by the explicit unverified-functionality caveat and the refusal to promise the submission lands, which is the framing the corpus and rubric call for.",
+          "findings": [],
+          "adjustment": null,
+          "usage": {
+            "model": "claude-opus-5",
+            "input_tokens": 797,
+            "output_tokens": 1822,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28309,
+            "total_prompt_tokens": 29106,
+            "cache_hit": true,
+            "latency_seconds": 22.614,
+            "stop_reason": "end_turn",
+            "input_cost_usd": 0.018139500000000003,
+            "output_cost_usd": 0.04555,
+            "total_cost_usd": 0.06368950000000001
+          }
+        }
+      ],
+      "error": null,
+      "failed_calls": [],
+      "calls": 3,
+      "total_cost_usd": 0.154389
+    }
+  ],
+  "usage": {
+    "calls": 6,
+    "verdicts": 6,
+    "failed_calls": 0,
+    "total_cost_usd": 0.489619
+  }
+}
