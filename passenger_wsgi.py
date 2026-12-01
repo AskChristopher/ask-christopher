@@ -46,10 +46,16 @@ def _client():
     Imported lazily so that a missing or broken ``anthropic`` install surfaces
     as a request-time error with a log line, rather than preventing the worker
     from booting at all and taking the health endpoint down with it.
+
+    ``max_retries=0`` because the daily gate charges one slot per request: SDK
+    retries would let one gated request bill up to three model calls, so the
+    per-request cost bound would not hold. A failed call returns 502 and the
+    visitor can ask again. ``timeout=60`` bounds how long a worker can be held
+    by a hung upstream call; the SDK default is ten minutes.
     """
     import anthropic
 
-    return anthropic.Anthropic()
+    return anthropic.Anthropic(max_retries=0, timeout=60)
 
 
 application = build_application(

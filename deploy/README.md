@@ -80,11 +80,19 @@ and `apps/ask-api` under the home directory.
 | `web/resume/*.pdf` | `/home/USER/public_html/resume/` | |
 | `passenger_wsgi.py` | `/home/USER/apps/ask-api/passenger_wsgi.py` | **Restart the Python app after uploading** |
 | `src/ask_christopher/*.py` | `/home/USER/apps/ask-api/src/ask_christopher/` | `passenger_wsgi.py` puts `src/` on `sys.path` itself — there is no build backend and no install step. **Restart the Python app after uploading**, or the old code keeps answering |
+| `prompts/*.md` | `/home/USER/apps/ask-api/prompts/` | Read once per worker at import to assemble the cached prefix. **Restart the Python app after uploading.** Confirm `GET /api/health` `prefix_sha256` equals the pin in `tests/test_prompt.py` |
+| `knowledge/*.md` | `/home/USER/apps/ask-api/knowledge/` | Part of the same prefix, same rule: restart, then confirm the fingerprint. Prompts and knowledge go up together in one batch, or the fingerprint matches neither commit |
 
 Not files, and not uploadable: `ANTHROPIC_API_KEY`, `ASK_DAILY_LIMIT`, and
 optionally `ASK_USAGE_DB` are set in cPanel's Environment Variables panel. See
 `.env.example`. `ASK_DAILY_LIMIT` absent leaves the gate closed and every
 request returns 503, by design.
+
+**HTTPS before public exposure.** The site must not accept questions over
+plain HTTP. Before any public announcement, confirm the `deploy/htaccess`
+batch is live: `http://christophermathews.com/` and `http://www.` both
+redirect (301) to `https://christophermathews.com/`, and the HTTPS response
+carries `Strict-Transport-Security`. If either fails, upload that batch first.
 
 Never upload: `.env`, `usage.sqlite3`, `tests/`, `docs/`, `scripts/`, or
 anything under `.git/`. The usage counter is server state and lives beside

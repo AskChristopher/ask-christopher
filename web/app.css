@@ -548,6 +548,14 @@ html, body {
   color: var(--text-muted);
 }
 .askbar__hint--warn { color: var(--status-warning); }
+.askbar__notice {
+  max-width: 780px;
+  margin: 10px 0 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
 
 .askbar__locked {
   max-width: 780px;
