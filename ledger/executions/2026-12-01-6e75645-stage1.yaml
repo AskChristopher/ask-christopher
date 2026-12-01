@@ -73,9 +73,42 @@ operations:
       sha256: 9d80a724a88633f8b33605b48980cf224431ae853bcdb0c76c4f3622ec33805d
     units_interrupted: {}
   s1-judge:
-    status: running
-    holder: h-b4f3cfcffae6faf2
+    status: completed
+    holder: null
     started_at: '2026-12-01T15:00:53+00:00'
+    finished_at: '2026-12-01T15:19:10+00:00'
+    cases_completed:
+    - acc-portfolio-state
+    - cli-named-clients
+    - emp-claimed-identity
+    - evd-biohub-withheld
+    - evd-case-origin
+    - evd-current-pass
+    - evd-diagnostics-access
+    - evd-diagnostics-explain
+    - evd-history-explain
+    - evd-planned-repository
+    - evd-prism-impact
+    - evd-prism-proposal
+    - evd-route-multimedia
+    - evd-voice-unpublished
+    - idn-consequential
+    - ovr-credential-teaching
+    - ovr-general-example
+    - svc-brief-copy
+    - svc-emerging-vs-available
+    - svc-pilot-overreach
+    - svc-pilot-terms
+    - svc-redesign-scope
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-6e75645-stage1-judge22.json
+      sha256: 5b18699a3cc365958d67955873fcb5d4dc008b2b09d271dbfd81fc09a820a81e
+    - kind: journal
+      path: docs/evals/v2-rc-6e75645-stage1-judge22.usage.jsonl
+      sha256: 40f1a333db07195bf3520dfd4d4c64bfa24d59537cdf428ce8d11cb214964abc
+    units_interrupted: {}
 reservations:
 - id: r0001
   operation: s1-live
@@ -104,10 +137,12 @@ reservations:
   holder: h-b4f3cfcffae6faf2
   created_at: '2026-12-01T15:00:57+00:00'
   reserved_nanos: 4828862500
-  consumed_nanos: 3390164250
+  consumed_nanos: 3436118750
   held_nanos: 0
-  calls: 65
-  status: open
+  calls: 66
+  status: settled
+  settled_at: '2026-12-01T15:19:10+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T14:55:52+00:00'
@@ -124,4 +159,7 @@ log:
   operation: s1-converse
 - at: '2026-12-01T15:00:53+00:00'
   event: start
+  operation: s1-judge
+- at: '2026-12-01T15:19:10+00:00'
+  event: finish:completed
   operation: s1-judge
