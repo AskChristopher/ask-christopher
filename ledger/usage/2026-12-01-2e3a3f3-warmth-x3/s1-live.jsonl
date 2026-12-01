@@ -1,0 +1,1 @@
+{"at":"2026-12-01T03:22:39+00:00","cache_creation_input_tokens":40388,"cache_read_input_tokens":0,"estimated_cost_nanos":259475000,"input_tokens":35,"operation":"s1-live","outcome":"ok","output_tokens":275,"reservation":"r0001","seq":1,"stop_reason":"end_turn","unit":"vce-warmth","worst_case_nanos":878975000}
