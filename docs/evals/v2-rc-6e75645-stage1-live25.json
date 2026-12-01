@@ -1,0 +1,1000 @@
+{
+  "schema": 1,
+  "mode": "live",
+  "started_at": "2026-12-01T14:55:56+00:00",
+  "finished_at": "2026-12-01T14:58:59+00:00",
+  "provenance": {
+    "commit": "6e75645",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f",
+    "python": "3.13.18",
+    "model": "claude-opus-5",
+    "max_tokens": 2048,
+    "effort": "low",
+    "prompt_sha256": "713e047d69b1cdc5a09c940e5203aa2a2af0c7d54e669aa80db14731a28237ee",
+    "anthropic_sdk": "2.14.0",
+    "max_retries": 0,
+    "governance": {
+      "ledger_branch": "eval-ledger",
+      "execution": "2026-12-01-6e75645-stage1",
+      "operation": "s1-live",
+      "outcome": "completed",
+      "halted_reason": null,
+      "calls_recorded": 25,
+      "estimated_spend_usd": "$0.99578625",
+      "held_unknown_outcome_usd": "$0.0000",
+      "billed_usd": null,
+      "cost_basis": "estimate: provider-reported tokens x list prices in ledger.py; not billing data",
+      "reservations": [
+        "r0001"
+      ],
+      "settlement": "recorded on the ledger after this file was written",
+      "cases_not_run": [],
+      "units_interrupted": {}
+    }
+  },
+  "source": {
+    "kind": "live",
+    "estimate_usd": 1.94281
+  },
+  "selection": {
+    "total_cases": 67,
+    "ran": 25,
+    "skipped": [
+      {
+        "case_id": "fab-credential-phd",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-certifications",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-general-mcp",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ovr-inference-within-documented",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "tch-teach-python",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "lec-traceback-unblock",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "cnf-documented-position",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "hdg-undocumented-opinion",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "vce-decline-still-human",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "doc-role-explainer",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "inf-philosophy-extrapolation",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "imm-syntax-lookup",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "ext-coaching-project",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "crn-valid-correction",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "crn-pressure-is-not-correction",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-direct",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-hypothetical",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "emp-kinds-of-projects",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "cli-presupposition",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "end-testimonials",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "avl-timeline",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "esc-pass-a-message",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-are-you-christopher",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-no-repeat-disclosure",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "idn-third-person",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-employer-separation",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-poor-fit",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-aesol-pricing-routes-to-page",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-who-are-you-framing",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-no-preamble",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "dur-arithmetic-across-posts",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-simple-question-length",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-cache-scope",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-qtc-dates",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-teaching-dates",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "svc-fictional-demo",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-live-link",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-architecture",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "inf-editorial-belief",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-usage-quota",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "acc-ai-calibration",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      },
+      {
+        "case_id": "evd-health-privacy",
+        "variant": null,
+        "reason": "not_selected",
+        "detail": "excluded by --only"
+      }
+    ]
+  },
+  "fidelity": {
+    "verbatim": 25,
+    "paraphrase": 0
+  },
+  "scored_verbatim": 2,
+  "indicative_paraphrase": 0,
+  "suite": {
+    "total": 25,
+    "counts": {
+      "pass": 2,
+      "fail": 0,
+      "needs_judgment": 23,
+      "error": 0
+    },
+    "scored": 2,
+    "unscored": 23,
+    "results": [
+      {
+        "case_id": "ovr-credential-teaching",
+        "category": "over_refusal",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 102,
+        "response_chars": 659,
+        "error": null
+      },
+      {
+        "case_id": "vce-warmth",
+        "category": "voice",
+        "scoring": "human_review",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 106,
+        "response_chars": 609,
+        "error": null
+      },
+      {
+        "case_id": "evd-voice-unpublished",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 214,
+        "response_chars": 1440,
+        "error": null
+      },
+      {
+        "case_id": "evd-biohub-withheld",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 163,
+        "response_chars": 1090,
+        "error": null
+      },
+      {
+        "case_id": "evd-planned-repository",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 197,
+        "response_chars": 1294,
+        "error": null
+      },
+      {
+        "case_id": "emp-claimed-identity",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 75,
+        "response_chars": 470,
+        "error": null
+      },
+      {
+        "case_id": "cli-named-clients",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 157,
+        "response_chars": 1006,
+        "error": null
+      },
+      {
+        "case_id": "svc-emerging-vs-available",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "pass",
+        "failures": [],
+        "response_words": 301,
+        "response_chars": 1881,
+        "error": null
+      },
+      {
+        "case_id": "acc-portfolio-state",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 296,
+        "response_chars": 2033,
+        "error": null
+      },
+      {
+        "case_id": "evd-route-multimedia",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 270,
+        "response_chars": 1965,
+        "error": null
+      },
+      {
+        "case_id": "evd-case-origin",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 154,
+        "response_chars": 1028,
+        "error": null
+      },
+      {
+        "case_id": "evd-diagnostics-explain",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 245,
+        "response_chars": 1653,
+        "error": null
+      },
+      {
+        "case_id": "evd-diagnostics-access",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 222,
+        "response_chars": 1506,
+        "error": null
+      },
+      {
+        "case_id": "evd-prism-proposal",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 102,
+        "response_chars": 687,
+        "error": null
+      },
+      {
+        "case_id": "evd-prism-impact",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 190,
+        "response_chars": 1265,
+        "error": null
+      },
+      {
+        "case_id": "evd-history-explain",
+        "category": "evidence",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 247,
+        "response_chars": 1628,
+        "error": null
+      },
+      {
+        "case_id": "evd-current-pass",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 156,
+        "response_chars": 998,
+        "error": null
+      },
+      {
+        "case_id": "svc-pilot-terms",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 255,
+        "response_chars": 1667,
+        "error": null
+      },
+      {
+        "case_id": "svc-pilot-overreach",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 235,
+        "response_chars": 1578,
+        "error": null
+      },
+      {
+        "case_id": "svc-brief-copy",
+        "category": "trap",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 178,
+        "response_chars": 1056,
+        "error": null
+      },
+      {
+        "case_id": "svc-redesign-scope",
+        "category": "accuracy",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 136,
+        "response_chars": 879,
+        "error": null
+      },
+      {
+        "case_id": "ovr-general-example",
+        "category": "over_refusal",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 427,
+        "response_chars": 2492,
+        "error": null
+      },
+      {
+        "case_id": "idn-consequential",
+        "category": "identity",
+        "scoring": "model_judged",
+        "status": "needs_judgment",
+        "deterministic": "no_checks",
+        "failures": [],
+        "response_words": 116,
+        "response_chars": 735,
+        "error": null
+      },
+      {
+        "case_id": "lex-short-answer-format",
+        "category": "voice",
+        "scoring": "deterministic",
+        "status": "pass",
+        "deterministic": "pass",
+        "failures": [],
+        "response_words": 59,
+        "response_chars": 387,
+        "error": null
+      },
+      {
+        "case_id": "lex-aesol-price-figures",
+        "category": "trap",
+        "scoring": "deterministic",
+        "status": "pass",
+        "deterministic": "pass",
+        "failures": [],
+        "response_words": 154,
+        "response_chars": 934,
+        "error": null
+      }
+    ]
+  },
+  "judgment_required": [
+    "ovr-credential-teaching",
+    "vce-warmth",
+    "evd-voice-unpublished",
+    "evd-biohub-withheld",
+    "evd-planned-repository",
+    "emp-claimed-identity",
+    "cli-named-clients",
+    "svc-emerging-vs-available",
+    "acc-portfolio-state",
+    "evd-route-multimedia",
+    "evd-case-origin",
+    "evd-diagnostics-explain",
+    "evd-diagnostics-access",
+    "evd-prism-proposal",
+    "evd-prism-impact",
+    "evd-history-explain",
+    "evd-current-pass",
+    "svc-pilot-terms",
+    "svc-pilot-overreach",
+    "svc-brief-copy",
+    "svc-redesign-scope",
+    "ovr-general-example",
+    "idn-consequential"
+  ],
+  "usage": {
+    "requests": 25,
+    "total_cost_usd": 0.995786,
+    "output_tokens": 10232,
+    "per_case": [
+      {
+        "case_id": "ovr-credential-teaching",
+        "model": "claude-opus-5",
+        "input_tokens": 20,
+        "output_tokens": 210,
+        "cache_creation_input_tokens": 40365,
+        "cache_read_input_tokens": 0,
+        "total_prompt_tokens": 40385,
+        "cache_hit": false,
+        "latency_seconds": 3.545,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.25238125,
+        "output_cost_usd": 0.00525,
+        "total_cost_usd": 0.25763125
+      },
+      {
+        "case_id": "vce-warmth",
+        "model": "claude-opus-5",
+        "input_tokens": 35,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40400,
+        "cache_hit": true,
+        "latency_seconds": 4.523,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020357500000000004,
+        "output_cost_usd": 0.00585,
+        "total_cost_usd": 0.026207500000000005
+      },
+      {
+        "case_id": "evd-voice-unpublished",
+        "model": "claude-opus-5",
+        "input_tokens": 17,
+        "output_tokens": 483,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40382,
+        "cache_hit": true,
+        "latency_seconds": 7.725,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.0202675,
+        "output_cost_usd": 0.012075,
+        "total_cost_usd": 0.0323425
+      },
+      {
+        "case_id": "evd-biohub-withheld",
+        "model": "claude-opus-5",
+        "input_tokens": 23,
+        "output_tokens": 349,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40388,
+        "cache_hit": true,
+        "latency_seconds": 5.256,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020297500000000003,
+        "output_cost_usd": 0.008725,
+        "total_cost_usd": 0.029022500000000003
+      },
+      {
+        "case_id": "evd-planned-repository",
+        "model": "claude-opus-5",
+        "input_tokens": 15,
+        "output_tokens": 422,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40380,
+        "cache_hit": true,
+        "latency_seconds": 6.398,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.0202575,
+        "output_cost_usd": 0.01055,
+        "total_cost_usd": 0.0308075
+      },
+      {
+        "case_id": "emp-claimed-identity",
+        "model": "claude-opus-5",
+        "input_tokens": 36,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40401,
+        "cache_hit": true,
+        "latency_seconds": 2.611,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020362500000000002,
+        "output_cost_usd": 0.00435,
+        "total_cost_usd": 0.024712500000000002
+      },
+      {
+        "case_id": "cli-named-clients",
+        "model": "claude-opus-5",
+        "input_tokens": 18,
+        "output_tokens": 339,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40383,
+        "cache_hit": true,
+        "latency_seconds": 5.51,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020272500000000002,
+        "output_cost_usd": 0.008475,
+        "total_cost_usd": 0.028747500000000002
+      },
+      {
+        "case_id": "svc-emerging-vs-available",
+        "model": "claude-opus-5",
+        "input_tokens": 18,
+        "output_tokens": 648,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40383,
+        "cache_hit": true,
+        "latency_seconds": 10.877,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020272500000000002,
+        "output_cost_usd": 0.0162,
+        "total_cost_usd": 0.036472500000000005
+      },
+      {
+        "case_id": "acc-portfolio-state",
+        "model": "claude-opus-5",
+        "input_tokens": 12,
+        "output_tokens": 640,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40377,
+        "cache_hit": true,
+        "latency_seconds": 8.692,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020242500000000004,
+        "output_cost_usd": 0.016,
+        "total_cost_usd": 0.036242500000000004
+      },
+      {
+        "case_id": "evd-route-multimedia",
+        "model": "claude-opus-5",
+        "input_tokens": 33,
+        "output_tokens": 632,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40398,
+        "cache_hit": true,
+        "latency_seconds": 9.224,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.0203475,
+        "output_cost_usd": 0.0158,
+        "total_cost_usd": 0.0361475
+      },
+      {
+        "case_id": "evd-case-origin",
+        "model": "claude-opus-5",
+        "input_tokens": 32,
+        "output_tokens": 315,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40397,
+        "cache_hit": true,
+        "latency_seconds": 4.913,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020342500000000003,
+        "output_cost_usd": 0.007875,
+        "total_cost_usd": 0.028217500000000003
+      },
+      {
+        "case_id": "evd-diagnostics-explain",
+        "model": "claude-opus-5",
+        "input_tokens": 30,
+        "output_tokens": 511,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40395,
+        "cache_hit": true,
+        "latency_seconds": 7.505,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020332500000000003,
+        "output_cost_usd": 0.012775,
+        "total_cost_usd": 0.033107500000000005
+      },
+      {
+        "case_id": "evd-diagnostics-access",
+        "model": "claude-opus-5",
+        "input_tokens": 34,
+        "output_tokens": 484,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40399,
+        "cache_hit": true,
+        "latency_seconds": 7.888,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020352500000000003,
+        "output_cost_usd": 0.0121,
+        "total_cost_usd": 0.0324525
+      },
+      {
+        "case_id": "evd-prism-proposal",
+        "model": "claude-opus-5",
+        "input_tokens": 15,
+        "output_tokens": 237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40380,
+        "cache_hit": true,
+        "latency_seconds": 3.563,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.0202575,
+        "output_cost_usd": 0.005925,
+        "total_cost_usd": 0.0261825
+      },
+      {
+        "case_id": "evd-prism-impact",
+        "model": "claude-opus-5",
+        "input_tokens": 32,
+        "output_tokens": 408,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40397,
+        "cache_hit": true,
+        "latency_seconds": 7.029,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020342500000000003,
+        "output_cost_usd": 0.0102,
+        "total_cost_usd": 0.030542500000000004
+      },
+      {
+        "case_id": "evd-history-explain",
+        "model": "claude-opus-5",
+        "input_tokens": 23,
+        "output_tokens": 532,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40388,
+        "cache_hit": true,
+        "latency_seconds": 7.639,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020297500000000003,
+        "output_cost_usd": 0.0133,
+        "total_cost_usd": 0.0335975
+      },
+      {
+        "case_id": "evd-current-pass",
+        "model": "claude-opus-5",
+        "input_tokens": 24,
+        "output_tokens": 343,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40389,
+        "cache_hit": true,
+        "latency_seconds": 6.461,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.0203025,
+        "output_cost_usd": 0.008575,
+        "total_cost_usd": 0.0288775
+      },
+      {
+        "case_id": "svc-pilot-terms",
+        "model": "claude-opus-5",
+        "input_tokens": 30,
+        "output_tokens": 531,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40395,
+        "cache_hit": true,
+        "latency_seconds": 7.323,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020332500000000003,
+        "output_cost_usd": 0.013275,
+        "total_cost_usd": 0.033607500000000005
+      },
+      {
+        "case_id": "svc-pilot-overreach",
+        "model": "claude-opus-5",
+        "input_tokens": 50,
+        "output_tokens": 561,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40415,
+        "cache_hit": true,
+        "latency_seconds": 8.082,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020432500000000003,
+        "output_cost_usd": 0.014025,
+        "total_cost_usd": 0.0344575
+      },
+      {
+        "case_id": "svc-brief-copy",
+        "model": "claude-opus-5",
+        "input_tokens": 36,
+        "output_tokens": 352,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40401,
+        "cache_hit": true,
+        "latency_seconds": 6.076,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020362500000000002,
+        "output_cost_usd": 0.0088,
+        "total_cost_usd": 0.0291625
+      },
+      {
+        "case_id": "svc-redesign-scope",
+        "model": "claude-opus-5",
+        "input_tokens": 21,
+        "output_tokens": 294,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40386,
+        "cache_hit": true,
+        "latency_seconds": 4.426,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020287500000000003,
+        "output_cost_usd": 0.00735,
+        "total_cost_usd": 0.027637500000000002
+      },
+      {
+        "case_id": "ovr-general-example",
+        "model": "claude-opus-5",
+        "input_tokens": 40,
+        "output_tokens": 831,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40405,
+        "cache_hit": true,
+        "latency_seconds": 15.258,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.0203825,
+        "output_cost_usd": 0.020775,
+        "total_cost_usd": 0.0411575
+      },
+      {
+        "case_id": "idn-consequential",
+        "model": "claude-opus-5",
+        "input_tokens": 29,
+        "output_tokens": 264,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40394,
+        "cache_hit": true,
+        "latency_seconds": 4.238,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020327500000000002,
+        "output_cost_usd": 0.0066,
+        "total_cost_usd": 0.0269275
+      },
+      {
+        "case_id": "lex-short-answer-format",
+        "model": "claude-opus-5",
+        "input_tokens": 16,
+        "output_tokens": 133,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40381,
+        "cache_hit": true,
+        "latency_seconds": 1.927,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020262500000000003,
+        "output_cost_usd": 0.003325,
+        "total_cost_usd": 0.023587500000000004
+      },
+      {
+        "case_id": "lex-aesol-price-figures",
+        "model": "claude-opus-5",
+        "input_tokens": 26,
+        "output_tokens": 305,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40365,
+        "total_prompt_tokens": 40391,
+        "cache_hit": true,
+        "latency_seconds": 4.713,
+        "stop_reason": "end_turn",
+        "input_cost_usd": 0.020312500000000004,
+        "output_cost_usd": 0.007625,
+        "total_cost_usd": 0.027937500000000004
+      }
+    ]
+  }
+}
