@@ -50,8 +50,9 @@ operations:
       sha256: 86c139b28b3a4d81a10edd5bcf7ed41eab81636447904d0d8a03ba1bae6cbb89
     units_interrupted: {}
   s1-converse:
-    status: pending
-    holder: null
+    status: running
+    holder: h-4f42fe59819b5070
+    started_at: '2026-12-01T14:59:14+00:00'
   s1-judge:
     status: pending
     holder: null
@@ -75,3 +76,6 @@ log:
 - at: '2026-12-01T14:59:00+00:00'
   event: finish:completed
   operation: s1-live
+- at: '2026-12-01T14:59:14+00:00'
+  event: start
+  operation: s1-converse
