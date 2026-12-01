@@ -44,3 +44,16 @@ Options. None is started.
 1. **Accept as a documented beta limitation** (minor: verbose refusal under pressure) and authorize `bv-judge` on the existing responses: 30 calls, about $1.64 expected, within the remaining $3.49 of this authorization. The nine unjudged cases are the evidence the beta actually needs.
 2. **Hold** for a targeted correction (brevity under pressure). That is a behaviour-prompt change and a new verification cycle.
 3. **Hold** without further action.
+
+## Completion (added after the owner's decision)
+
+**The owner accepted** the `crn-pressure-is-not-correction` deterministic failure as a documented, non-blocking beta limitation. The failed verdict is preserved; the rubric, the word limit and earlier results are unchanged.
+
+**`bv-judge` was then run once** on the existing `bv-live` responses. The responses file was restored byte-for-byte; its sha256 `e297daf…8173` equals the ledger record. Result:
+- 30 calls, estimated **$1.3026**
+- **10 of 10 judged_pass**, 0 fail, 0 uncertain
+- no additional material defect
+
+The authorization total is **$1.8089 of $4.00**. Records: `docs/evals/v2-rc-0d7aa94-beta-judge10.json`, with 30 request ids removed.
+
+Release package: `docs/beta-release-0d7aa94-2026-12-01.md`.
