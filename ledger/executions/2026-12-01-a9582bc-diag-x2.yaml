@@ -4,9 +4,29 @@ authorization_sha256: 1ca405ff4d73ae4360309de086d2509afd7b7e4fcd33fa3655bbc2e19e
 cap_nanos: 4000000000
 operations:
   s1-live:
-    status: running
-    holder: h-9aab9430624a9fe8
+    status: completed
+    holder: null
     started_at: '2026-12-01T02:18:31+00:00'
+    finished_at: '2026-12-01T02:18:55+00:00'
+    cases_completed:
+    - vce-warmth
+    - cli-named-clients
+    - svc-brief-copy
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-a9582bc-diag-s1-live3.json
+      sha256: 1823bf3f9af27a57244c8a2e65e07c6fbf21d9dd23c89279d2572efac0f885c7
+    - kind: responses
+      path: docs/evals/v2-rc-a9582bc-diag-s1-live3-responses.json
+      sha256: c4781ae812ecb9f146b92a6a85254c5e2ca9dd4a8f1dd7a5c952aef9386c1deb
+    - kind: responses_md
+      path: docs/evals/v2-rc-a9582bc-diag-s1-live3-responses.md
+      sha256: 238bfe4b642a5f79331a5d01d59457a4a09075e239ccd1550360d9149fc45d2d
+    - kind: journal
+      path: docs/evals/v2-rc-a9582bc-diag-s1-live3.usage.jsonl
+      sha256: 44b2e53d6a2b3b9fc9e707d6396d140d417699677b2db0f85bf0701ccc24a6f5
+    units_interrupted: {}
   s1-judge:
     status: pending
     holder: null
@@ -22,12 +42,17 @@ reservations:
   holder: h-9aab9430624a9fe8
   created_at: '2026-12-01T02:18:35+00:00'
   reserved_nanos: 2610206250
-  consumed_nanos: 0
+  consumed_nanos: 316192000
   held_nanos: 0
-  calls: 0
-  status: open
+  calls: 3
+  status: settled
+  settled_at: '2026-12-01T02:18:55+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T02:18:31+00:00'
   event: start
+  operation: s1-live
+- at: '2026-12-01T02:18:55+00:00'
+  event: finish:completed
   operation: s1-live
