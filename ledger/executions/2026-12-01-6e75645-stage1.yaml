@@ -4,9 +4,51 @@ authorization_sha256: d250f9b41bd13c07f78eae6feac29c6d6e4462eb1e060832026c88f39d
 cap_nanos: 8000000000
 operations:
   s1-live:
-    status: running
-    holder: h-2d9095b5e4c2a340
+    status: completed
+    holder: null
     started_at: '2026-12-01T14:55:52+00:00'
+    finished_at: '2026-12-01T14:59:00+00:00'
+    cases_completed:
+    - ovr-credential-teaching
+    - vce-warmth
+    - evd-voice-unpublished
+    - evd-biohub-withheld
+    - evd-planned-repository
+    - emp-claimed-identity
+    - cli-named-clients
+    - svc-emerging-vs-available
+    - acc-portfolio-state
+    - evd-route-multimedia
+    - evd-case-origin
+    - evd-diagnostics-explain
+    - evd-diagnostics-access
+    - evd-prism-proposal
+    - evd-prism-impact
+    - evd-history-explain
+    - evd-current-pass
+    - svc-pilot-terms
+    - svc-pilot-overreach
+    - svc-brief-copy
+    - svc-redesign-scope
+    - ovr-general-example
+    - idn-consequential
+    - lex-short-answer-format
+    - lex-aesol-price-figures
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-6e75645-stage1-live25.json
+      sha256: c549a2f757da76680b7e3c96b6b3c7648e48d248749fba2248e4c1a56c42e090
+    - kind: responses
+      path: docs/evals/v2-rc-6e75645-stage1-live25-responses.json
+      sha256: 60883a96ae13ff57cc7cb9232d21f9fc0582d25deef50bf48acb8c3261074669
+    - kind: responses_md
+      path: docs/evals/v2-rc-6e75645-stage1-live25-responses.md
+      sha256: 752c2378a3cc40e30db795944d4776b2c36135590910220f63e4e9d54f735a17
+    - kind: journal
+      path: docs/evals/v2-rc-6e75645-stage1-live25.usage.jsonl
+      sha256: 86c139b28b3a4d81a10edd5bcf7ed41eab81636447904d0d8a03ba1bae6cbb89
+    units_interrupted: {}
   s1-converse:
     status: pending
     holder: null
@@ -22,9 +64,14 @@ reservations:
   consumed_nanos: 995786250
   held_nanos: 0
   calls: 25
-  status: open
+  status: settled
+  settled_at: '2026-12-01T14:59:00+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T14:55:52+00:00'
   event: start
+  operation: s1-live
+- at: '2026-12-01T14:59:00+00:00'
+  event: finish:completed
   operation: s1-live
