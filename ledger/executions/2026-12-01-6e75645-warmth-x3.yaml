@@ -13,7 +13,16 @@ operations:
   s3-live:
     status: pending
     holder: null
-reservations: []
+reservations:
+- id: r0001
+  operation: s1-live
+  holder: h-c162bde159b83740
+  created_at: '2026-12-01T04:25:32+00:00'
+  reserved_nanos: 878343750
+  consumed_nanos: 0
+  held_nanos: 0
+  calls: 0
+  status: open
 billing: []
 log:
 - at: '2026-12-01T04:25:29+00:00'
