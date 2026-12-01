@@ -73,8 +73,9 @@ operations:
       sha256: 9d80a724a88633f8b33605b48980cf224431ae853bcdb0c76c4f3622ec33805d
     units_interrupted: {}
   s1-judge:
-    status: pending
-    holder: null
+    status: running
+    holder: h-b4f3cfcffae6faf2
+    started_at: '2026-12-01T15:00:53+00:00'
 reservations:
 - id: r0001
   operation: s1-live
@@ -112,3 +113,6 @@ log:
 - at: '2026-12-01T15:00:38+00:00'
   event: finish:completed
   operation: s1-converse
+- at: '2026-12-01T15:00:53+00:00'
+  event: start
+  operation: s1-judge
