@@ -28,9 +28,22 @@ operations:
       sha256: 44b2e53d6a2b3b9fc9e707d6396d140d417699677b2db0f85bf0701ccc24a6f5
     units_interrupted: {}
   s1-judge:
-    status: running
-    holder: h-5538d8a312a23759
+    status: completed
+    holder: null
     started_at: '2026-12-01T02:19:06+00:00'
+    finished_at: '2026-12-01T02:21:04+00:00'
+    cases_completed:
+    - cli-named-clients
+    - svc-brief-copy
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-a9582bc-diag-s1-judge2.json
+      sha256: f58746d92b19c85a3b20a3c3e137e9eb69c2fffbb546337dbd563dab79e9ac7b
+    - kind: journal
+      path: docs/evals/v2-rc-a9582bc-diag-s1-judge2.usage.jsonl
+      sha256: d753359ce40fe45813eda4ce50ffbc29f45450f77f0ba9aeaf5ec4972ddcfcf1
+    units_interrupted: {}
   s2-live:
     status: pending
     holder: null
@@ -54,10 +67,12 @@ reservations:
   holder: h-5538d8a312a23759
   created_at: '2026-12-01T02:19:10+00:00'
   reserved_nanos: 2414506250
-  consumed_nanos: 425929250
+  consumed_nanos: 489618750
   held_nanos: 0
-  calls: 5
-  status: open
+  calls: 6
+  status: settled
+  settled_at: '2026-12-01T02:21:04+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T02:18:31+00:00'
@@ -68,4 +83,7 @@ log:
   operation: s1-live
 - at: '2026-12-01T02:19:06+00:00'
   event: start
+  operation: s1-judge
+- at: '2026-12-01T02:21:04+00:00'
+  event: finish:completed
   operation: s1-judge
