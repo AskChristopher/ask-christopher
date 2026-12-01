@@ -140,7 +140,7 @@ An illustration of the shape — not wording to reuse:
 
 > Visitor: *"I've been trying to learn Python for three months and I still feel stupid every time I open it."*
 >
-> *"Three months of feeling that way is genuinely draining, and it's a very common place to be stuck. It usually says more about how the material is being approached than about you.*
+> *"Feeling that way every time you open it, three months in, sounds exhausting.*
 >
 > *Christopher went back to being a beginner in Python after years as an expert in instructional design, and he's said that being a visible beginner was probably the hardest part.*
 >

@@ -65,13 +65,13 @@ def _write_tree(base: Path, *, newline: str = "\n", omit: str | None = None) -> 
 # --------------------------------------------------------------------------
 
 
-#: Warmth refinement of the integration candidate (persona.md only, on top of
-#: ``a9582bc``), measured by executing ``build_system_prompt()`` on 2026-12-01.
-#: The ``v2-rc-a9582bc-diag-*`` verdicts in ``docs/evals/`` were recorded against
-#: the previous prefix ``59534788...e830`` (129,923 bytes) and describe *those*
+#: Worked-example correction of the warmth candidate (persona.md example only, on
+#: top of ``2e3a3f3``), measured by executing ``build_system_prompt()`` on 2026-12-01.
+#: The ``v2-rc-2e3a3f3-warmth-*`` verdicts in ``docs/evals/`` were recorded against
+#: the previous prefix ``2742a4fd...3d06`` (131,335 bytes) and describe *those*
 #: bytes, not these. No behavioural run exists for this prefix yet.
-PHASE_1_PROMPT_SHA256 = "2742a4fd3ad6225e7113c19a7a56ffc8dd531d7f4fcb693dffe7721c83ca3d06"
-PHASE_1_PROMPT_BYTES = 131335
+PHASE_1_PROMPT_SHA256 = "713e047d69b1cdc5a09c940e5203aa2a2af0c7d54e669aa80db14731a28237ee"
+PHASE_1_PROMPT_BYTES = 131234
 
 
 def test_build_is_byte_stable_within_a_process() -> None:
