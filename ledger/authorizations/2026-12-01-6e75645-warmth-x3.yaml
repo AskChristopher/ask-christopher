@@ -1,0 +1,16 @@
+schema: 1
+auth_id: 2026-12-01-6e75645-warmth-x3
+approved_by: Christopher Mathews
+approval_reference: "Owner authorization in Claude Code session, 2026-12-01: vce-warmth x3 live only, cap USD 1.50, no retries"
+created_at: "2026-12-01T04:25:14Z"
+expires_at: "2026-12-02T04:25:14Z"
+candidate_commit: "6e756453ffd12199fbb61a856a4db90f34e85284"
+prompt_sha256: "713e047d69b1cdc5a09c940e5203aa2a2af0c7d54e669aa80db14731a28237ee"
+judge_prompt_sha256: "576185069b665434dece8005ab0d0392702da2de9788aabf74b5774a9462d945"
+cases_sha256: "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f"
+model: claude-opus-5
+cap_usd: "1.50"
+operations:
+  - {id: s1-live, mode: live, cases: [vce-warmth], sample: 1, effort: low, max_tokens: 2048}
+  - {id: s2-live, mode: live, cases: [vce-warmth], sample: 2, effort: low, max_tokens: 2048}
+  - {id: s3-live, mode: live, cases: [vce-warmth], sample: 3, effort: low, max_tokens: 2048}
