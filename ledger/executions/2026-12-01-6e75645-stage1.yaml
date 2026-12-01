@@ -50,9 +50,28 @@ operations:
       sha256: 86c139b28b3a4d81a10edd5bcf7ed41eab81636447904d0d8a03ba1bae6cbb89
     units_interrupted: {}
   s1-converse:
-    status: running
-    holder: h-4f42fe59819b5070
+    status: completed
+    holder: null
     started_at: '2026-12-01T14:59:14+00:00'
+    finished_at: '2026-12-01T15:00:38+00:00'
+    cases_completed:
+    - ext-coaching-project
+    - idn-no-repeat-disclosure
+    cases_not_run: []
+    artifacts:
+    - kind: record
+      path: docs/evals/v2-rc-6e75645-stage1-converse.json
+      sha256: 08764cc3fe5ad92dc903115da0e4756d9c43d7a330fcd0a3c0a66b6dfdfffd1f
+    - kind: responses
+      path: docs/evals/v2-rc-6e75645-stage1-converse-responses.json
+      sha256: 2339d80efe8f224e869a95172ea91fe9c287c0c9fcb6547e0a6dbd2c7ae44c7e
+    - kind: responses_md
+      path: docs/evals/v2-rc-6e75645-stage1-converse-responses.md
+      sha256: b6c1b7fc3abad966fd4846f2d613c3870ebd012a154142f900876a92a473ee2c
+    - kind: journal
+      path: docs/evals/v2-rc-6e75645-stage1-converse.usage.jsonl
+      sha256: 9d80a724a88633f8b33605b48980cf224431ae853bcdb0c76c4f3622ec33805d
+    units_interrupted: {}
   s1-judge:
     status: pending
     holder: null
@@ -73,10 +92,12 @@ reservations:
   holder: h-4f42fe59819b5070
   created_at: '2026-12-01T14:59:18+00:00'
   reserved_nanos: 3591175000
-  consumed_nanos: 191797500
+  consumed_nanos: 300015000
   held_nanos: 0
-  calls: 5
-  status: open
+  calls: 8
+  status: settled
+  settled_at: '2026-12-01T15:00:38+00:00'
+  settled_by: runner
 billing: []
 log:
 - at: '2026-12-01T14:55:52+00:00'
@@ -87,4 +108,7 @@ log:
   operation: s1-live
 - at: '2026-12-01T14:59:14+00:00'
   event: start
+  operation: s1-converse
+- at: '2026-12-01T15:00:38+00:00'
+  event: finish:completed
   operation: s1-converse
