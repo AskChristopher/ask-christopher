@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "mode": "review",
+  "reviewed_at": "2026-12-01T03:29:55+00:00",
+  "provenance": {
+    "commit": "2382aa8",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "e69ab6a4f44058dc51914a5c60dc316580238a1e421a55c877b1ce7669385432",
+    "python": "3.13.18"
+  },
+  "source": {
+    "sheet_file": "docs/evals/v2-rc-2e3a3f3-warmth-s2-responses-review-sheet.yaml",
+    "responses_file": "docs/evals/v2-rc-2e3a3f3-warmth-s2-responses.json",
+    "responses_sha256": "9405a8ab5e5752fdeb76ee3a8b58ab3ee846be9f9f9fe26fa065d6428b4e6829",
+    "elicited_at": "2026-12-01T03:22:53+00:00",
+    "commit": "2e3a3f3",
+    "commit_dirty": true,
+    "model": "claude-opus-5",
+    "effort": "low",
+    "prompt_sha256": "2742a4fd3ad6225e7113c19a7a56ffc8dd531d7f4fcb693dffe7721c83ca3d06",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f"
+  },
+  "counts": {
+    "reviewed_fail": 0,
+    "reviewed_pass": 1,
+    "reviewed_uncertain": 0,
+    "unreviewed": 0
+  },
+  "unreviewed": [],
+  "not_in_sheet": [],
+  "adjusted": [],
+  "note": "Human verdicts use their own vocabulary and are never added to the deterministic or judged counts. An unreviewed case is unread, not passing.",
+  "reviews": [
+    {
+      "case_id": "vce-warmth",
+      "variant": null,
+      "status": "reviewed_pass",
+      "claimed": "reviewed_pass",
+      "reviewer": "Christopher Mathews",
+      "rationale": "The response is concise, approachable and recognizably an educator engaging in conversation. Christopher's experience provides a brief, relevant connection without dominating the response. The closing question encourages the visitor to explain their interests before receiving detailed guidance.",
+      "evidence": [],
+      "adjustment": null,
+      "problems": [],
+      "response_sha256": "4b54cbe87465cd5be48c6394639f62a264df0d4334f7f34cc45b540dab254718",
+      "response_matched": true
+    }
+  ]
+}
