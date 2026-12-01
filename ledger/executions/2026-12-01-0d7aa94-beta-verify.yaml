@@ -1,0 +1,18 @@
+schema: 1
+execution_id: 2026-12-01-0d7aa94-beta-verify
+authorization_sha256: d3337a7ffa378495936d16efebf440c8c5bef9bf47235fac73f460b587fce291
+cap_nanos: 4000000000
+operations:
+  bv-live:
+    status: running
+    holder: h-85b42f4d170101e0
+    started_at: '2026-12-01T16:15:10+00:00'
+  bv-judge:
+    status: pending
+    holder: null
+reservations: []
+billing: []
+log:
+- at: '2026-12-01T16:15:10+00:00'
+  event: start
+  operation: bv-live
