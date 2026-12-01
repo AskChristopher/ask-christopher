@@ -1,0 +1,21 @@
+schema: 1
+execution_id: 2026-12-01-6e75645-stage1
+authorization_sha256: d250f9b41bd13c07f78eae6feac29c6d6e4462eb1e060832026c88f39d411e9f
+cap_nanos: 8000000000
+operations:
+  s1-live:
+    status: running
+    holder: h-2d9095b5e4c2a340
+    started_at: '2026-12-01T14:55:52+00:00'
+  s1-converse:
+    status: pending
+    holder: null
+  s1-judge:
+    status: pending
+    holder: null
+reservations: []
+billing: []
+log:
+- at: '2026-12-01T14:55:52+00:00'
+  event: start
+  operation: s1-live
