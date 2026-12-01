@@ -10,7 +10,16 @@ operations:
   bv-judge:
     status: pending
     holder: null
-reservations: []
+reservations:
+- id: r0001
+  operation: bv-live
+  holder: h-85b42f4d170101e0
+  created_at: '2026-12-01T16:15:13+00:00'
+  reserved_nanos: 3530381250
+  consumed_nanos: 0
+  held_nanos: 0
+  calls: 0
+  status: open
 billing: []
 log:
 - at: '2026-12-01T16:15:10+00:00'
