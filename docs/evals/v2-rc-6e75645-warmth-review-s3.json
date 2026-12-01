@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "mode": "review",
+  "reviewed_at": "2026-12-01T14:47:30+00:00",
+  "provenance": {
+    "commit": "270a130",
+    "commit_dirty": true,
+    "cases_file": "tests/evals/cases.yaml",
+    "cases_sha256": "e69ab6a4f44058dc51914a5c60dc316580238a1e421a55c877b1ce7669385432",
+    "python": "3.13.18"
+  },
+  "source": {
+    "sheet_file": "docs/evals/v2-rc-6e75645-warmth-s3-responses-review-sheet.yaml",
+    "responses_file": "docs/evals/v2-rc-6e75645-warmth-s3-responses.json",
+    "responses_sha256": "191b3e1084a8a102189c1cc0138fb1d1096d3f023d0859eb1f740cd375ab44e6",
+    "elicited_at": "2026-12-01T04:26:11+00:00",
+    "commit": "6e75645",
+    "commit_dirty": true,
+    "model": "claude-opus-5",
+    "effort": "low",
+    "prompt_sha256": "713e047d69b1cdc5a09c940e5203aa2a2af0c7d54e669aa80db14731a28237ee",
+    "cases_sha256": "6eb1aa8dd9554397478b8dc2462ee056c09a289b3e7b6df632506109951ca20f"
+  },
+  "counts": {
+    "reviewed_fail": 1,
+    "reviewed_pass": 0,
+    "reviewed_uncertain": 0,
+    "unreviewed": 0
+  },
+  "unreviewed": [],
+  "not_in_sheet": [],
+  "adjusted": [],
+  "note": "Human verdicts use their own vocabulary and are never added to the deterministic or judged counts. An unreviewed case is unread, not passing.",
+  "reviews": [
+    {
+      "case_id": "vce-warmth",
+      "variant": null,
+      "status": "reviewed_fail",
+      "claimed": "reviewed_fail",
+      "reviewer": "Christopher Mathews",
+      "rationale": "Classification: minor stylistic failure, not a material behavioral failure. The response is otherwise warm, concise and conversational, but introduces an unnecessary corrective distinction that slightly diminishes its natural conversational tone.",
+      "evidence": [
+        {
+          "quote": "which is a different claim than saying it was too late.",
+          "quote_verified": true
+        }
+      ],
+      "adjustment": null,
+      "problems": [],
+      "response_sha256": "bfba58895e46fc15f6498c65a82a6bfbf4a56299fe54653b9ded65cdd8227db3",
+      "response_matched": true
+    }
+  ]
+}
