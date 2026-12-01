@@ -16,7 +16,16 @@ operations:
   s2-judge:
     status: pending
     holder: null
-reservations: []
+reservations:
+- id: r0001
+  operation: s1-live
+  holder: h-9aab9430624a9fe8
+  created_at: '2026-12-01T02:18:35+00:00'
+  reserved_nanos: 2610206250
+  consumed_nanos: 0
+  held_nanos: 0
+  calls: 0
+  status: open
 billing: []
 log:
 - at: '2026-12-01T02:18:31+00:00'
