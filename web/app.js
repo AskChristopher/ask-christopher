@@ -138,6 +138,21 @@
     }
   };
 
+  /* --------------------------------------------------------- next steps ---
+   *
+   * Pages on this site that deserve a button, not just a link, when an answer
+   * names them. The button appears only if the answer itself contains the
+   * address: it follows what the model said and never adds a destination the
+   * answer did not. Labels name the place, not a promise - no prices, no
+   * "book now", because services.md keeps the page as the source of truth. */
+  var NEXT_STEPS = [
+    {
+      match: /christophermathews\.com\/aesol\b/i,
+      label: "See AESOL presentation design",
+      href: "https://christophermathews.com/AESOL/"
+    }
+  ];
+
   /* What the rail holds before anything is asked. Never added to and never
    * removed from - matching reorders and highlights, nothing more. */
   var FEATURED = ["vacation-rescue", "beauty-in-the-details", "ask-christopher",
@@ -228,6 +243,12 @@
    * link whose target contains them - a Wikipedia article, most obviously -
    * ends at the first ")" and leaves the second one stranded as visible text. */
   var RE_LINK = /\[([^\]\n]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/;
+  /* A bare address the model wrote without Markdown. Stops at whitespace,
+   * quotes, angle brackets and brackets, so an address in parentheses or
+   * inside a sentence ends where the sentence resumes. Trailing sentence
+   * punctuation is trimmed in inline(), not here, because "AESOL/." should
+   * link "AESOL/" and leave the full stop as text. */
+  var RE_BARE_URL = /https?:\/\/[^\s<>"'`\\()\[\]{}]+/i;
   var RE_STRONG = /\*\*([^*]+)\*\*|__([^_]+)__/;
   var RE_EM = /\*([^*\n]+)\*|_([^_\n]+)_/;
 
@@ -306,7 +327,7 @@
    * remainder. Link is tested first and strong before em, so on a tie at the
    * same index the longer marker wins and "**bold**" is not read as italics. */
   function inline(text, parent) {
-    var order = [["link", RE_LINK], ["strong", RE_STRONG], ["em", RE_EM]];
+    var order = [["link", RE_LINK], ["url", RE_BARE_URL], ["strong", RE_STRONG], ["em", RE_EM]];
 
     while (text.length) {
       var best = null;
@@ -328,6 +349,13 @@
 
       if (best.kind === "link") {
         parent.appendChild(anchor(best.m[1], best.m[2]));
+      } else if (best.kind === "url") {
+        /* Hand trailing punctuation back to the text that follows, and
+         * consume only the address itself. */
+        var bare = best.m[0].replace(/[.,;:!?]+$/, "");
+        parent.appendChild(anchor(bare, bare));
+        text = text.slice(best.m.index + bare.length);
+        continue;
       } else {
         var node = document.createElement(best.kind === "strong" ? "strong" : "em");
         /* Recurse so bold inside italics, and vice versa, both work. */
@@ -590,6 +618,17 @@
     var body = el("div", "turn__body");
     body.appendChild(renderRich(reply));
     ctx.slot.appendChild(body);
+
+    var steps = NEXT_STEPS.filter(function (n) { return n.match.test(String(reply)); });
+    if (steps.length) {
+      var actions = el("div", "turn__actions");
+      steps.forEach(function (n) {
+        var a = anchor(n.label + " " + ARROW, n.href);
+        if (a.nodeType === 1) a.className = "btn btn--signal";
+        actions.appendChild(a);
+      });
+      ctx.slot.appendChild(actions);
+    }
   }
 
   function settleError(ctx, title, message, retryQuestion, offerReset) {

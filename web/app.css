@@ -201,6 +201,16 @@ html, body {
 }
 .btn--outline:hover { background: var(--paper-100); }
 
+/* The one filled button outside the ask bar, so it borrows the send button's
+ * signal colour and #fff text rather than introducing a new one. */
+.btn--signal {
+  background: var(--signal-500);
+  border: none;
+  color: #fff;
+  text-decoration: none;
+}
+.btn--signal:hover { background: var(--signal-600); color: #fff; }
+
 /* ------------------------------------------------------- centre column ---- */
 
 .centre {
@@ -414,6 +424,10 @@ html, body {
  * Only the wrap behaviour is added, because a long URL as link text would
  * otherwise push past the measure. */
 .turn__body a { overflow-wrap: anywhere; }
+
+/* Next-step buttons sit under the answer, never inside it, so the model's
+ * words stay exactly as written. */
+.turn__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
 /* ------------------------------------------------------------ loading state
  *
