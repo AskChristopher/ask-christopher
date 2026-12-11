@@ -116,6 +116,7 @@ Newest first. A batch is listed once verified, with the commit that recorded it.
 
 | Date | Batch | Files | State |
 |---|---|---|---|
+| 2026-12-10 | Configuration only — production API key rotated | None. `ANTHROPIC_API_KEY` changed in Setup Python App | Live, tested by the owner against the live app; fingerprint unchanged. See *Batch 2026-12-10 → Configuration change* |
 | 2026-12-10 | **Controlled public beta `36d900c`** — HTTPS, backend corpus, portfolio, résumé, frontend | 34 files in three batches (A: `deploy/htaccess`; B: 9 Markdown files + `passenger_wsgi.py`; C: 23 frontend files) | Live, verified **36 of 36**, fingerprint `2f8208b1…524c`, smoke test passed. See *Batch 2026-12-10* |
 | 2026-11-21 | **Portfolio** — `/portfolio/` index, three case studies, resume, showcase records | `web/portfolio/` (19), `web/resume/` (1), `web/app.js` | Uploaded 2026-12-10 within batch C of `36d900c` (that `app.js` superseded) |
 | 2026-11-20 | AESOL next-step button and bare-URL linking — **not recorded at the time** | `web/app.css`, `web/app.js` (never committed until `36d900c`) | Was live 2026-11-20 → 2026-12-10. Found 2026-12-10, committed as `36d900c`, superseded by batch 2026-12-10 |
@@ -226,10 +227,28 @@ live.
 
 | Problem | Action | Confirm |
 |---|---|---|
-| Emergency stop, anything | `ASK_DAILY_LIMIT` = `0` and restart, or revoke `AskChristopher-Production` | `/api/health` shows `"allowed": false` |
+| Emergency stop, anything | `ASK_DAILY_LIMIT` = `0` and restart, or revoke the current production key (see *Configuration change* below) | `/api/health` shows `"allowed": false` |
 | Batch A | Rename `.htaccess` to `.htaccess.failed` (or empty it). **Never** restore `.htaccess.bk` as `.htaccess` | Home page loads over `http` and `https` |
 | Batch B | Upload the backup's nine Markdown files and `passenger_wsgi.py`, restart | `prefix_sha256` = `603e88cbebe15dcd0a2f16b2201214dafead261bef1cb717776d975d2a4c6cde` |
 | Batch C | Upload the backup's `index.html`, `app.css`, `app.js`. Portfolio pages can stay | No beta notice; AESOL button still works |
+
+#### Configuration change — production API key rotated, 2026-12-10
+
+After the release closed, the owner replaced the production API key, because
+`AskChristopher-Production` expired too soon (2026-12-31). The replacement
+key was set as `ANTHROPIC_API_KEY` in Setup Python App, and the owner tested
+it successfully against the live application.
+
+- **Configuration only.** No application code, prompts, knowledge, frontend
+  files or deployment package changed. Release `36d900c` and tag
+  `beta-2026-12-10` still describe what is deployed.
+- **Read from outside afterwards (2026-12-11 02:19Z):** `/api/health`
+  `prefix_sha256` still `2f8208b1…524c`, `limit` 10, `used` 2: the smoke
+  test plus one live call, consistent with the owner's test.
+- **Rollback:** set the previous key back only if it is still valid and
+  unrevoked; otherwise use the emergency stop above.
+- The key value is held only in cPanel and the Anthropic Console, never in
+  this repository.
 
 #### Known beta limitations
 
@@ -241,9 +260,11 @@ bar taller.
 
 #### Open items
 
-- [ ] **The production key `AskChristopher-Production` expires 2026-12-31.**
-      The assistant stops answering when it does. Before then: create a
-      replacement, set it in Setup Python App, restart, confirm `/api/health`.
+- [x] ~~The production key `AskChristopher-Production` expires 2026-12-31.~~
+      Replaced on 2026-12-10; see *Configuration change*.
+- [ ] Record the replacement key's name and expiry here, and rotate it
+      before it expires: the assistant stops answering when the key does.
+- [ ] Revoke `AskChristopher-Production` once confirmed unused.
 - [ ] Two older keys in the Default workspace have no expiry and are still
       active: `ask-christopher-production` (2026-09-14) and
       `christophermathews-production` (2026-11-18). Revoke once confirmed
