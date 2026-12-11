@@ -239,14 +239,20 @@ After the release closed, the owner replaced the production API key, because
 key was set as `ANTHROPIC_API_KEY` in Setup Python App, and the owner tested
 it successfully against the live application.
 
+- **Current production key:** `AskChristopher-Production-2027`, workspace
+  `AskChristopher`, created 2026-12-10, **expires 2027-12-10**.
+- **`AskChristopher-Production`** no longer appears in the Console's key list
+  (four keys remain): removed.
+
 - **Configuration only.** No application code, prompts, knowledge, frontend
   files or deployment package changed. Release `36d900c` and tag
   `beta-2026-12-10` still describe what is deployed.
 - **Read from outside afterwards (2026-12-11 02:19Z):** `/api/health`
   `prefix_sha256` still `2f8208b1…524c`, `limit` 10, `used` 2: the smoke
   test plus one live call, consistent with the owner's test.
-- **Rollback:** set the previous key back only if it is still valid and
-  unrevoked; otherwise use the emergency stop above.
+- **Rollback:** the previous key has been removed, so there is no key to
+  roll back to. If the current key fails, use the emergency stop above and
+  create a new key in the `AskChristopher` workspace.
 - The key value is held only in cPanel and the Anthropic Console, never in
   this repository.
 
@@ -262,9 +268,10 @@ bar taller.
 
 - [x] ~~The production key `AskChristopher-Production` expires 2026-12-31.~~
       Replaced on 2026-12-10; see *Configuration change*.
-- [ ] Record the replacement key's name and expiry here, and rotate it
-      before it expires: the assistant stops answering when the key does.
-- [ ] Revoke `AskChristopher-Production` once confirmed unused.
+- [x] Record the replacement key's name and expiry: see *Configuration change*.
+- [x] Revoke `AskChristopher-Production`: no longer listed in the Console.
+- [ ] **Rotate `AskChristopher-Production-2027` before it expires on
+      2027-12-10.** The assistant stops answering when the key does.
 - [ ] Two older keys in the Default workspace have no expiry and are still
       active: `ask-christopher-production` (2026-09-14) and
       `christophermathews-production` (2026-11-18). Revoke once confirmed
