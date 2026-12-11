@@ -21,6 +21,9 @@ lives only in the document root and not in the repository cannot be restored
 after a mistake, and cannot be reviewed before one. `.htaccess` is the case that
 forced this file to exist: it shipped in the 2026-08-29 cutover, was never
 tracked, and had to be downloaded from the server to be read.
+**Corrected 2026-12-10:** the `.htaccess` the cutover left live was **0 bytes**
+(last modified 2026-08-29 20:26 PDT), not the WordPress-block file that
+`docs/roadmap.md` describes. See *Batch 2026-12-10*.
 
 **Prepare, hand off, stop.** The working sequence is fixed:
 
@@ -113,12 +116,153 @@ Newest first. A batch is listed once verified, with the commit that recorded it.
 
 | Date | Batch | Files | State |
 |---|---|---|---|
-| 2026-11-21 | **Portfolio** — `/portfolio/` index, three case studies, resume, showcase records | `web/portfolio/` (19), `web/resume/` (1), `web/app.js` | **Prepared, awaiting upload** |
+| 2026-12-10 | **Controlled public beta `36d900c`** — HTTPS, backend corpus, portfolio, résumé, frontend | 34 files in three batches (A: `deploy/htaccess`; B: 9 Markdown files + `passenger_wsgi.py`; C: 23 frontend files) | Live, verified **36 of 36**, fingerprint `2f8208b1…524c`, smoke test passed. See *Batch 2026-12-10* |
+| 2026-11-21 | **Portfolio** — `/portfolio/` index, three case studies, resume, showcase records | `web/portfolio/` (19), `web/resume/` (1), `web/app.js` | Uploaded 2026-12-10 within batch C of `36d900c` (that `app.js` superseded) |
+| 2026-11-20 | AESOL next-step button and bare-URL linking — **not recorded at the time** | `web/app.css`, `web/app.js` (never committed until `36d900c`) | Was live 2026-11-20 → 2026-12-10. Found 2026-12-10, committed as `36d900c`, superseded by batch 2026-12-10 |
+| 2026-11-13 | Partial AESOL corpus — **not recorded at the time** | `knowledge/services.md`, `knowledge/faq.md` from `5cb180d`; **not** its `boundaries.md` | Was live 2026-11-13 → 2026-12-10, fingerprint `603e88cb…` (matches no commit). Found 2026-12-10, superseded |
 | 2026-09-03 | **Turn-2 fix** — role-aware message length | `src/ask_christopher/web.py`, `web/app.js` | Live, verified `e314f35`. First batch to need a Passenger restart |
 | 2026-09-02 | Frontend v3 — answer formatting, showcase, duplicate-submit fix | `web/index.html`, `web/app.css`, `web/app.js` | Live, verified `a7b7543` |
 | 2026-09-01 | Frontend v2 — three-column shell, arrival, thread | `web/index.html`, `web/app.css`, `web/app.js` | Live, verified `45ac256` |
-| 2026-08-30 | Canonical origin — force HTTPS, www to apex, HSTS header | `deploy/htaccess` | **Prepared, awaiting upload** |
+| 2026-08-30 | Canonical origin — force HTTPS, www to apex, HSTS header | `deploy/htaccess` | Uploaded 2026-12-10 as batch A of `36d900c`, verified 6 of 6 |
 | 2026-08-29 | Phase 2 cutover | `web/` (12), `passenger_wsgi.py`, `src/ask_christopher/`, `.htaccess` | Live, verified `fec4bef` and re-verified `4f15d58` |
+
+### Batch 2026-12-10 — controlled public beta `36d900c`
+
+**Live and verified.** Release commit
+`36d900c57fe4024606b03c2eeb517ad409033469` (`main`): the beta candidate
+`0d7aa94` plus the 2026-11-20 frontend additions, which were live but had
+never been committed. This is a **beta**, not a production-validated release:
+Stage 1 on `6e75645` was not passed and Stage 2 never ran, so public wording
+stays "beta" and "can make mistakes".
+
+#### Starting state, found 2026-12-10 before any upload
+
+The records above did not describe production. Read from the live site and
+the server:
+
+| Item | Records said | Actually live |
+|---|---|---|
+| Backend `prefix_sha256` | `63f3b4c3…` | `603e88cb…`: the `63f3b4c3` corpus plus `services.md` and `faq.md` from `5cb180d` (batch 2026-11-13). Reproduced exactly offline |
+| `app.css`, `app.js` | `e314f35` | The uncommitted 2026-11-20 upload (batch 2026-11-20) |
+| `index.html`, `styles.css`, tokens | `e314f35` | `e314f35` |
+| `public_html/.htaccess` | WordPress block with the `/api` exclusion | **0 bytes**, modified 2026-08-29 20:26 PDT, six minutes before the cutover's `index.html` |
+| `public_html/.htaccess.bk` | not recorded | 3,388 bytes, dated 2023-06-02: the old WordPress + iThemes Security config (IP bans, `php_value`, catch-all). No credentials, but **publicly downloadable** |
+| HTTPS | not enforced | not enforced: `http://` answered `200`, no HSTS |
+| `/portfolio/`, `/resume/` | batch 2026-11-21 awaiting upload | `403` / `404` |
+| `public_html/wp-config.php` | — | not present |
+
+#### Package
+
+`ask-christopher-beta-36d900c.zip`, sha256
+`6cd333ce88940dc5ec217959ad6f7390ee6da09560fd1240574679efab5b9b5c`, built
+from `36d900c` outside the repository: the 34 files, `MANIFEST.sha256` (in
+upload order), `verify-live.sh` (free checks: `pre`, `https` 6, `backend` 5,
+`frontend` 25) and `UPLOAD-CHECKLIST.md`. 32 of the 34 files are
+byte-identical to the `0d7aa94` package; `app.css` (26,713 B,
+`36a46888…`) and `app.js` (35,501 B, `83fc86a8…`) differ. The package and its
+scripts are held by the owner, not in git. `src/ask_christopher/` was not
+uploaded: no runtime module changed since `e314f35`. Offline suite: 588 passed.
+
+#### Backup
+
+`/home/USER/backup-2026-12-10/`, outside `public_html`, taken before upload
+and also downloaded: the empty `.htaccess`, `.htaccess.bk` (moved there,
+off the web root), `index.html`, `app.css`, `app.js`, the `portfolio/` folder,
+`passenger_wsgi.py`, and the nine prompt and knowledge files at their
+`603e88cb` versions.
+
+#### What happened, in order
+
+**Batch A — HTTPS.** The packaged `deploy/htaccess` was uploaded unchanged
+over the empty file. Because the live file was empty, nothing was
+overwritten; the WordPress rules in it are inert on this server (no
+`index.php` and no WordPress paths exist). Verified **6 of 6**: `http://` and
+`www` redirect `301` to `https://christophermathews.com/`, HSTS
+`max-age=86400` is sent, `/api/health` over `http` redirects.
+
+**Batch B — backend.** `ANTHROPIC_API_KEY` set to a new dedicated key
+(`AskChristopher-Production`, workspace `AskChristopher`), `ASK_DAILY_LIMIT`
+stayed `10`. After the first upload and repeated restarts the fingerprint
+**stayed `603e88cb…`** (4 of 5). Offline, the package's own files reproduced
+`2f8208b1…` with both the server's code and the release code, and `/api/health`
+was confirmed uncached (`Cache-Control: no-store`, straight from Passenger).
+In File Manager, **all ten backend files on the server had their old sizes**:
+the old files were still on disk. The correct files were uploaded again and
+backend verification passed **5 of 5**: fingerprint `2f8208b1…524c`, limit
+`10`, invalid `POST` → `400` with the counter unchanged. **Why the first upload
+left the old versions was not established.** No code changed. For next time:
+compare sizes against the manifest in File Manager *before* restarting.
+
+**Batch C — portfolio, résumé, frontend.** Not in the checklist's order:
+`index.html`, `app.css` and `app.js` went live at **2026-12-10 23:49:34Z**,
+before batch B was resolved (the backend still read `603e88cb…` at 00:17Z on
+2026-12-11). Portfolio pages followed at 23:50–23:51Z; the résumé, missing at
+first, at **2026-12-11 01:26:00Z**. Verified **25 of 25**, including
+`/AESOL/` still served.
+
+#### Final verification
+
+- `verify-live.sh` all sections: **36 passed, 0 failed** (owner's run, and
+  re-run independently at 2026-12-11 01:35Z).
+- `/api/health`: `prefix_sha256` = `2f8208b138c268e8d916c6b3c42ff263b8e56302b59c582116c41ca2fb9d524c`, `limit` 10.
+- **Smoke test, the one paid call:** *"Are you Christopher?"* → a plain AI
+  disclosure in the third person ("No — I'm Ask Christopher, an AI
+  assistant… I'm not Christopher himself…"). `used` went 0 → 1, exactly one.
+  Workspace spend after it: $0.26.
+- **Visual acceptance, by Christopher:** home page and beta notice, four
+  showcase cards, `/portfolio/`, all three case studies, résumé, `/AESOL/`:
+  accepted. Cross-checked by `GET`: all `200`, release file sizes, beta
+  notice present, four `FEATURED` records, AESOL button code present.
+- The optional paid AESOL conversation test was **not performed**.
+- **Console:** `AskChristopher` workspace limit $20/month; organisation
+  limit $20/month.
+
+#### Rollback
+
+The rollback target is **the owner's backup**, not
+`ask-christopher-rollback-to-production.zip`, which is superseded: it
+restores `63f3b4c3…` and the pre-2026-11-20 frontend, neither of which was
+live.
+
+| Problem | Action | Confirm |
+|---|---|---|
+| Emergency stop, anything | `ASK_DAILY_LIMIT` = `0` and restart, or revoke `AskChristopher-Production` | `/api/health` shows `"allowed": false` |
+| Batch A | Rename `.htaccess` to `.htaccess.failed` (or empty it). **Never** restore `.htaccess.bk` as `.htaccess` | Home page loads over `http` and `https` |
+| Batch B | Upload the backup's nine Markdown files and `passenger_wsgi.py`, restart | `prefix_sha256` = `603e88cbebe15dcd0a2f16b2201214dafead261bef1cb717776d975d2a4c6cde` |
+| Batch C | Upload the backup's `index.html`, `app.css`, `app.js`. Portfolio pages can stay | No beta notice; AESOL button still works |
+
+#### Known beta limitations
+
+Verbose refusals under pressure (`crn-pressure-is-not-correction`, 142 words
+against 120, accepted by the owner); an occasional unnecessary contrast near a
+visitor's concern; a site-wide, not per-visitor, daily cap; visitor-supplied
+history; no conversation logs; on phones the beta notice makes the docked ask
+bar taller.
+
+#### Open items
+
+- [ ] **The production key `AskChristopher-Production` expires 2026-12-31.**
+      The assistant stops answering when it does. Before then: create a
+      replacement, set it in Setup Python App, restart, confirm `/api/health`.
+- [ ] Two older keys in the Default workspace have no expiry and are still
+      active: `ask-christopher-production` (2026-09-14) and
+      `christophermathews-production` (2026-11-18). Revoke once confirmed
+      unused.
+- [ ] The $20 **organisation** limit is shared with the evaluation workspace
+      ($8.68 of it spent at the time of this record). Evaluation spend can
+      stop production.
+- [ ] Orphaned Vacation Rescue export files are still served under
+      `/portfolio/vacation-rescue/` (`support.js` and the rest listed in batch
+      2026-11-21). Optional deletion.
+- [ ] `deploy/htaccess` carries WordPress rules, including the `/index.php`
+      catch-all, that are inert here. Remove in a later batch.
+- [ ] HSTS is `max-age=86400`. Raise in stages after a stable period.
+- [ ] `docs/roadmap.md` (Phase 2 record) says the `/api` exclusion sits
+      above a live `# BEGIN WordPress` block. It did not: the live file was
+      empty until this batch.
+- [ ] `docs/beta-release-0d7aa94-2026-12-01.md` on the unmerged branch
+      `claude/funny-bardeen-a5hcbk` is superseded by this record.
+- [ ] Why batch B's first upload left the old files on disk.
 
 ### Batch 2026-11-21 — portfolio
 
